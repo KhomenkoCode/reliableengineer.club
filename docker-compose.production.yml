@@ -10,7 +10,7 @@ services:
             - MODE=production
             - PYTHONUNBUFFERED=1
             - DEBUG=false
-            - APP_HOST=https://vas3k.club
+            - APP_HOST=https://reliableengineer.club
             - MEDIA_UPLOAD_URL=https://i.vas3k.club/upload/
             - REDIS_DB=0
             - REDIS_HOST=redis
@@ -56,7 +56,7 @@ services:
             - MODE=production
             - PYTHONUNBUFFERED=1
             - DEBUG=false
-            - APP_HOST=https://vas3k.club
+            - APP_HOST=https://reliableengineer.club
             - MEDIA_UPLOAD_URL=https://i.vas3k.club/upload/
             - REDIS_DB=0
             - REDIS_HOST=redis

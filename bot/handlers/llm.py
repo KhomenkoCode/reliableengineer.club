@@ -56,7 +56,7 @@ async def llm_response(update: Update, context: CallbackContext) -> None:
 
     if not user.is_active_member:
         await update.message.reply_text(
-            "🙈 Я отвечаю только чувакам с активной подпиской в Клубе. Иди продлевай! https://vas3k.club/user/me/",
+            "🙈 Я отвечаю только чувакам с активной подпиской в Клубе. Иди продлевай! https://reliableengineer.club/user/me/",
             link_preview_options=LinkPreviewOptions(is_disabled=True)
         )
         return None

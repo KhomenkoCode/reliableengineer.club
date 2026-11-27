@@ -54,7 +54,7 @@ class TestPostViews(TestCase):
         '''
         Is regression test for #545.
 
-        https://github.com/vas3k/vas3k.club/issues/545
+        https://github.com/KhomenkoCode/reliableengineer.club/issues/545
         '''
         scenarios = itertools.product([None, self.user], [True, False])
         for user, post_is_public in scenarios:

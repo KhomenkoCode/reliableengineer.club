@@ -19,6 +19,8 @@
     --moderation-text-color: #6B3E12;
 
     --badge-color: rgba(255, 196, 85, 0.91);
+
+    --accent-color: #F26419;
 }
 
 html, html[theme="light"] {

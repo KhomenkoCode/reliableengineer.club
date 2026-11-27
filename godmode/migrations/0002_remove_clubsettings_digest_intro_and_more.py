@@ -17,12 +17,12 @@ def create_initial_settings(apps, schema_editor):
 
     ClubSettings.objects.update_or_create(
         code='app_name',
-        defaults={'value': "Вастрик.Клуб"}
+        defaults={'value': "reliableengineer.club"}
     )
 
     ClubSettings.objects.update_or_create(
         code='app_title',
-        defaults={'value': "Вастрик.Клуб 🤘✖️👩‍💻"}
+        defaults={'value': "reliableengineer.club 🤘✖️👩‍💻"}
     )
 
     ClubSettings.objects.update_or_create(

@@ -69,7 +69,7 @@ class TestComments(TestCase):
 class TestCommentHttpMethods(TestCase):
     """
     Tests for issue #746: modifying actions should reject GET requests.
-    https://github.com/vas3k/vas3k.club/issues/746
+    https://github.com/KhomenkoCode/reliableengineer.club/issues/746
     """
 
     def setUp(self):

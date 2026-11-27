@@ -23,7 +23,7 @@ class GodmodeMassAchievementForm(forms.Form):
         widget=forms.Textarea(
             attrs={
                 "maxlength": 50000,
-                "placeholder": "https://vas3k.club/user/vas3k/\nhttps://vas3k.club/user/moderator/\nhttps://vas3k.club/user/petrovich/",
+                "placeholder": "https://reliableengineer.club/user/vas3k/\nhttps://reliableengineer.club/user/moderator/\nhttps://reliableengineer.club/user/petrovich/",
             }
         ),
     )

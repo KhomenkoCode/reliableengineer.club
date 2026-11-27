@@ -8,7 +8,7 @@ export default defineConfig({
     test: {
         globals: true,
         environment: "jsdom",
-        environmentOptions: { jsdom: { url: "https://vas3k.club" } },
+        environmentOptions: { jsdom: { url: "https://reliableengineer.club" } },
         setupFiles: ["./test/setup.js"],
         include: ["src/__tests__/**/*.test.js"],
     },

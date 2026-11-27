@@ -43,7 +43,7 @@ def is_club_member(callback):
                 await update.callback_query.answer(text=f"☝️ Привяжи бота к профилю, братишка")
             else:
                 await update.message.reply_text(
-                    f"☝️ Привяжи <a href=\"https://vas3k.club/user/me/edit/bot/\">бота</a> к профилю, братишка",
+                    f"☝️ Привяжи <a href=\"https://reliableengineer.club/user/me/edit/bot/\">бота</a> к профилю, братишка",
                     parse_mode=ParseMode.HTML
                 )
             return None

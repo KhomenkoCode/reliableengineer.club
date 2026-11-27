@@ -17,7 +17,7 @@ class TestBotCommonHelpers(SimpleTestCase):
         update = SimpleNamespace(
             message=SimpleNamespace(
                 reply_to_message=SimpleNamespace(
-                    entities=[SimpleNamespace(type="text_link", url="https://vas3k.club/post/bot-post/")],
+                    entities=[SimpleNamespace(type="text_link", url="https://reliableengineer.club/post/bot-post/")],
                     caption_entities=[],
                 ),
                 reply_text=AsyncMock(),
@@ -41,7 +41,7 @@ class TestBotCommonHelpers(SimpleTestCase):
                     entities=[
                         SimpleNamespace(
                             type="text_link",
-                            url=f"https://vas3k.club/post/some-post/#comment-{missing_comment_id}",
+                            url=f"https://reliableengineer.club/post/some-post/#comment-{missing_comment_id}",
                         )
                     ],
                     caption_entities=[],

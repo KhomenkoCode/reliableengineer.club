@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>reliableengineer.club: tie</title>
+<mask id="m"><rect width="512" height="512" fill="#fff"/><g fill="#000"><rect x="60" y="160" width="392" height="26" transform="rotate(-30 256 173)"/><rect x="60" y="228" width="392" height="26" transform="rotate(-30 256 241)"/><path transform="translate(179.2 296) scale(.3)" d="M256 0L326 140 386 80 440 258C452 410 360 484 256 512 152 484 60 410 72 258L126 80 186 140Z"/></g></mask>
+<g fill="#F26419" mask="url(#m)"><path d="M168 0H344L316 108H196Z"/><path d="M198 122H314L410 396 256 512 102 396Z"/></g></svg>

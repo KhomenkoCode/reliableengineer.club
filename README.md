@@ -1,12 +1,12 @@
 <div align="center">
   <br>
   <img src="frontend/static/images/logo/logo-256.png" alt="">
-  <h1>vas3k.club</h1>
+  <h1>reliableengineer.club</h1>
 </div>
 
-Welcome to the [vas3k.club](https://vas3k.club) codebase. We're building our own little IT-lifestyle community. We've opensourced the code so that every member could contribute or implement a feature that they want.
+Welcome to the [reliableengineer.club](https://reliableengineer.club) codebase. We're building our own little IT-lifestyle community. We've opensourced the code so that every member could contribute or implement a feature that they want.
 
-[vas3k.club](https://vas3k.club) is a platform with private and paid memberships that has emerged around the [vas3k.blog](https://vas3k.blog) blog and satellite chat rooms. It's not a typical IT community with tutorials and framework reviews, but rather more of a lifestyle one. We are trying to build a peaceful and useful ecosystem, which the Internet has lost a long ago. Therefore, we carefully select and filter new members and do not seek wild growth.
+[reliableengineer.club](https://reliableengineer.club) is a platform with private and paid memberships that has emerged around the [vas3k.blog](https://vas3k.blog) blog and satellite chat rooms. It's not a typical IT community with tutorials and framework reviews, but rather more of a lifestyle one. We are trying to build a peaceful and useful ecosystem, which the Internet has lost a long ago. Therefore, we carefully select and filter new members and do not seek wild growth.
 
 Our values: honesty, fair share, respect for other members, rationality, friendliness and usefulness. We have a zero-tolerance policy on anonymity, insults and toxicity. But we always try to stay in touch with reality, so we're also not tolerant of witch hunting and call-out culture.
 
@@ -33,8 +33,8 @@ Use Docker for a complete development environment, or native commands if you alr
 Install Docker with Compose, then:
 
 ```sh
-git clone https://github.com/vas3k/vas3k.club.git
-cd vas3k.club
+git clone https://github.com/KhomenkoCode/reliableengineer.club.git
+cd reliableengineer.club
 docker compose up --build
 ```
 
@@ -120,7 +120,7 @@ Browser → Nginx → Gunicorn/Django :8814 → host PostgreSQL
 One release image: web + queue + Club bot + helpdeskbot + cron
 ```
 
-The [Dockerfile](Dockerfile) installs locked Python dependencies with uv and builds frontend assets with Node/Vite. The runtime image contains both Django and `frontend/static/dist/`, including the Vite manifest. [Production Compose](docker-compose.production.yml) runs each process as a separate service using that same image. The web entrypoint applies migrations, updates achievements, copies static files to the host-mounted directory, and starts Gunicorn. [Nginx](etc/nginx/vas3k.club.conf) serves `/static/` from that directory and proxies website and bot requests. Uploads use a separate image service.
+The [Dockerfile](Dockerfile) installs locked Python dependencies with uv and builds frontend assets with Node/Vite. The runtime image contains both Django and `frontend/static/dist/`, including the Vite manifest. [Production Compose](docker-compose.production.yml) runs each process as a separate service using that same image. The web entrypoint applies migrations, updates achievements, copies static files to the host-mounted directory, and starts Gunicorn. [Nginx](etc/nginx/reliableengineer.club.conf) serves `/static/` from that directory and proxies website and bot requests. Uploads use a separate image service.
 
 ## 🛤 Forking and tweaking
 
@@ -138,7 +138,7 @@ For a fork, configure your domain, mail delivery, image upload service, payment 
 
 ## 🙋‍♂️ How to report a bug or propose a feature?
 
-- Open [a new issue](https://github.com/vas3k/vas3k.club/issues/new) using one of the existing templates.
+- Open [a new issue](https://github.com/KhomenkoCode/reliableengineer.club/issues/new) using one of the existing templates.
 - Please **use the search function** to make sure you aren't creating a duplicate.
 - Provide ALL the details, screenshots, logs, etc. Bug reports without steps to reproduce will be closed.
 
@@ -156,7 +156,7 @@ Important information for everyone willing to contribute to this project.
 
 **For new features:** open a new Issue describing the new feature you're interested in. Wait for the contributors to get back to you and give you the green light for implementation. If the contributors don't reply, it means the feature isn't of interest at the moment. ONLY after that should you open a PR for that feature.
 
-The main point of interaction is the [Issues page](https://github.com/vas3k/vas3k.club/issues) and our [Dev-chat in Telegram](https://t.me/vas3k_club_dev). DO NOT DISCUSS FORKS THERE.
+The main point of interaction is the [Issues page](https://github.com/KhomenkoCode/reliableengineer.club/issues) and our [Dev-chat in Telegram](https://t.me/vas3k_club_dev). DO NOT DISCUSS FORKS THERE.
 
 If you want to contribute but don't know where to start — come to the chat and just ask!
 

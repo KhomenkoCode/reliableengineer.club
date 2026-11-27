@@ -42,7 +42,7 @@ class TestPublicPostsSitemap(TestCase):
 
     def test_public_urls_and_dates_without_loading_post_models(self):
         expected = {
-            f"https://vas3k.club{post.get_absolute_url()}": post.updated_at
+            f"https://reliableengineer.club{post.get_absolute_url()}": post.updated_at
             for slug, post in self.posts.items()
             if slug in {"sitemap-post", "sitemap-question"}
         }
@@ -50,7 +50,7 @@ class TestPublicPostsSitemap(TestCase):
         with patch.object(Post, "from_db", side_effect=AssertionError("Sitemap must not instantiate Post")):
             with self.assertNumQueries(2):
                 urls = PublicPostsSitemap().get_urls(
-                    site=SimpleNamespace(domain="vas3k.club"),
+                    site=SimpleNamespace(domain="reliableengineer.club"),
                     protocol="https",
                 )
 

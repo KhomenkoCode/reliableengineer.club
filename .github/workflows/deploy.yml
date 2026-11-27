@@ -143,11 +143,11 @@ jobs:
           target="$SSH_USER@$SSH_HOST"
           printf '%s' "$REGISTRY_TOKEN" | ssh "${ssh_options[@]}" "$target" "docker login ghcr.io --username '$REGISTRY_USER' --password-stdin"
           ssh "${ssh_options[@]}" "$target" "docker pull '$RELEASE_IMAGE:sha-${GITHUB_SHA:0:7}'"
-          scp "${ssh_options[@]}" "$RUNNER_TEMP/deploy.env" "$target:/home/vas3k/vas3k.club/.env"
-          scp "${ssh_options[@]}" docker-compose.production.yml "$target:/home/vas3k/vas3k.club/docker-compose.production.yml"
+          scp "${ssh_options[@]}" "$RUNNER_TEMP/deploy.env" "$target:/home/vas3k/reliableengineer.club/.env"
+          scp "${ssh_options[@]}" docker-compose.production.yml "$target:/home/vas3k/reliableengineer.club/docker-compose.production.yml"
           ssh "${ssh_options[@]}" "$target" 'bash -se' <<'REMOTE'
           set -euo pipefail
-          cd /home/vas3k/vas3k.club
+          cd /home/vas3k/reliableengineer.club
           chmod 600 .env
           mkdir -p gdpr/downloads
           chown 1000:1000 gdpr/downloads

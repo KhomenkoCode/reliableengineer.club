@@ -1,4 +1,4 @@
-# vas3k.club contributor guidelines
+# reliableengineer.club contributor guidelines
 
 These instructions apply throughout the repository. Preserve the Django site, React islands, and homegrown CSS design system. Favor small, readable changes and reuse existing code and UI.
 

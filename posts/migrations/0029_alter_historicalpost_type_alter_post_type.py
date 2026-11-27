@@ -57,11 +57,11 @@ def create_moderator_user(apps, schema_editor):
     User.objects.get_or_create(
         slug=MODERATOR_USERNAME,
         defaults=dict(
-            email="moderator@vas3k.club",
+            email="moderator@reliableengineer.club",
             secret_hash=random_string(length=20),
             membership_platform_type="direct",
             full_name="Модератор",
-            company="Вастрик.Клуб",
+            company="reliableengineer.club",
             position="Бдю",
             city="Берлин",
             country="Германия",
@@ -81,7 +81,7 @@ def create_deleted_user(apps, schema_editor):
     User.objects.get_or_create(
         slug=DELETED_USERNAME,
         defaults=dict(
-            email="deleted@vas3k.club",
+            email="deleted@reliableengineer.club",
             secret_hash=random_string(length=20),
             membership_platform_type="direct",
             full_name="💀 Юзер-зомби",
