@@ -65,7 +65,7 @@ html, html[theme="light"] {
 }
 
 html[theme="dark"] {
-    --bg-color: #282c35;
+    --bg-color: #0a0a0a;
     --opposite-bg-color: #FCFDFF;
 
     --text-color: #DDD;
@@ -107,7 +107,7 @@ html[theme="dark"] {
 
 @media (prefers-color-scheme: dark) {
     html {
-        --bg-color: #282c35;
+        --bg-color: #0a0a0a;
         --opposite-bg-color: #FCFDFF;
 
         --text-color: #DDD;

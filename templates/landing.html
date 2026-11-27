@@ -16,105 +16,101 @@
     {% include "common/favicon.html" %}
     {% include "common/css.html" %}
 </head>
-<body>
+<body class="landing-page">
 
 {% block body %}
     <main class="landing">
-        <div class="landing-block landing-block-limited">
-            <img src="{% static "images/logo/logo-1024.png" %}" alt="">
+        <div class="landing-hero">
+            <img src="{% static "images/logo/logo-1024.png" %}" alt="" class="landing-hero-logo" width="1024" height="1024">
             <div class="landing-title">
-                <h1>reliableengineer.club</h1>
-                <p>The most interesting things happen behind closed doors.</p>
-                <a href="{% url "login" %}" class="button button-black">Open</a>
+                <h1 class="landing-hero-title">reliableengineer.club</h1>
+                <p class="landing-hero-tagline">The most interesting things happen behind closed doors.</p>
+                <a href="{% url "login" %}" class="landing-button">Open</a>
             </div>
         </div>
 
-        <div class="landing-block landing-block-narrow" id="values">
-            <div>
-                <h2 class="landing-values-title">OUR VALUES</h2>
-                <p>
-                    The club brings together people who share a similar set of values. Those who share them stick around for a long time; those who don’t quickly drop out.
-                </p>
+        <section class="landing-band" id="values">
+            <h2 class="landing-eyebrow">Our values</h2>
 
-                <div class="landing-values">
-                    <article class="landing-value">
-                        <span class="landing-value-number">01</span>
-                        <h3 class="landing-value-title">Real human experience</h3>
-                        <p>
-                            Human experience has always been the internet’s foundation. We’ve just fucked that up lately, replacing it with an endless stream of “media.”
-                        </p>
-                        <p>
-                            We’re building the Club as a place you’d enjoy coming to, to share your own experiences and read about other people’s. Even if all you did was spend the weekend cycling through the woods—that’s interesting too. Tell us about it!
-                        </p>
-                    </article>
+            <p class="landing-lead">
+                The club brings together people who share a similar set of values. Those who share them stick around for a long time; those who don’t quickly drop out.
+            </p>
 
-                    <article class="landing-value">
-                        <span class="landing-value-number">02</span>
-                        <h3 class="landing-value-title">Sincerity and honesty</h3>
-                        <p>
-                            We’ve all seen people on LinkedIn who call themselves “serial entrepreneurs, coaches, artists, conceptual photographers,” when in reality they’re just selling nudes on OnlyFans.
-                        </p>
-                        <p>
-                            Well, around here, we prefer the latter to the former.
-                        </p>
-                        <p>
-                            We’re here to speak honestly and openly. The fight against “wrong opinions” are better left outside.
-                        </p>
-                    </article>
+            <div class="landing-values">
+                <article class="landing-value">
+                    <span class="landing-value-number">01</span>
+                    <h3 class="landing-value-title">Real human experience</h3>
+                    <p>
+                        Human experience has always been the internet’s foundation. We’ve just fucked that up lately, replacing it with an endless stream of “media.”
+                    </p>
+                    <p>
+                        We’re building the Club as a place you’d enjoy coming to, to share your own experiences and read about other people’s. Even if all you did was spend the weekend cycling through the woods—that’s interesting too. Tell us about it!
+                    </p>
+                </article>
 
-                    <article class="landing-value">
-                        <span class="landing-value-number">03</span>
-                        <h3 class="landing-value-title">Lightness and openness</h3>
-                        <p>
-                            Everyone’s gotten fucking serious. People have stopped fooling around, can’t take a joke.
-                            We’re against that, and want to bring back the human right to have fun and tell bad jokes without explaining it to HR.
-                            Being a killjoy and walking around with a serious face—that’s the pandemic of the 21st century. And we punish it inside the club.
-                        </p>
-                    </article>
+                <article class="landing-value">
+                    <span class="landing-value-number">02</span>
+                    <h3 class="landing-value-title">Sincerity and honesty</h3>
+                    <p>
+                        We’ve all seen people on LinkedIn who call themselves “serial entrepreneurs, coaches, artists, conceptual photographers,” when in reality they’re just selling nudes on OnlyFans.
+                    </p>
+                    <p>
+                        Well, around here, we prefer the latter to the former.
+                    </p>
+                    <p>
+                        We’re here to speak honestly and openly. The fight against “wrong opinions” are better left outside.
+                    </p>
+                </article>
 
-                    <article class="landing-value">
-                        <span class="landing-value-number">04</span>
-                        <h3 class="landing-value-title">Long-term relationships over hype</h3>
-                        <p>
-                            A lot of startups and social projects are built to take off quickly, rake in cash and investment, and sell out as soon as possible.
-                            We want the opposite: to build things that last, and to show everyone that long-term, mutually beneficial relationships are better than exponential growth and instant profits.
-                        </p>
-                    </article>
+                <article class="landing-value">
+                    <span class="landing-value-number">03</span>
+                    <h3 class="landing-value-title">Lightness and openness</h3>
+                    <p>
+                        Everyone’s gotten fucking serious. People have stopped fooling around, can’t take a joke.
+                        We’re against that, and want to bring back the human right to have fun and tell bad jokes without explaining it to HR.
+                        Being a killjoy and walking around with a serious face—that’s the pandemic of the 21st century. And we punish it inside the club.
+                    </p>
+                </article>
 
-                    <article class="landing-value">
-                        <span class="landing-value-number">05</span>
-                        <h3 class="landing-value-title">Decentralized initiative</h3>
-                        <p>
-                            At the Club, we encourage people to take initiative.
-                            Any member can organize their own thing: put together a meetup, host a presentation night, start an online challenge about music or food,
-                            organize a video game tournament, or set up a Club co-living retreat in Bali.
-                            We give you the tools and means to do that.
-                        </p>
-                        <p>
-                            Whatever you like—you’ve got an entire community behind you.
-                        </p>
-                    </article>
-                </div>
+                <article class="landing-value">
+                    <span class="landing-value-number">04</span>
+                    <h3 class="landing-value-title">Long-term relationships over hype</h3>
+                    <p>
+                        A lot of startups and social projects are built to take off quickly, rake in cash and investment, and sell out as soon as possible.
+                        We want the opposite: to build things that last, and to show everyone that long-term, mutually beneficial relationships are better than exponential growth and instant profits.
+                    </p>
+                </article>
 
-                <br> <br>
-                We don’t let anonymous users in. You’ll need to fill out your profile and tell us a little about yourself.
-                <br><br>
-                <a href="{% url "login" %}" class="button button-black">Register new profile</a>
-
+                <article class="landing-value">
+                    <span class="landing-value-number">05</span>
+                    <h3 class="landing-value-title">Decentralized initiative</h3>
+                    <p>
+                        At the Club, we encourage people to take initiative.
+                        Any member can organize their own thing: put together a meetup, host a presentation night, start an online challenge about music or food,
+                        organize a video game tournament, or set up a Club co-living retreat in Bali.
+                        We give you the tools and means to do that.
+                    </p>
+                    <p>
+                        Whatever you like—you’ve got an entire community behind you.
+                    </p>
+                </article>
             </div>
-        </div>
+        </section>
 
+        <section class="landing-band" id="join">
+            <p class="landing-eyebrow">How to join</p>
+            <h2 class="landing-join-title">We don’t let anonymous users in.</h2>
+            <p class="landing-join-text">You’ll need to fill out your profile and tell us a little about yourself.</p>
+            <a href="{% url "login" %}" class="landing-button landing-button-primary">Register new profile</a>
+        </section>
     </main>
 {% endblock %}
 
 {% block footer %}
-    <footer class="footer">
-        <div class="footer-left" style="text-align: center; font-size: 130%;">
-            <a href="https://github.com/vas3k/vas3k.club" target="_blank">Works on vas3k.club engine</a>
-            &nbsp;&nbsp;&nbsp;&infin;&nbsp;&nbsp;&nbsp;
-
-            Reliable Engineer's Advisory LTD {% now "Y" %}
-        </div>
+    <footer class="landing-footer">
+        <a href="https://github.com/vas3k/vas3k.club" target="_blank">Works on vas3k.club engine</a>
+        &nbsp;&nbsp;&nbsp;&infin;&nbsp;&nbsp;&nbsp;
+        Reliable Engineer's Advisory LTD {% now "Y" %}
     </footer>
 {% endblock %}
 
