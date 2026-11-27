@@ -3,8 +3,9 @@ from unittest.mock import patch
 
 from django.test import TestCase
 
+from club.exceptions import BadRequest
 from common.data.ban import BanReason
-from users.helpers import calculate_progressive_ban_days, custom_ban_user
+from users.helpers import calculate_progressive_ban_days, custom_ban_user, extend_membership
 from users.models.user import User
 
 
@@ -39,10 +40,8 @@ class TestUserBanHelpers(TestCase):
     @patch("users.helpers.send_banned_email")
     @patch("users.helpers.notify_user_ban")
     @patch("users.helpers.notify_admins_on_ban")
-    @patch("users.helpers.cancel_all_stripe_subscriptions")
-    def test_custom_ban_cancels_subscription_for_long_bans(
+    def test_custom_ban_records_long_ban_and_notifies(
         self,
-        mock_cancel,
         mock_admins,
         mock_notify,
         mock_email,
@@ -59,26 +58,40 @@ class TestUserBanHelpers(TestCase):
         mock_email.assert_called_once()
         mock_notify.assert_called_once()
         mock_admins.assert_called_once()
-        mock_cancel.assert_called_once_with(user.stripe_id)
 
-    @patch("users.helpers.send_banned_email")
-    @patch("users.helpers.notify_user_ban")
-    @patch("users.helpers.notify_admins_on_ban")
-    @patch("users.helpers.cancel_all_stripe_subscriptions")
-    def test_custom_ban_does_not_cancel_subscription_for_short_bans(
-        self,
-        mock_cancel,
-        mock_admins,
-        mock_notify,
-        mock_email,
-    ):
-        user = _create_user("ban_short", membership_days=300)
-        reason = BanReason(name="flame", description="flame")
 
-        result = custom_ban_user(user=user, days=10, reason=reason)
+class TestExtendMembership(TestCase):
+    def test_extension_starts_now_for_expired_member(self):
+        user = _create_user("extend_expired", membership_days=-5)
 
-        self.assertTrue(result)
-        mock_email.assert_called_once()
-        mock_notify.assert_called_once()
-        mock_admins.assert_called_once()
-        mock_cancel.assert_not_called()
+        result = extend_membership(days=10, user=user)
+
+        user.refresh_from_db()
+        self.assertEqual(result, user.membership_expires_at)
+        self.assertEqual(user.membership_platform_type, User.MEMBERSHIP_PLATFORM_DIRECT)
+        self.assertAlmostEqual(result, datetime.utcnow() + timedelta(days=10), delta=timedelta(seconds=2))
+
+    def test_extension_adds_to_existing_membership_without_debiting_others(self):
+        user = _create_user("extend_active", membership_days=30)
+        other = _create_user("extend_other", membership_days=120)
+        user_before = user.membership_expires_at
+        other_before = other.membership_expires_at
+
+        extend_membership(days=7, user=user)
+
+        user.refresh_from_db()
+        other.refresh_from_db()
+        self.assertEqual(user.membership_expires_at, user_before + timedelta(days=7))
+        self.assertEqual(other.membership_expires_at, other_before)
+
+    def test_non_positive_extension_leaves_membership_unchanged(self):
+        user = _create_user("extend_invalid", membership_days=30)
+        before = user.membership_expires_at
+
+        for days in [0, -1]:
+            with self.subTest(days=days):
+                with self.assertRaises(BadRequest):
+                    extend_membership(days=days, user=user)
+
+                user.refresh_from_db()
+                self.assertEqual(user.membership_expires_at, before)

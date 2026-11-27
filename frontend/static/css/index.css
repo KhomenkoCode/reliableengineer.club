@@ -12,11 +12,10 @@
 @import "./components/menu.css";
 @import "./components/auth.css";
 @import "./components/feed.css";
-@import "./components/payments.css";
+@import "./components/membership.css";
 @import "./components/bookmarks.css";
 @import "./components/dashboard.css";
 @import "./components/landing.css";
-@import "./components/payments.css";
 @import "./components/achievements.css";
 @import "./components/profile.css";
 @import "./components/people.css";

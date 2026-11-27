@@ -1,9 +1,7 @@
 from datetime import timedelta, datetime
 from uuid import uuid4
 
-from django.conf import settings
 from django.db import models
-from django.urls import reverse
 
 from utils.strings import random_string
 
@@ -50,17 +48,3 @@ class Invite(models.Model):
                     break
                 attempt += 1
         return super().save(*args, **kwargs)
-
-    @classmethod
-    def for_user(cls, user):
-        return cls.objects.filter(user=user).select_related("invited_user").order_by("-created_at")
-
-    def to_dict(self):
-        return {
-            "code": self.code,
-            "url": settings.APP_HOST + reverse("show_invite", kwargs={"invite_code": self.code}),
-            "created_at": self.created_at,
-            "expires_at": self.expires_at,
-            "used_at": self.used_at,
-            "invited_user": self.invited_user.to_dict() if self.invited_user else None,
-        }

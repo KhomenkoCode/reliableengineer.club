@@ -17,22 +17,17 @@ from club import features
 from comments.api import api_list_post_comments, toggle_comment_vote
 from comments.views import create_comment, edit_comment, show_comment, delete_comment_thread, delete_comment, pin_comment
 from common.feature_flags import feature_switch
-from invites.views import show_invite, list_invites, activate_invite, godmode_generate_invite_code
 from landing.views import landing
 from godmode.views.main import godmode, godmode_list_model, godmode_edit_model, godmode_delete_model, \
     godmode_create_model, godmode_show_page, godmode_action
 from misc.fun import mass_note
 from misc.views import stats, network, robots, generate_ical_invite, generate_google_invite, show_achievement, \
     crew, write_to_crew
-from payments.views.yookassa import yookassa_webhook, rubles
 from rooms.views import redirect_to_room_chat, list_rooms
 from rooms.api import toggle_room_subscription, toggle_room_mute
 from notifications.views import render_weekly_digest, email_unsubscribe, email_confirm, email_digest_switch
 from notifications.api import link_telegram
 from notifications.webhooks import webhook_event
-from payments.views.common import membership_expired
-from invites.api import api_gift_invite_link
-from payments.views.stripe import pay, done, stripe_webhook, stop_subscription
 from posts.api import md_show_post, api_show_post, json_feed
 from posts.models.post import Post
 from posts.rss import NewPostsRss
@@ -52,11 +47,11 @@ from users.api import api_profile, api_profile_by_telegram_id, api_profile_tags,
     api_profile_badges, api_profile_badge, api_friend, toggle_tag
 from users.views.delete_account import request_delete_account, confirm_delete_account
 from users.views.friends import friends
-from users.views.messages import on_review, rejected, banned
+from users.views.messages import on_review, rejected, banned, membership_expired
 from users.views.muted import toggle_mute, muted
 from users.views.notes import edit_note
 from users.views.profile import profile, profile_comments, profile_posts, profile_badges
-from users.views.settings import profile_settings, edit_profile, edit_account, edit_notifications, edit_payments, \
+from users.views.settings import profile_settings, edit_profile, edit_account, edit_notifications, \
     edit_bot, edit_data, request_data, edit_sessions, deactivate_session, deactivate_other_sessions
 from users.views.intro import intro
 from map.api import api_create_map_message, api_upvote_map_message
@@ -90,14 +85,8 @@ urlpatterns = [
     path("auth/openid/token", openid_issue_token, name="openid_issue_token"),
     path("auth/openid/revoke", openid_revoke_token, name="openid_revoke_token"),
 
-    path("monies/", pay, name="pay"),
-    path("monies/done/", done, name="done"),
-    path("rubles/", rubles, name="rubles"),
     path("monies/membership_expired/", membership_expired, name="membership_expired"),
-    path("monies/subscription/<str:subscription_id>/stop/", stop_subscription, name="stop_subscription"),
-    path("monies/stripe/webhook/", stripe_webhook, name="stripe_webhook"),
     path("monies/stripe/webhook_tickets/", stripe_ticket_sale_webhook, name="stripe_tickets_webhook"),
-    path("monies/yookassa/webhook/", yookassa_webhook, name="yookassa_webhook"),
 
     path("user/<slug:user_slug>/", profile, name="profile"),
     path("user/<slug:user_slug>.json", api_profile, name="api_profile"),
@@ -120,7 +109,6 @@ urlpatterns = [
     path("user/<slug:user_slug>/edit/account/", edit_account, name="edit_account"),
     path("user/<slug:user_slug>/edit/bot/", edit_bot, name="edit_bot"),
     path("user/<slug:user_slug>/edit/notifications/", edit_notifications, name="edit_notifications"),
-    path("user/<slug:user_slug>/edit/monies/", edit_payments, name="edit_payments"),
     path("user/<slug:user_slug>/edit/data/", edit_data, name="edit_data"),
     path("user/<slug:user_slug>/edit/data/request/", request_data, name="request_user_data"),
     path("user/<slug:user_slug>/edit/sessions/", edit_sessions, name="edit_sessions"),
@@ -187,12 +175,6 @@ urlpatterns = [
     re_path(r"room/(?P<room_slug>[^/]+)/{}/$".format(ORDERING_RE), feed, name="feed_room_ordering"),
     path("label/<slug:label_code>/", feed, name="feed_label"),
     re_path(r"^label/(?P<label_code>[^/]+)/{}/$".format(ORDERING_RE), feed, name="feed_label_ordering"),
-
-    path("invites/", list_invites, name="invites"),
-    path("invites.json", api_gift_invite_link, name="api_gift_invite_link"),
-    path("invites/generate_invite_code/", godmode_generate_invite_code, name="godmode_generate_invite_code"),
-    path("invites/<slug:invite_code>/", show_invite, name="show_invite"),
-    path("invites/<slug:invite_code>/activate/", activate_invite, name="activate_invite"),
 
     path("comment/<uuid:comment_id>/edit/", edit_comment, name="edit_comment"),
     path("comment/<uuid:comment_id>/delete/", delete_comment, name="delete_comment"),

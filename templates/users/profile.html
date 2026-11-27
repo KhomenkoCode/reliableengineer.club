@@ -49,10 +49,6 @@
                     ⚙️&nbsp;Настройки профиля
                 </a>
 
-                <a href="{% url "edit_payments" user.slug %}" class="button">
-                    💎&nbsp;Баланс: {{ user.membership_days_left | cool_number }} {{ user.membership_days_left | rupluralize:"день,дня,дней" }}
-                </a>
-
                 <a href="{% url "friends" user.slug %}" class="button">
                     🤝&nbsp;Мои чуваки
                 </a>

@@ -19,3 +19,13 @@ def rejected(request):
 @require_auth
 def banned(request):
     return render(request, "users/messages/banned.html")
+
+
+def membership_expired(request):
+    if not request.me:
+        return redirect("index")
+
+    if request.me.is_active_membership:
+        return redirect("profile", request.me.slug)
+
+    return render(request, "users/messages/membership_expired.html")

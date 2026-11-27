@@ -1,0 +1,15 @@
+.membership-expired {
+    max-width: 600px;
+    font-size: 140%;
+    margin: 150px auto 50px;
+}
+
+    .membership-expired-title {
+        font-size: 140%;
+        font-weight: 500;
+        padding-top: 20px;
+    }
+
+    .membership-expired-description {
+        padding: 20px 0;
+    }

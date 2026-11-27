@@ -27,48 +27,7 @@
         <div class="stats-title">🏆<br>Доска Почёта</div>
 
         <div class="stats-description">
-            Тут можно посмотреть выданные ачивки, награды, миллионеров Клуба и прочих достойных людей.
-        </div>
-
-        <div class="stats-header">💎 Миллионеры Клуба</div>
-
-        <div class="stats-description">
-            Члены Клуба с самой длинной подпиской.
-            Они помогают Клубу развиваться и оставаться независимым, потому им респект и обнимашки.<br>
-            Продлить свою можно <strong><a href="{% url "edit_payments" me.slug %}">здесь</a></strong>.
-        </div>
-
-        <div class="block stats-top-users">
-            <div class="top-users top-users-big">
-                {% for user in top_users|slice:"0:5" %}
-                    <a class="user user-round zoom-on-hover" href="{% url "profile" user.slug %}">
-                        <span class="user-round-avatar-badge">🏆</span>
-                        <span class="avatar user-round-avatar">
-                            <img src="{{ user.get_avatar }}" alt="Аватар {{ user.full_name }}" loading="lazy" />
-                        </span>
-                        <span class="user-round-name">#{{ forloop.counter }}: {{ user.full_name }}</span>
-                        <span class="user-round-info">до {{ user.membership_expires_at | date:"E Y" }} года</span>
-                    </a>
-                {% endfor %}
-            </div>
-
-            <div class="top-users top-users-medium">
-                {% for user in top_users|slice:"5:19" %}
-                    <a class="user user-round zoom-on-hover" href="{% url "profile" user.slug %}">
-                        <span class="avatar user-round-avatar">
-                            <img src="{{ user.get_avatar }}" alt="Аватар {{ user.full_name }}" loading="lazy" />
-                        </span>
-                        <span class="user-round-name">#{{ forloop.counter|add:5 }}: {{ user.full_name }}</span>
-                        <span class="user-round-info">{{ user.membership_expires_at | date:"F Y" | lower }}</span>
-                    </a>
-                {% endfor %}
-            </div>
-
-            <div class="top-users top-users-small">
-                {% for user in top_users|slice:"19:58" %}
-                    {% include "users/widgets/round.html" with user=user show_name=False %}
-                {% endfor %}
-            </div>
+            Тут можно посмотреть выданные ачивки, награды и прочих достойных людей.
         </div>
 
         <div class="stats-header">🥇 Награды</div>

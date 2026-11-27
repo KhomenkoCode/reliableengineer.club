@@ -50,18 +50,10 @@ def stats(request: HttpRequest) -> HttpResponse:
 
     top_badges = [users_by_id[uid] for uid in top_user_ids if uid in users_by_id][:15]
 
-    top_users = User.objects\
-        .filter(
-            moderation_status=User.MODERATION_STATUS_APPROVED,
-            membership_expires_at__gte=datetime.utcnow() + timedelta(days=70)
-        )\
-        .order_by("-membership_expires_at")[:64]
-
     return render(request, "pages/stats.html", {
         "achievements": achievements,
         "latest_badges": latest_badges,
         "top_badges": top_badges,
-        "top_users": top_users,
     })
 
 

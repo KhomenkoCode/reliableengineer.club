@@ -12,11 +12,8 @@
             Если вам не подходят наши <a href="{% url "show_post" "docs" "about" %}" target="_blank">правила</a>, вы боитесь деанона или пришли «просто почитать посты» рекомендуем сэкономить нам всем время и пойти на <a href="https://ok.ru/" rel="nofollow">Одноклассники</a>, там как-то с этим попроще.
         </div>
 
-        <form action="{% url "pay" %}" method="get">
-
-        <div class="join-subtitle" id="select_package">Пакет брать будем?</div>
-
-        {% include "payments/blocks/packages.html" %}
+        <form action="{% url "join" %}" method="post">
+        {% csrf_token %}
 
         <div class="join-subtitle">Ваш e-mail</div>
 
@@ -28,13 +25,8 @@
 
         <label class="join-consent"><input type="checkbox" name="iconsent" value="true" required> &larr; я даю согласие на обработку <a href="{% url "show_post" "docs" "privacy_policy" %}" target="_blank">персональных данных</a>, соглашаюсь с <a href="{% url "show_post" "docs" "about" %}" target="_blank">правилами</a> Клуба и помню, что мне придётся написать интро и пройти модерацию</label>
 
-        <button type="submit" class="button button-big join-button">Перейти к оплате</button>
+        <button type="submit" class="button button-big join-button">Вступить</button>
 
         </form>
-
-        <div class="block pay-warning" style="margin-top: 100px;">
-            ⚠️ Платежи из <strong>России и некоторых банков Беларуси</strong> больше не проходят из-за санкций.
-            Альтернативные опции оплаты ищите <strong><a href="{% url "show_post" "docs" "blocked_dolor" %}">в нашем гайде</a></strong>.
-        </div>
     </div>
 {% endblock %}

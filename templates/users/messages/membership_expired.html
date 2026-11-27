@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <div class="block membership-expired">
+
+        <div class="membership-expired-title">Ваша клубная карта истекла 💩</div>
+
+        <div class="membership-expired-description">
+            <p>
+                Членство в Клубе теперь бесплатное, но истёкшую карту нужно восстановить вручную.
+            </p>
+            <p>
+                <a href="{% url "show_post" "docs" "contact" %}">Напишите нам</a>, и модераторы её продлят.
+            </p>
+        </div>
+    </div>
+
+
+    <div class="block membership-expired" style="margin-top: 100px;">
+        <div class="membership-expired-title">☠️ Нафиг вас, я хочу удалиться!</div>
+
+        <div class="membership-expired-description">
+            <p>
+                Без проблем. Напишите «{{ settings.GDPR_DELETE_CONFIRMATION }}» в поле внизу — это запустит процесс очистки и удаления вашего профиля из Клуба насовсем.
+            </p>
+        </div>
+
+        <div class="membership-expired-description">
+            <form action="{% url "request_delete_account" %}" method="post" onsubmit="return confirm('Точно?')">
+                {% csrf_token %}
+                <input type="text" name="confirm" placeholder="{{ settings.GDPR_DELETE_CONFIRMATION }}" style="width: 300px;" required>
+                <button type="submit" class="button button-small button-red">Подтверждаю</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}

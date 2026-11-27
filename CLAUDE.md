@@ -41,7 +41,7 @@ uv run flake8 posts/views/posts.py                           # changed files; ma
 ### Members
 
 - `User.moderation_status` moves `intro` → `on_review` (`users/views/intro.py`) → `approved` or `rejected`. Approval and its side effects (intro publication, search index, notification, chat announcement) exist only in the club bot's moderator buttons (`bot/handlers/moderation.py`); editing the field in Godmode skips them. Godmode's `unmoderate` action rejects.
-- Access also requires a future `membership_expires_at`; product activators in `payments/products.py` extend it after Stripe or YooKassa payments.
+- Access also requires a future `membership_expires_at`. Membership is free: `join` in `authn/views/auth.py` creates intro-status members with a 100-year date, and Godmode's prolong action (`users.helpers.extend_membership`) restores expired members. The `payments` and `invites` apps now only keep their models and tables as history; only `tickets` still takes Stripe payments.
 - `User.roles` holds `curator`, `moderator`, and `god`; `is_moderator` and `is_curator` are also true for gods.
 
 ### Posts and comments

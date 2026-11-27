@@ -2,7 +2,7 @@ from django import forms
 from django.shortcuts import render
 
 from notifications.telegram.common import send_telegram_message, ADMIN_CHAT
-from payments.helpers import extend_membership
+from users.helpers import extend_membership
 from users.models.user import User
 
 

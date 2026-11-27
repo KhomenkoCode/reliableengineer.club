@@ -7,26 +7,6 @@ from notifications.helpers import generate_notification_token
 from users.models.user import User
 
 
-def send_registration_email(user: User):
-    registration_template = loader.get_template("notifications/emails/registration.html")
-    send_transactional_email(
-        recipient=user.email,
-        subject=f"Ваша Клубная Карта 🪪",
-        html=registration_template.render({"user": user}),
-        tags=["registration"]
-    )
-
-
-def send_renewal_email(user: User):
-    renewal_template = loader.get_template("notifications/emails/renewal.html")
-    send_transactional_email(
-        recipient=user.email,
-        subject=f"Ваша подписка стала еще длиннее!",
-        html=renewal_template.render({"user": user}),
-        tags=["renewal"]
-    )
-
-
 def send_welcome_drink(user: User):
     welcome_drink_template = loader.get_template("notifications/emails/welcome.html")
     send_transactional_email(

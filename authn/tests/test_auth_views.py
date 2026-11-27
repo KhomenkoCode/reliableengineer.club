@@ -14,7 +14,9 @@ from authn.models.session import Code, Session
 from authn.providers.common import Membership, Platform
 from authn.exceptions import PatreonException
 from club import features
+from club.exceptions import RateLimitException
 from debug.helpers import HelperClient, JWT_STUB_VALUES
+from debug.utils_for_tests import create_approved_user
 from notifications.helpers import generate_notification_token
 from users.models.user import User
 
@@ -114,6 +116,67 @@ class ViewsAuthTests(TestCase):
         self.assertEqual(me["moderation_status"], "approved")
         self.assertEqual(me["roles"], [])
         # todo: check created post (intro)
+
+
+class ViewJoinTests(TestCase):
+    def setUp(self):
+        self.client = HelperClient()
+
+    @patch("authn.views.auth.async_task")
+    def test_join_creates_intro_member_with_free_membership(self, mock_task):
+        response = self.client.post(reverse("join"), data={"email": " New.Member@Example.com ", "iconsent": "true"})
+
+        self.assertContains(response=response, text="Вам отправлен код!", status_code=200)
+        self.assertContains(response=response, text=f'name="goto" value="{reverse("intro")}"')
+        user = User.objects.get(email="new.member@example.com")
+        self.assertEqual(user.moderation_status, User.MODERATION_STATUS_INTRO)
+        self.assertGreater(user.membership_expires_at, datetime.utcnow() + timedelta(days=365 * 99))
+        self.assertTrue(Code.objects.filter(recipient=user.email, user=user).exists())
+        self.assertEqual(
+            [call.args[0].__name__ for call in mock_task.call_args_list],
+            ["send_auth_email", "notify_user_auth"],
+        )
+        self.assertFalse(self.client.is_authorised())
+
+    @patch("authn.views.auth.async_task")
+    def test_join_without_consent_creates_nothing(self, mock_task):
+        response = self.client.post(reverse("join"), data={"email": "no.consent@example.com"})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(User.objects.filter(email="no.consent@example.com").exists())
+        mock_task.assert_not_called()
+
+    @patch("authn.views.auth.async_task")
+    def test_join_with_invalid_email_creates_nothing(self, mock_task):
+        users_before = User.objects.count()
+
+        response = self.client.post(reverse("join"), data={"email": "not-an-email", "iconsent": "true"})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(User.objects.count(), users_before)
+        mock_task.assert_not_called()
+
+    @patch("authn.views.auth.async_task")
+    def test_join_with_existing_email_keeps_account_and_membership(self, mock_task):
+        existing = create_approved_user("existing_member")
+        expires_at = existing.membership_expires_at
+
+        response = self.client.post(reverse("join"), data={"email": existing.email, "iconsent": "true"})
+
+        self.assertContains(response=response, text="Вам отправлен код!", status_code=200)
+        self.assertEqual(User.objects.filter(email=existing.email).count(), 1)
+        existing.refresh_from_db()
+        self.assertEqual(existing.membership_expires_at, expires_at)
+        self.assertEqual(existing.moderation_status, User.MODERATION_STATUS_APPROVED)
+
+    @patch("authn.views.auth.async_task")
+    @patch("authn.views.auth.Code.create_for_user", side_effect=RateLimitException())
+    def test_join_rate_limit_does_not_leave_new_user(self, mock_create_code, mock_task):
+        response = self.client.post(reverse("join"), data={"email": "limited@example.com", "iconsent": "true"})
+
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(User.objects.filter(email="limited@example.com").exists())
+        mock_task.assert_not_called()
 
 
 class ViewEmailLoginTests(TestCase):

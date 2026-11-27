@@ -18,18 +18,6 @@
             Отныне она будет украшать {% if user_badge.comment %}его комментарий{% else %}сам пост{% endif %} и профиль.
         </p>
 
-        {% if show_funds_warning %}
-            <p style="font-weight: 500; font-size: 140%; margin: 50px 30px 0;">
-                🚨 Кстати, у вас {{ membership_days_remaining|rupluralize:"остался,осталось,осталось" }}
-                всего {{ membership_days_remaining|floor }} {{ membership_days_remaining|rupluralize:"день,дня,дней" }} членства.
-                Не забудьте <a href="{% url "edit_payments" me.slug %}">пополнить их</a>, чтобы не потерять аккаунт в Клубе.
-            </p>
-
-            <p>
-                <a class="button" href="{% url "edit_payments" me.slug %}">♥️ Пополнить баланс</a>
-            </p>
-        {% endif %}
-
         <p>&nbsp;</p>
 
         <p>

@@ -13,7 +13,6 @@ from notifications.email.sender import send_transactional_email
 from notifications.telegram.achievements import notify_user_new_achievement
 from notifications.telegram.common import Chat, send_telegram_message
 
-from payments.helpers import parse_stripe_webhook_event
 from tickets.models import Ticket, TicketSale
 from users.models.achievements import UserAchievement
 from users.models.user import User
@@ -22,6 +21,25 @@ log = logging.getLogger()
 
 STRIPE_TICKETS_WEBHOOK_SECRET = os.getenv("STRIPE_TICKETS_WEBHOOK_SECRET")
 STRIPE_TICKETS_API_KEY = os.getenv("STRIPE_TICKETS_API_KEY")
+
+
+def parse_stripe_webhook_event(request, webhook_secret, **kwargs):
+    payload = request.body
+    sig_header = request.META.get("HTTP_STRIPE_SIGNATURE")
+
+    if not payload or not sig_header:
+        raise BadRequest(code=400, message="[invalid payload]")
+
+    try:
+        event = stripe.Webhook.construct_event(
+            payload, sig_header, webhook_secret, **kwargs
+        )
+    except ValueError:
+        raise BadRequest(code=400, message="[invalid payload]")
+    except stripe.error.SignatureVerificationError:
+        raise BadRequest(code=400, message="[invalid signature]")
+
+    return event
 
 
 def stripe_ticket_sale_webhook(request):

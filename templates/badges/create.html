@@ -46,7 +46,7 @@
                 </p>
 
                 <p>
-                    <strong>Ваш баланс:</strong> <span class="badge-price">💎 <a href="{% url "edit_payments" me.slug %}">{{ me.membership_days_left|floor }} {{ me.membership_days_left|rupluralize:"день,дня,дней" }}</a></span>
+                    <strong>Ваш баланс:</strong> <span class="badge-price">💎 {{ me.membership_days_left|floor }} {{ me.membership_days_left|rupluralize:"день,дня,дней" }}</span>
                 </p>
             </div>
 
