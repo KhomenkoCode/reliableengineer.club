@@ -29,7 +29,7 @@ def command_report(update: Update, context: CallbackContext) -> None:
     # Validate input
     if not reply and not comment:
         message.reply_text(
-            "Нужно либо ответить на сообщение с комментарием (/report спам), либо написать /report текст",
+            "Either reply to a message with a comment (/report spam) or write /report followed by text",
             quote=True
         )
         return None
@@ -50,14 +50,14 @@ def command_report(update: Update, context: CallbackContext) -> None:
 
     # Chat info
     chat = message.chat
-    chat_title = chat.title or chat.full_name or "Личные сообщения"
+    chat_title = chat.title or chat.full_name or "Direct messages"
 
     room = None
     if chat.type != TGChat.PRIVATE:
         room = Room.objects.filter(telegram_chat_id=chat.id).first()
 
     if chat.type == TGChat.PRIVATE:
-        chat_text = "Репорт из бота"
+        chat_text = "Report from the bot"
     else:
         chat_text = html.escape(chat_title)
         if room:
@@ -67,7 +67,7 @@ def command_report(update: Update, context: CallbackContext) -> None:
             chat_text = f'<a href="{room_url}">{chat_text}</a>'
 
     # Reported user
-    reported_text = "Неизвестно"
+    reported_text = "Unknown"
     replied_message_text = ""
 
     if reply:
@@ -88,7 +88,7 @@ def command_report(update: Update, context: CallbackContext) -> None:
                 })
                 reported_text = f'<a href="{profile_url}">{reported_text}</a>'
             else:
-                reported_text += " — Юзер не из Клуба"
+                reported_text += " (not a Club member)"
 
         # Message content
         if original.text:
@@ -96,22 +96,22 @@ def command_report(update: Update, context: CallbackContext) -> None:
         elif original.caption:
             replied_message_text = html.escape(original.caption)
         else:
-            replied_message_text = "[медиа/не текст]"
+            replied_message_text = "[media/not text]"
 
     # Build final message
     report_text = f"""
-🚨 <b>Новый репорт</b>
+🚨 <b>New report</b>
 
-<b>Чат:</b> {chat_text}
-<b>Отправитель репорта:</b> {reporter_text}
+<b>Chat:</b> {chat_text}
+<b>Reported by:</b> {reporter_text}
 """
 
     if reply:
-        report_text += f"<b>На кого:</b> {reported_text}\n"
-        report_text += f"<b>Сообщение:</b>\n<blockquote>{replied_message_text}</blockquote>\n"
+        report_text += f"<b>Reported user:</b> {reported_text}\n"
+        report_text += f"<b>Message:</b>\n<blockquote>{replied_message_text}</blockquote>\n"
 
     if comment:
-        report_text += f"<b>Комментарий:</b>\n{html.escape(comment)}\n"
+        report_text += f"<b>Comment:</b>\n{html.escape(comment)}\n"
 
     # Send to admin chat
     context.bot.send_message(
@@ -122,7 +122,7 @@ def command_report(update: Update, context: CallbackContext) -> None:
     )
 
     message.reply_text(
-        "Спасибо, репорт отправлен 👍",
+        "Thanks, report sent 👍",
         quote=True
     )
 

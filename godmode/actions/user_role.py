@@ -7,13 +7,13 @@ from users.utils import is_role_manageable_by_user
 
 class UserRoleForm(forms.Form):
     role_action = forms.ChoiceField(
-        label="Выбрать действие",
-        choices=[(None, "---"), ("add", "Добавить роль"), ("delete", "Удалить роль")],
+        label="Choose an action",
+        choices=[(None, "---"), ("add", "Add role"), ("delete", "Remove role")],
         required=True,
     )
 
     role = forms.ChoiceField(
-        label="Выбрать роль",
+        label="Choose a role",
         choices=[],
         required=True,
     )
@@ -47,8 +47,8 @@ def post_role_action(request, user: User, **context):
                 user.save()
                 return render(request, "godmode/message.html", {
                     **context,
-                    "title": f"Юзеру {user.full_name} выдали роль {role}",
-                    "message": f"Ура 🎉",
+                    "title": f"{user.full_name} got the role {role}",
+                    "message": f"Hooray 🎉",
                 })
 
             if data["role_action"] == "delete" and role in user.roles:
@@ -56,14 +56,14 @@ def post_role_action(request, user: User, **context):
                 user.save()
                 return render(request, "godmode/message.html", {
                     **context,
-                    "title": f"У юзера {user.full_name} отобрали роль {role}",
-                    "message": f"Ура 🎉",
+                    "title": f"{user.full_name} lost the role {role}",
+                    "message": f"Hooray 🎉",
                 })
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Ничего не произошло...",
-            "message": f"Странна",
+            "title": f"Nothing happened...",
+            "message": f"Weird",
         })
     else:
         return render(request, "godmode/action.html", {

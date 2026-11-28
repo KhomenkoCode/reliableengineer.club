@@ -3,12 +3,12 @@
 {% load paginator %}
 
 {% block title %}
-    Закладки — {{ block.super }}
+    Bookmarks — {{ block.super }}
 {% endblock %}
 
 {% block feed_content %}
     <div class="bookmarks">
-        <div class="bookmarks-title">Мои закладки</div>
+        <div class="bookmarks-title">My bookmarks</div>
 
         <div class="bookmarks-list">
             {% for post in posts %}
@@ -17,7 +17,7 @@
 
             {% if not posts %}
                 <div class="bookmarks-list-placeholder">
-                    Сюда можно сохранять всякие крутые посты, используя волшебный флажочек <i class="far fa-bookmark"></i>
+                    Save cool posts here using the magic little flag <i class="far fa-bookmark"></i>
                 </div>
             {% endif %}
 

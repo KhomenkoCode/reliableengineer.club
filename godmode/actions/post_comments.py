@@ -9,7 +9,7 @@ from posts.models.post import Post
 
 class PostCommentsForm(forms.Form):
     toggle_is_commentable = forms.BooleanField(
-        label="Закрыть комменты (повторный клик переоткроет заново)",
+        label="Close comments (clicking again reopens them)",
         required=True,
     )
 
@@ -35,8 +35,8 @@ def post_comments_action(request, post: Post, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Настройки поста «{post.title}» сохранены",
-            "message": f"Ура 🎉",
+            "title": f"Settings for post “{post.title}” saved",
+            "message": f"Hooray 🎉",
         })
     else:
         return render(request, "godmode/action.html", {

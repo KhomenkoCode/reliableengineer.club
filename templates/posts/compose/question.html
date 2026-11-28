@@ -2,44 +2,44 @@
 
 {% block title %}
     {% if mode == "create" %}
-        Новый вопрос — {{ block.super }}
+        New question — {{ block.super }}
     {% else %}
-        Редактируем вопрос — {{ block.super }}
+        Editing question — {{ block.super }}
     {% endif %}
 {% endblock %}
 
 {% block content %}
     <div class="content compose">
         {% if mode == "create" %}
-            <div class="content-header">Новый вопрос</div>
+            <div class="content-header">New question</div>
         {% else %}
-            <div class="content-header">Редактируем вопрос</div>
+            <div class="content-header">Editing question</div>
         {% endif %}
 
         {% if mode == "create" or form.instance.visibility == "draft" %}
             <div class="content-description content-description-left">
                 <p>
-                    ⁉️ <strong>Хороший вопрос — ответы на который интересны не только автору.</strong> Он запускает дискуссию и обмен опытом.
+                    ⁉️ <strong>A good question is one whose answers interest more than just the author.</strong> It starts a discussion and an exchange of experience.
                 </p>
 
                 <p>
-                    1️⃣ <strong>Вопросы с однозначным ответом или личным советом лучше сразу задавать <a href="{% url "network" %}" target="_blank">в наших чатах</a>.</strong> Там намного проще решить проблему или получить консультацию.
+                    1️⃣ <strong>Questions with a single answer or asking for personal advice are better asked right away <a href="{% url "network" %}" target="_blank">in our chats</a>.</strong> It's much easier to solve a problem or get advice there.
                 </p>
 
                 <p>
-                    📰 <strong>Заголовок должен сразу давать понять суть</strong>, а не заигрывать с аудиторией</li>
+                    📰 <strong>The title should make the point clear right away</strong>, not tease the audience</li>
                 </p>
 
                 <p>
-                    🥩 <strong>DYOR — Do Your Own Research.</strong> Перед созданием вопроса проведите своё исследование и поделитесь результатами. Вопросы без рисёрча и примеров с большой вероятностью улетают.
+                    🥩 <strong>DYOR: Do Your Own Research.</strong> Before asking, do your own research and share the results. Questions without research or examples are very likely to be removed.
                 </p>
 
                 <p>
-                    🤔 <strong>Вопросы находятся под усиленной модерацией.</strong> Абстрактные, короткие и нарушающие правила вопросы будут молча удаляться.
+                    🤔 <strong>Questions are under stricter moderation.</strong> Abstract, short or rule-breaking questions will be quietly deleted.
                 </p>
 
                 <p>
-                    ✅ Читайте наш <strong><a href="{{ settings.POSTING_GUIDE_URL }}#Voprosy">гайд по хорошему контенту</a></strong>.
+                    ✅ Read our <strong><a href="{{ settings.POSTING_GUIDE_URL }}#Voprosy">guide to good content</a></strong>.
                 </p>
             </div>
         {% endif %}
@@ -58,8 +58,8 @@
                     {{ form.text }}
                     {% if form.text.errors %}<span class="compose-form-errors">{{ form.text.errors }}</span>{% endif %}
                     <span class="form-row-help form-row-help-wide">
-                        Можно использовать <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a>.
-                        Для загрузки картинок просто перетащите их в редактор.
+                        You can use <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a>.
+                        To upload images, just drag them into the editor.
                     </span>
                 </div>
 

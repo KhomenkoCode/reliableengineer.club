@@ -74,7 +74,7 @@ class TestRenderComment(TestCase):
         context = {"request": None}
         result = render_comment(context, self.comment)
 
-        self.assertIn("удален", result)
+        self.assertIn("deleted", result)
 
 
 class TestCommentTree(TestCase):

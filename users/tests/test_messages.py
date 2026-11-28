@@ -38,7 +38,7 @@ class TestMembershipExpiredView(TestCase):
 
         # when
         response = client.get(reverse('membership_expired'))
-        self.assertContains(response=response, text="Ваша клубная карта истекла", status_code=200)
+        self.assertContains(response=response, text="Your Club membership has expired", status_code=200)
 
     def test_user_unauthorized(self):
         # given

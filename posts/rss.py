@@ -7,7 +7,7 @@ from posts.models.post import Post
 
 
 class NewPostsRss(Feed):
-    title = "reliableengineer.club: Новые посты"
+    title = "reliableengineer.club: New posts"
     link = "/posts.rss"
     description = ""
     limit = 20

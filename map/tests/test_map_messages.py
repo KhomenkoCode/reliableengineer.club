@@ -37,7 +37,7 @@ class TestCreateMapMessage(TestCase):
         self.url = "/map/messages.json"
 
     def _post(self, **kwargs):
-        data = dict(text="Привет с карты", latitude=52.52, longitude=13.4)
+        data = dict(text="Hello from the map", latitude=52.52, longitude=13.4)
         data.update(kwargs)
         return self.client.post(self.url, data=data)
 
@@ -46,13 +46,13 @@ class TestCreateMapMessage(TestCase):
 
         self.assertEqual(response.status_code, 200)
         message = MapMessages.objects.get(author=self.user)
-        self.assertEqual(message.text, "Привет с карты")
+        self.assertEqual(message.text, "Hello from the map")
         self.assertAlmostEqual(message.latitude, 52.52)
         self.assertAlmostEqual(message.longitude, 13.4)
 
         feature = response.json()["feature"]
         self.assertEqual(feature["properties"]["id"], str(message.id))
-        self.assertEqual(feature["properties"]["text"], "Привет с карты")
+        self.assertEqual(feature["properties"]["text"], "Hello from the map")
         self.assertEqual(feature["properties"]["author_url"], f"/user/{self.user.slug}/")
         self.assertEqual(feature["geometry"]["coordinates"], [13.4, 52.52])
         self.assertFalse(response.json()["can_post"])
@@ -104,10 +104,10 @@ class TestCreateMapMessage(TestCase):
     def test_allows_only_one_message_a_day(self):
         self._post()
 
-        response = self._post(text="И ещё одно")
+        response = self._post(text="And one more")
 
         self.assertEqual(response.status_code, 400)
-        self.assertEqual(response.json()["error"]["title"], "Подождите 24 часа")
+        self.assertEqual(response.json()["error"]["title"], "Wait 24 hours")
         self.assertEqual(MapMessages.objects.count(), 1)
 
     def test_allows_the_next_message_when_the_cooldown_is_over(self):
@@ -116,7 +116,7 @@ class TestCreateMapMessage(TestCase):
             created_at=datetime.utcnow() - MapMessages.POST_COOLDOWN - timedelta(minutes=1)
         )
 
-        response = self._post(text="Прошли сутки")
+        response = self._post(text="A day has passed")
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(MapMessages.objects.count(), 2)
@@ -127,7 +127,7 @@ class TestCreateMapMessage(TestCase):
                 _login(self.client, _create_user(suffix, roles=[role]))
                 self._post()
 
-                response = self._post(text="И ещё одно")
+                response = self._post(text="And one more")
 
                 self.assertEqual(response.status_code, 200)
                 self.assertTrue(response.json()["can_post"])
@@ -136,7 +136,7 @@ class TestCreateMapMessage(TestCase):
         self._post()
         _login(self.client, _create_user("another_author"))
 
-        response = self._post(text="Я тут впервые")
+        response = self._post(text="First time here")
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(MapMessages.objects.count(), 2)
@@ -156,9 +156,9 @@ class TestVisibleMapMessages(TestCase):
     @patch.object(MapMessages, "MAX_MESSAGES_ON_MAP", 2)
     def test_shows_only_the_latest_messages(self):
         now = datetime.utcnow()
-        newest = self._create("новое", now)
-        newer = self._create("посвежее", now - timedelta(days=1))
-        self._create("старое", now - timedelta(days=2))
+        newest = self._create("newest", now)
+        newer = self._create("newer", now - timedelta(days=1))
+        self._create("old", now - timedelta(days=2))
 
         visible = MapMessages.visible_for_user(self.user)
 
@@ -167,11 +167,11 @@ class TestVisibleMapMessages(TestCase):
     @patch.object(MapMessages, "MAX_MESSAGES_ON_MAP", 1)
     def test_shows_popular_messages_no_matter_how_old(self):
         now = datetime.utcnow()
-        newest = self._create("новое", now)
+        newest = self._create("newest", now)
         popular = self._create(
-            "древнее, но популярное", now - timedelta(days=100), upvotes=MapMessages.POPULAR_UPVOTES + 1
+            "ancient but popular", now - timedelta(days=100), upvotes=MapMessages.POPULAR_UPVOTES + 1
         )
-        self._create("просто старое", now - timedelta(days=100), upvotes=MapMessages.POPULAR_UPVOTES)
+        self._create("just old", now - timedelta(days=100), upvotes=MapMessages.POPULAR_UPVOTES)
 
         visible = MapMessages.visible_for_user(self.user)
 
@@ -183,7 +183,7 @@ class TestUpvoteMapMessage(TestCase):
         self.author = _create_user("vote_author")
         self.voter = _create_user("voter")
         self.message = MapMessages.objects.create(
-            author=self.author, text="Хорошее сообщение", latitude=1.0, longitude=2.0
+            author=self.author, text="Good message", latitude=1.0, longitude=2.0
         )
         self.url = f"/map/messages/{self.message.id}/votes.json"
         _login(self.client, self.voter)
@@ -259,22 +259,22 @@ class TestMapMessagesGeoJson(TestCase):
         self.user = _create_user("geojson_author", avatar="https://example.com/a.jpg")
 
     def test_serializes_messages_into_feature_collection(self):
-        MapMessages.objects.create(author=self.user, text="Первое", latitude=1.5, longitude=2.5)
-        MapMessages.objects.create(author=self.user, text="Второе", latitude=3.5, longitude=4.5)
+        MapMessages.objects.create(author=self.user, text="First", latitude=1.5, longitude=2.5)
+        MapMessages.objects.create(author=self.user, text="Second", latitude=3.5, longitude=4.5)
 
         geojson = json.loads(map_messages_geo_json(MapMessages.objects.all()))
 
         self.assertEqual(geojson["type"], "FeatureCollection")
-        self.assertEqual({f["properties"]["text"] for f in geojson["features"]}, {"Первое", "Второе"})
+        self.assertEqual({f["properties"]["text"] for f in geojson["features"]}, {"First", "Second"})
         self.assertEqual(
             geojson["features"][0]["properties"]["author_avatar"], "https://example.com/a.jpg"
         )
 
     def test_marks_messages_the_user_wrote_or_already_voted_for(self):
         voter = _create_user("geojson_voter")
-        mine = MapMessages.objects.create(author=voter, text="Моё", latitude=1.0, longitude=1.0)
-        voted = MapMessages.objects.create(author=self.user, text="За это я голосовал", latitude=2.0, longitude=2.0)
-        untouched = MapMessages.objects.create(author=self.user, text="Чужое", latitude=3.0, longitude=3.0)
+        mine = MapMessages.objects.create(author=voter, text="Mine", latitude=1.0, longitude=1.0)
+        voted = MapMessages.objects.create(author=self.user, text="I voted for this", latitude=2.0, longitude=2.0)
+        untouched = MapMessages.objects.create(author=self.user, text="Someone else's", latitude=3.0, longitude=3.0)
         MapMessageVote.upvote(user=voter, message=voted)
 
         geojson = json.loads(map_messages_geo_json(MapMessages.objects_for_user(voter), voter))

@@ -1,13 +1,13 @@
 {% if post.is_public %}
     {% if post.room_id and post.is_room_only %}
-        <i class="fas fa-globe-americas"></i>&nbsp;Публичный пост для комнаты «{{ post.room.title }}»
+        <i class="fas fa-globe-americas"></i>&nbsp;Public post for the room “{{ post.room.title }}”
     {% else %}
-        <i class="fas fa-globe-americas"></i>&nbsp;Публичный пост
+        <i class="fas fa-globe-americas"></i>&nbsp;Public post
     {% endif %}
 {% else %}
     {% if post.room_id and post.is_room_only %}
-        <i class="fas fa-lock"></i>&nbsp;Только для комнаты «{{ post.room.title }}»
+        <i class="fas fa-lock"></i>&nbsp;Only for the room “{{ post.room.title }}”
     {% else %}
-        <i class="fas fa-lock"></i>&nbsp;Только для своих
+        <i class="fas fa-lock"></i>&nbsp;Members only
     {% endif %}
 {% endif %}

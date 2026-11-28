@@ -2,17 +2,17 @@
 {% load static %}
 
 {% block title %}
-    Приложение: {{ app.name }} — {{ block.super }}
+    App: {{ app.name }} — {{ block.super }}
 {% endblock %}
 
 {% block content %}
     <div class="content">
         <div class="profile-header">
-            Приложение: {{ app.name }}
+            App: {{ app.name }}
         </div>
 
         <div class="block">
-            <div class="block-header">🪙 Важные штуки</div>
+            <div class="block-header">🪙 Important stuff</div>
 
             <div class="block-description">
                 <strong>OAuth Client ID:</strong>
@@ -36,7 +36,7 @@
         </div>
 
         <div class="block">
-            <div class="block-header">✍️ Редактировать приложение</div>
+            <div class="block-header">✍️ Edit app</div>
 
             <div class="block-description">
                 <form action="." method="post" enctype="multipart/form-data">
@@ -52,7 +52,7 @@
                         </div>
                     {% endfor %}
 
-                    <button type="submit" class="button">Сохранить</button>
+                    <button type="submit" class="button">Save</button>
                 </form>
             </div>
         </div>
@@ -60,11 +60,11 @@
         <br><br><br><br>
 
         <div class="block">
-            <div class="block-header">☢️ Опасная зона ☢️</div>
+            <div class="block-header">☢️ Danger zone ☢️</div>
 
             <div class="block-description block-description-center">
                 <form action="{% url "delete_app" app.id %}" method="post">
-                    <button class="button button-red" onclick="return confirm('Точно удалить? Все токены будут обнулены');">Удалить приложение</button>
+                    <button class="button button-red" onclick="return confirm('Really delete? All tokens will be revoked');">Delete app</button>
                 </form>
             </div>
         </div>

@@ -22,7 +22,7 @@ class CollectibleTagField(forms.CharField):
     widget = forms.TextInput(attrs={
         "minlength": 5,
         "maxlength": 32,
-        "title": "Тег обязан начинаться с emoji, потом пробел, а потом название не длиннее 32 символов"
+        "title": "A tag must start with an emoji, then a space, then a name of up to 32 characters"
     })
 
     def prepare_value(self, value):
@@ -37,14 +37,14 @@ class CollectibleTagField(forms.CharField):
             return None
 
         if " " not in value:
-            raise ValidationError("Тег обязан начинаться с emoji, потом идёт пробел, потом название")
+            raise ValidationError("A tag must start with an emoji, followed by a space and then a name")
 
         tag_emoji, tag_text = value.split(" ", 1)
         if not EMOJI_RE.match(tag_emoji):
-            raise ValidationError("Тег обязан начинаться с emoji")
+            raise ValidationError("A tag must start with an emoji")
 
         if not tag_text:
-            raise ValidationError("Название тега не может быть пустым")
+            raise ValidationError("The tag name can't be empty")
 
         tag_code = slugify_filename(value).lower()
         if not tag_code:
@@ -62,24 +62,24 @@ class CollectibleTagField(forms.CharField):
 
 class AbstractPostForm(forms.ModelForm):
     room = forms.ModelChoiceField(
-        label="Комната",
+        label="Room",
         required=False,
         blank=True,
         queryset=Room.visible_rooms().order_by("title"),
     )
     collectible_tag_code = CollectibleTagField(
-        label="Прикрепить коллекционный тег",
+        label="Attach a collectible tag",
         max_length=32,
         required=False,
     )
     is_room_only = forms.BooleanField(
-        label="Пост только для этой комнаты (не отображается на главной)",
+        label="Post only for this room (not shown on the main page)",
         initial=False,
         required=False
     )
     is_public = forms.ChoiceField(
-        label="Виден ли в большой интернет?",
-        choices=((True, "Публичный пост"), (False, "Только для своих")),
+        label="Visible to the outside internet?",
+        choices=((True, "Public post"), (False, "Members only")),
         widget=forms.RadioSelect(attrs={"required": "required"}),
         required=False
     )
@@ -107,11 +107,11 @@ class AbstractPostForm(forms.ModelForm):
         seen = set()
         duplicated_coauthors = [coauthor for coauthor in coauthors if coauthor in seen or seen.add(coauthor)]
         if duplicated_coauthors:
-            raise ValidationError("Пользователи уже соавторы: {}".format(', '.join(duplicated_coauthors)))
+            raise ValidationError("Users are already co-authors: {}".format(', '.join(duplicated_coauthors)))
 
         non_existing_coauthors = [coauthor for coauthor in coauthors if not User.objects.filter(slug=coauthor).exists()]
         if non_existing_coauthors:
-            raise ValidationError("Несуществующие пользователи: {}".format(', '.join(non_existing_coauthors)))
+            raise ValidationError("Users don't exist: {}".format(', '.join(non_existing_coauthors)))
 
         return coauthors
 
@@ -124,14 +124,14 @@ class AbstractPostForm(forms.ModelForm):
         # already moderated posts cannot change "room-only" setting
         if self.instance.moderation_status in [Post.MODERATION_APPROVED, Post.MODERATION_FORGIVEN]:
             if new_value and self.instance.is_room_only:
-                raise ValidationError("Нельзя вытаскивать посты обратно из комнат. Только модератор может это сделать")
+                raise ValidationError("Posts can't be moved back out of rooms. Only a moderator can do that")
 
         return new_value
 
 
 class IntroForm(forms.ModelForm):
     text = forms.CharField(
-        label="Текст интро",
+        label="Intro text",
         required=True,
         max_length=500000,
         min_length=600,
@@ -153,27 +153,27 @@ class IntroForm(forms.ModelForm):
 
 class PostTextForm(AbstractPostForm):
     title = forms.CharField(
-        label="Заголовок",
+        label="Title",
         required=True,
         max_length=128,
-        widget=forms.TextInput(attrs={"placeholder": "Заголовок 🤙"}),
+        widget=forms.TextInput(attrs={"placeholder": "Title 🤙"}),
     )
     text = forms.CharField(
-        label="Текст поста",
+        label="Post text",
         required=True,
         max_length=500000,
         widget=forms.Textarea(
             attrs={
                 "maxlength": 500000,
                 "class": "markdown-editor-full",
-                "placeholder": "Дорогой Мартин Алексеевич…"
+                "placeholder": "Dear Martin…"
             }
         ),
     )
     coauthors = SimpleArrayField(
         forms.CharField(max_length=32),
         max_length=10,
-        label="Соавторы поста",
+        label="Post co-authors",
         required=False,
     )
 
@@ -192,15 +192,15 @@ class PostTextForm(AbstractPostForm):
 
 class PostLinkForm(AbstractPostForm):
     url = forms.URLField(
-        label="Ссылка",
+        label="Link",
         required=True,
-        widget=forms.TextInput(attrs={"placeholder": "Вставьте ссылку сюда 🤏"}),
+        widget=forms.TextInput(attrs={"placeholder": "Paste the link here 🤏"}),
     )
     title = forms.CharField(
-        label="Заголовок",
+        label="Title",
         required=True,
         max_length=128,
-        widget=forms.TextInput(attrs={"placeholder": "Заголовок ссылки"}),
+        widget=forms.TextInput(attrs={"placeholder": "Link title"}),
     )
     text = forms.CharField(
         label="TL;DR",
@@ -212,10 +212,10 @@ class PostLinkForm(AbstractPostForm):
                 "maxlength": 50000,
                 "class": "markdown-editor-full",
                 "data-listen": "keyup",
-                "placeholder": "Напишите TL;DR чтобы сэкономить другим время."
-                               "\n\nКоротко расскажите о чем ссылка, перечислите основные моменты, "
-                               "которые вас зацепили, и почему каждый из нас должен пойти её прочитать."
-                               "\n\nЕсли тема подразумевает дискуссию — задайте пару вопросов от себя.",
+                "placeholder": "Write a TL;DR to save others time."
+                               "\n\nBriefly say what the link is about, list the key points "
+                               "that caught your attention and why each of us should go read it."
+                               "\n\nIf the topic invites discussion, ask a couple of questions of your own.",
             }
         ),
     )
@@ -249,23 +249,23 @@ class PostLinkForm(AbstractPostForm):
 
 class PostQuestionForm(AbstractPostForm):
     title = forms.CharField(
-        label="Заголовок",
+        label="Title",
         required=True,
         max_length=128,
-        widget=forms.TextInput(attrs={"placeholder": "Вопрос кратко и четко 🤔"}),
+        widget=forms.TextInput(attrs={"placeholder": "Your question, short and clear 🤔"}),
     )
     text = forms.CharField(
-        label="Развернутая версия",
+        label="Detailed version",
         required=True,
         max_length=500000,
         widget=forms.Textarea(
             attrs={
                 "maxlength": 500000,
                 "class": "markdown-editor-full",
-                "placeholder": "Больше подробностей — быстрее кто-нибудь сможет вам помочь. "
-                               "Но и перебарщивать не стоит. "
-                               "\n\nОсобенно полезно будет узнать какие решения "
-                               "вы уже попробовали и почему они не подошли.",
+                "placeholder": "The more details, the sooner someone can help you. "
+                               "But don't overdo it. "
+                               "\n\nIt's especially useful to know which solutions "
+                               "you've already tried and why they didn't work.",
             }
         ),
     )
@@ -284,22 +284,23 @@ class PostQuestionForm(AbstractPostForm):
 
 class PostRequestForm(AbstractPostForm):
     title = forms.CharField(
-        label="Хочу пост:",
+        label="I want a post:",
         required=True,
         max_length=128,
-        widget=forms.TextInput(attrs={"placeholder": "как получить альтушку с госуслуг"}),
+        widget=forms.TextInput(attrs={"placeholder": "how to get a relocation visa without losing your mind"}),
     )
     text = forms.CharField(
-        label="Расскажите подробнее о чем бы вы хотели прочитать в посте, "
-               "на какие вопросы получить ответы и какой личный опыт интересует 👇",
+        label="Tell us more about what you'd like to read in the post, "
+               "which questions you want answered and what personal experience interests you 👇",
         required=True,
         max_length=5000,
         widget=forms.Textarea(
             attrs={
                 "maxlength": 5000,
                 "class": "markdown-editor-full",
-                "placeholder": "Чтобы автору не пришлось переспрашивать вас в комментах «а про что конкретно хотелось бы узнать?», "
-                               "опишите все свои вопросы здесь..."
+                "placeholder": "So the author doesn't have to ask you in the comments "
+                               "“what exactly would you like to know?”, "
+                               "describe all your questions here..."
             }
         ),
     )
@@ -327,74 +328,74 @@ class PostEventForm(AbstractPostForm):
         super().__init__(*args, **kwargs)
 
     title = forms.CharField(
-        label="Название события",
+        label="Event name",
         required=True,
         max_length=128,
-        widget=forms.TextInput(attrs={"placeholder": "Название и дата события 📅"}),
+        widget=forms.TextInput(attrs={"placeholder": "Event name and date 📅"}),
     )
     event_day = forms.ChoiceField(
-        label="День",
+        label="Day",
         required=True,
         initial=lambda: datetime.utcnow().day,
         choices=[(i, i) for i in range(1, 32)],
     )
     event_month = forms.ChoiceField(
-        label="Месяц",
+        label="Month",
         required=True,
         initial=lambda: datetime.utcnow().month,
         choices=[
-            (1, "января"),
-            (2, "февраля"),
-            (3, "марта"),
-            (4, "апреля"),
-            (5, "мая"),
-            (6, "июня"),
-            (7, "июля"),
-            (8, "августа"),
-            (9, "сентября"),
-            (10, "октября"),
-            (11, "ноября"),
-            (12, "декабря"),
+            (1, "January"),
+            (2, "February"),
+            (3, "March"),
+            (4, "April"),
+            (5, "May"),
+            (6, "June"),
+            (7, "July"),
+            (8, "August"),
+            (9, "September"),
+            (10, "October"),
+            (11, "November"),
+            (12, "December"),
         ]
     )
     event_time = forms.TimeField(
-        label="Время",
+        label="Time",
         required=True,
         widget=forms.TimeInput(attrs={"type": "time", "value": "10:00"}),
     )
     event_timezone = forms.ChoiceField(
-        label="Таймзона",
+        label="Time zone",
         required=True,
         choices=settings.SUPPORTED_TIME_ZONES
     )
     event_location = forms.CharField(
-        label="Локейшен",
+        label="Location",
         required=True,
         max_length=140,
-        widget=forms.TextInput(attrs={"placeholder": "📍 Адрес или ссылка"}),
+        widget=forms.TextInput(attrs={"placeholder": "📍 Address or link"}),
     )
     text = forms.CharField(
-        label="Развернутое описание",
+        label="Detailed description",
         required=True,
         max_length=500000,
-        initial="Расскажите кратко, что за мероприятие и зачем туда идти: "
-                "какой формат, какие активности планируются. "
-                "Если это серия ивентов, дайте ссылку на предыдущее или расскажите, как прошло.\n\n"
-                "# Для кого мероприятие\n\n"
-                "Если мероприятие тематическое (например, киноклуб или хакатон), "
-                "расскажите какой минимальный порог вхождения или как нужно подготовиться.\n"
-                "Зовёте в бар? Расскажите, чем он знаменит и что в меню.\n\n"
-                "# Регистрация\n\n"
-                "Если требуется регистрация, то как это сделать, например, "
-                "заполнить форму или отметиться в комментариях.\n\n"
-                "# Где и когда\n\n"
-                "Во сколько запланирован сбор и до скольких примерно продлится мероприятие. "
-                "Как найти вход, приложите ссылку на карту или нарисуйте маршрут.\n\n"
-                "# Ограничения\n\n"
-                "Есть ограничения по вместимости? Не пускают с собаками? Нельзя алкоголь?\n"
-                "# Контакты\n\n"
-                "Контакты организаторов или чатик, "
-                "куда можно присылать вопросы и обсуждать организацию.",
+        initial="Briefly describe the event and why people should come: "
+                "the format and planned activities. "
+                "If it's part of a series, link to the previous one or tell us how it went.\n\n"
+                "# Who it's for\n\n"
+                "If the event has a theme (for example, a film club or a hackathon), "
+                "explain the minimum entry level or how to prepare.\n"
+                "Inviting people to a bar? Tell us what it's known for and what's on the menu.\n\n"
+                "# Registration\n\n"
+                "If registration is required, explain how, for example, "
+                "fill in a form or sign up in the comments.\n\n"
+                "# Where and when\n\n"
+                "When people should arrive and roughly when the event ends. "
+                "How to find the entrance: add a map link or draw the route.\n\n"
+                "# Restrictions\n\n"
+                "Is capacity limited? No dogs allowed? No alcohol?\n"
+                "# Contacts\n\n"
+                "Organizer contacts or a chat "
+                "where people can send questions and discuss the plans.",
         widget=forms.Textarea(
             attrs={
                 "maxlength": 500000,
@@ -405,7 +406,7 @@ class PostEventForm(AbstractPostForm):
     coauthors = SimpleArrayField(
         forms.CharField(max_length=32),
         max_length=10,
-        label="Соавторы поста",
+        label="Post co-authors",
         required=False,
     )
 
@@ -438,7 +439,7 @@ class PostEventForm(AbstractPostForm):
                 second=cleaned_data["event_time"].second,
             )
         except (KeyError, ValueError):
-            raise ValidationError({"event_day": "Несуществующая дата"})
+            raise ValidationError({"event_day": "This date doesn't exist"})
 
         self.instance.metadata = {
             **(self.instance.metadata or {}),
@@ -461,61 +462,61 @@ class PostEventForm(AbstractPostForm):
 
 class PostProjectForm(AbstractPostForm):
     title = forms.CharField(
-        label="Название проекта",
+        label="Project name",
         required=True,
         max_length=128,
-        widget=forms.TextInput(attrs={"placeholder": "Название проекта и кратко о чём он 🏗"}),
+        widget=forms.TextInput(attrs={"placeholder": "Project name and what it's about 🏗"}),
     )
     url = forms.URLField(
-        label="Ссылка на страницу проекта 👇",
+        label="Link to the project page 👇",
         required=True,
         widget=forms.TextInput(attrs={"placeholder": "https://"}),
     )
     image = ImageUploadField(
-        label="Скриншот или иконка",
+        label="Screenshot or icon",
         required=True,
         resize=(1024, 1024),
     )
     text = forms.CharField(
-        label="Описание",
+        label="Description",
         required=True,
-        initial="🤗 Расскажите нам все инсайды о вашем проекте.\n\n "
-                "Ниже мы накидали список популярных вопросов, на которые обычно всем интересно услышать ответы. "
-                "Он здесь для того, чтобы помочь вам с проблемой чистого листа и задать базовую структуру. "
-                "Не нужно понимать его буквально. Главное — чтобы другим было полезно читать ваш опыт.\n\n"
-                "⚠️ И еще раз: короткие односложные ответы на вопросы не считаются хорошим рассказом о проекте "
-                "и будут расценены модераторами как спам. Нам интересен именно ваш опыт и истории, "
-                "а не технические ответы на вопросы!\n\n"
-                "### Расскажите о себе и сути проекта?\n\n\n\n"
-                "### Как появилась идея? Что вдохновило?\n\n\n\n"
-                "### Что вошло в прототип и сколько времени на него было потрачено?\n\n\n\n"
-                "### Какой технологический стек вы использовали? Почему?\n\n\n\n"
-                "### Как вы запускались и искали первых пользователей?\n\n\n\n"
-                "### С какими самыми неожиданными трудностями пришлось столкнуться?\n\n\n\n"
-                "### Сколько потратили и заработали? Есть идеи как это можно монетизировать?\n\n\n\n"
-                "### Какие планы на будущее?\n\n\n\n"
-                "### Нужны ли какие-то советы или помощь Клуба?\n\n\n\n"
-                "### Какой совет вы бы сами могли дать идущим по вашим стопам?\n\n",
+        initial="🤗 Tell us all the insider details about your project.\n\n "
+                "Below is a list of popular questions people usually want answered. "
+                "It's here to help you past the blank page and give you a basic structure. "
+                "Don't take it literally. What matters is that your experience is useful for others to read.\n\n"
+                "⚠️ Once again: short one-word answers don't count as a good project story "
+                "and moderators will treat them as spam. We're interested in your experience and stories, "
+                "not technical answers to questions!\n\n"
+                "### Tell us about yourself and the project\n\n\n\n"
+                "### How did the idea come about? What inspired you?\n\n\n\n"
+                "### What went into the prototype and how long did it take?\n\n\n\n"
+                "### What tech stack did you use? Why?\n\n\n\n"
+                "### How did you launch and find your first users?\n\n\n\n"
+                "### What were the most unexpected difficulties?\n\n\n\n"
+                "### How much did you spend and earn? Any ideas on how to monetize it?\n\n\n\n"
+                "### What are your plans for the future?\n\n\n\n"
+                "### Do you need any advice or help from the Club?\n\n\n\n"
+                "### What advice would you give to those following in your footsteps?\n\n",
         max_length=500000,
         widget=forms.Textarea(
             attrs={
                 "maxlength": 500000,
                 "class": "markdown-editor-full",
                 "data-listen": "keyup",
-                "placeholder": "Расскажите подробности о вашем проекте!"
-                               "\n- В чем его суть и как он помогает людям?"
-                               "\n- Как появилась идея?"
-                               "\n- Какой технический стек вы использовали?"
-                               "\n- С какими самыми неожиданными трудностями вы столкнулись?"
-                               "\n- Сколько в итоге потратили и заработали?"
-                               "\n- Нужны ли какие-то советы или помошь Клуба?"
+                "placeholder": "Tell us the details of your project!"
+                               "\n- What is it and how does it help people?"
+                               "\n- How did the idea come about?"
+                               "\n- What tech stack did you use?"
+                               "\n- What were the most unexpected difficulties?"
+                               "\n- How much did you spend and earn in the end?"
+                               "\n- Do you need any advice or help from the Club?"
             }
         ),
     )
     coauthors = SimpleArrayField(
         forms.CharField(max_length=32),
         max_length=10,
-        label="Соавторы поста",
+        label="Post co-authors",
         required=False,
     )
 
@@ -553,28 +554,28 @@ class PostBattleForm(AbstractPostForm):
         super().__init__(*args, **kwargs)
 
     side_a = forms.CharField(
-        label="Одна сторона",
+        label="One side",
         required=True,
         max_length=64,
     )
     side_b = forms.CharField(
-        label="Вторая сторона",
+        label="Other side",
         required=True,
         max_length=64,
     )
     text = forms.CharField(
-        label="Суть",
+        label="Context",
         required=True,
         max_length=500000,
         widget=forms.Textarea(
             attrs={
                 "maxlength": 5000,
                 "class": "markdown-editor-full",
-                "placeholder": "Не все логические дилеммы очевидны с первого взгляда. "
-                               "Дайте нам немного контекста.\n\n"
-                               "Старайтесь не давать субъективных оценок. "
-                               "Ваше мнение может повлиять на участников и исказить результаты. "
-                               "Лучше напишите его первым комментарием после публикации батла.",
+                "placeholder": "Not every dilemma is obvious at first glance. "
+                               "Give us a bit of context.\n\n"
+                               "Try not to give subjective opinions. "
+                               "Your opinion could sway participants and skew the results. "
+                               "Better post it as the first comment after the battle is published.",
             }
         ),
     )
@@ -600,83 +601,84 @@ class PostBattleForm(AbstractPostForm):
                 }
             }
         }
-        self.instance.title = f"{cleaned_data['side_a']} или {cleaned_data['side_b']}"
+        self.instance.title = f"{cleaned_data['side_a']} or {cleaned_data['side_b']}"
         cleaned_data["title"] = self.instance.title
         return cleaned_data
 
 
 class PostGuideForm(AbstractPostForm):
     title = forms.CharField(
-        label="Заголовок",
+        label="Title",
         required=True,
         max_length=128,
         widget=forms.TextInput(
             attrs={
-                "placeholder": "Клубный Путеводитель: ******",
-                "value": "Клубный Путеводитель: ******",
+                "placeholder": "Club Guide: ******",
+                "value": "Club Guide: ******",
             }
         ),
     )
     text = forms.CharField(
-        label="Текст путеводителя",
+        label="Guide text",
         required=True,
         max_length=500000,
-        initial="Ниже приведён шаблон, который вы можете редактировать как вам будет удобнее.\b\b"
-                "Напишите пару предложений введения: чем славится ваш город, как он появился и зачем в него ехать?\n\n"
-                "# Карта города\n\n"
-                "Обведите на ней все главные места — где центр, где тусить, где жить, где есть, где ходить. "
-                "Можете использовать скриншоты с сервиса hoodmaps.com, можете нарисовать свою карту, как удобнее. "
-                "Можно даже несколько.\n\n"
-                "# Основная информация\n\n"
-                "- **Валюта**\n"
-                "   - [название, курс и как проще его запомнить]\n"
-                "- **Население**\n"
-                "   - [количество человек]\n"
-                "- **Визы**\n"
-                "   - [нужна ли соклубникам виза, паспорт и какой]\n"
-                "- **Когда лучше всего приезжать?**\n"
-                "   - [месяц или сезон]\n"
-                "- **Что обязательно взять с собой?**\n"
-                "   - [переходник для розеток, крем от солнца, или просто ничего]\n"
-                "- **Как лучше добраться из аэропорта?**\n"
-                "   - [можно несколько вариантов, укажите примерные цены]\n"
-                "- **Как лучше перемещаться по городу?**\n"
-                "   - [взять билет на транспорт или пользоваться такси?]\n"
-                "- **Как вызывать такси?**\n"
-                "   - [название приложения или телефон]\n"
-                "- **Есть ли доставка еды?**\n"
-                "   - [название приложения]\n"
-                "- **Какую купить туристическую симку?**\n"
-                "   - [название и как купить]\n"
-                "- **Можно ли везде платить картой?**\n"
-                "   - [да, либо сумма денег, которую надо снять]\n"
-                "- **Можно ли пить воду из крана?**\n"
-                "   - [да/нет/ваш вариант]\n"
-                "- **Главные супермаркеты для еды?**\n"
-                "   - [названия и чем отличаются]\n"
-                "- **Говорят ли люди на улице по-английски?**\n"
-                "   - [и как к ним обращаться за помощью]\n"
-                "- **Что нужно 100% увидеть и попробовать?**\n"
-                "   - [места, люди, явления]\n"
-                "- **Чего остерегаться?**\n"
-                "   - [места, люди, явления]\n"
-                "- **Сколько в среднем стоит 1 шаурма?**\n"
-                "   - [в местной валюте]\n\n"
-                "# Основной маршрут туриста\n\n"
+        initial="Below is a template you can edit however you like.\b\b"
+                "Write a couple of introductory sentences: what is your city famous for, "
+                "how did it come to be and why visit it?\n\n"
+                "# City map\n\n"
+                "Mark all the main places: the center, where to hang out, where to stay, where to eat, where to walk. "
+                "You can use screenshots from hoodmaps.com or draw your own map, whichever is easier. "
+                "You can even add several.\n\n"
+                "# Key information\n\n"
+                "- **Currency**\n"
+                "   - [name, exchange rate and an easy way to remember it]\n"
+                "- **Population**\n"
+                "   - [number of people]\n"
+                "- **Visas**\n"
+                "   - [whether members need a visa or passport, and which]\n"
+                "- **When is the best time to visit?**\n"
+                "   - [month or season]\n"
+                "- **What must you bring?**\n"
+                "   - [a plug adapter, sunscreen, or nothing at all]\n"
+                "- **How best to get from the airport?**\n"
+                "   - [several options are fine, add approximate prices]\n"
+                "- **How best to get around the city?**\n"
+                "   - [get a transit ticket or use taxis?]\n"
+                "- **How to call a taxi?**\n"
+                "   - [app name or phone number]\n"
+                "- **Is there food delivery?**\n"
+                "   - [app name]\n"
+                "- **Which tourist SIM card to buy?**\n"
+                "   - [name and how to buy it]\n"
+                "- **Can you pay by card everywhere?**\n"
+                "   - [yes, or how much cash to withdraw]\n"
+                "- **Is tap water drinkable?**\n"
+                "   - [yes/no/your answer]\n"
+                "- **Main grocery supermarkets?**\n"
+                "   - [names and how they differ]\n"
+                "- **Do people on the street speak English?**\n"
+                "   - [and how to ask them for help]\n"
+                "- **What you absolutely must see and try?**\n"
+                "   - [places, people, phenomena]\n"
+                "- **What to watch out for?**\n"
+                "   - [places, people, phenomena]\n"
+                "- **How much does one shawarma cost on average?**\n"
+                "   - [in local currency]\n\n"
+                "# The main tourist route\n\n"
                 "...\n\n"
-                "# «Нетуристические» маршруты\n\n"
+                "# Off-the-beaten-track routes\n\n"
                 "...\n\n"
-                "# Где жить?\n\n"
+                "# Where to stay?\n\n"
                 "...\n\n"
-                "# Где и что поесть/выпить?\n\n"
+                "# Where and what to eat and drink?\n\n"
                 "...\n\n"
-                "# Где затусить вечером?\n\n"
+                "# Where to go out in the evening?\n\n"
                 "...\n\n"
-                "# Опционально: где еще стоит побывать? Советы от местных\n\n"
+                "# Optional: where else is worth visiting? Tips from locals\n\n"
                 "...\n\n"
-                "# Опционально: что можно купить чтобы увезти с собой\n\n"
+                "# Optional: what to buy and take home\n\n"
                 "...\n\n"
-                "# Опционально: разговорник и основные фразы\n\n"
+                "# Optional: phrasebook and key phrases\n\n"
                 "...\n\n",
         widget=forms.Textarea(
             attrs={
@@ -688,7 +690,7 @@ class PostGuideForm(AbstractPostForm):
     coauthors = SimpleArrayField(
         forms.CharField(max_length=32),
         max_length=10,
-        label="Соавторы поста",
+        label="Post co-authors",
         required=False,
     )
 
@@ -707,39 +709,39 @@ class PostGuideForm(AbstractPostForm):
 
 class PostThreadForm(AbstractPostForm):
     title = forms.CharField(
-        label="Заголовок",
+        label="Title",
         required=True,
         max_length=128,
-        widget=forms.TextInput(attrs={"placeholder": "Заголовок 🤙"}),
+        widget=forms.TextInput(attrs={"placeholder": "Title 🤙"}),
     )
     text = forms.CharField(
-        label="Текст треда",
+        label="Thread text",
         required=True,
         max_length=500000,
         widget=forms.Textarea(
             attrs={
                 "maxlength": 500000,
                 "class": "markdown-editor-full",
-                "placeholder": "Дорогой Мартин Алексеевич…"
+                "placeholder": "Dear Martin…"
             }
         ),
     )
     comment_template = forms.CharField(
-        label="Шаблон комментария",
+        label="Comment template",
         required=True,
         max_length=5000,
         widget=forms.Textarea(
             attrs={
                 "maxlength": 5000,
                 "class": "markdown-editor-full",
-                "placeholder": "Здесь тоже поддерживается и рекомендуется Markdown"
+                "placeholder": "Markdown is supported and recommended here too"
             }
         ),
     )
     coauthors = SimpleArrayField(
         forms.CharField(max_length=32),
         max_length=10,
-        label="Соавторы поста",
+        label="Post co-authors",
         required=False,
     )
 

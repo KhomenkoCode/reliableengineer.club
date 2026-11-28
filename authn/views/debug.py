@@ -15,7 +15,7 @@ from utils.strings import random_string
 
 def debug_dev_login(request):
     if not (settings.DEBUG or settings.TESTS_RUN):
-        raise AccessDenied(title="Эта фича доступна только при DEBUG=true")
+        raise AccessDenied(title="This feature is only available with DEBUG=true")
 
     user, is_created = User.objects.get_or_create(
         slug="dev",
@@ -25,7 +25,7 @@ def debug_dev_login(request):
             email="dev@dev.dev",
             full_name="Senior 23 y.o. Developer",
             company="FAANG",
-            position="Team Lead конечно",
+            position="Team Lead, of course",
             balance=10000,
             membership_started_at=datetime.utcnow(),
             membership_expires_at=datetime.utcnow() + timedelta(days=365 * 100),
@@ -38,7 +38,7 @@ def debug_dev_login(request):
     )
 
     if is_created:
-        Post.upsert_user_intro(user, "Очень плохое интро", is_visible=True)
+        Post.upsert_user_intro(user, "A very bad intro", is_visible=True)
 
     session = Session.create_for_user(
         user,
@@ -51,7 +51,7 @@ def debug_dev_login(request):
 
 def debug_random_login(request):
     if not (settings.DEBUG or settings.TESTS_RUN):
-        raise AccessDenied(title="Эта фича доступна только при DEBUG=true")
+        raise AccessDenied(title="This feature is only available with DEBUG=true")
 
     slug = "random_" + random_string()
     user, is_created = User.objects.get_or_create(
@@ -60,9 +60,9 @@ def debug_random_login(request):
             patreon_id=random_string(),
             membership_platform_type=User.MEMBERSHIP_PLATFORM_PATREON,
             email=slug + "@random.dev",
-            full_name="%s %d y.o. Developer" % (random.choice(["Максим", "Олег"]), random.randint(18, 101)),
+            full_name="%s %d y.o. Developer" % (random.choice(["Max", "Oleg"]), random.randint(18, 101)),
             company="Acme Corp.",
-            position=random.choice(["Подниматель пингвинов", "Опускатель серверов", "Коллектор пивных бутылок"]),
+            position=random.choice(["Penguin lifter", "Server dropper", "Beer bottle collector"]),
             balance=10000,
             membership_started_at=datetime.utcnow(),
             membership_expires_at=datetime.utcnow() + timedelta(days=365 * 100),
@@ -74,7 +74,7 @@ def debug_random_login(request):
     )
 
     if is_created:
-        Post.upsert_user_intro(user, "Интро как интро, аппрув прошло :Р", is_visible=True)
+        Post.upsert_user_intro(user, "Just an intro, got approved :P", is_visible=True)
 
     session = Session.create_for_user(
         user,
@@ -87,7 +87,7 @@ def debug_random_login(request):
 
 def debug_login(request, user_slug):
     if not (settings.DEBUG or settings.TESTS_RUN):
-        raise AccessDenied(title="Эта фича доступна только при DEBUG=true")
+        raise AccessDenied(title="This feature is only available with DEBUG=true")
 
     user = get_object_or_404(User, slug=user_slug)
     session = Session.create_for_user(

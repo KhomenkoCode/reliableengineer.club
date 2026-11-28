@@ -39,18 +39,18 @@ class User(models.Model, ModelDiffMixin):
     ROLE_MODERATOR = "moderator"
     ROLE_GOD = "god"
     ROLES = [
-        (ROLE_CURATOR, "Куратор"),
-        (ROLE_MODERATOR, "Модератор"),
-        (ROLE_GOD, "Бог"),
+        (ROLE_CURATOR, "Curator"),
+        (ROLE_MODERATOR, "Moderator"),
+        (ROLE_GOD, "God"),
     ]
 
     PUBLICITY_LEVEL_PRIVATE = "private"
     PUBLICITY_LEVEL_NORMAL = "normal"
     PUBLICITY_LEVEL_PUBLIC = "public"
     PUBLICITY_LEVELS = [
-        (PUBLICITY_LEVEL_PRIVATE, "Параноик"),
-        (PUBLICITY_LEVEL_NORMAL, "Обычный"),
-        (PUBLICITY_LEVEL_PUBLIC, "Публичный"),
+        (PUBLICITY_LEVEL_PRIVATE, "Paranoid"),
+        (PUBLICITY_LEVEL_NORMAL, "Normal"),
+        (PUBLICITY_LEVEL_PUBLIC, "Public"),
     ]
 
     MODERATION_STATUS_INTRO = "intro"

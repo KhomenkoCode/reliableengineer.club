@@ -4,7 +4,7 @@
 <div class="comment comment-layout-normal {% if comment.is_pinned %}comment-is-pinned{% endif %} {% if comment.created_at > post_last_view_at %}comment-is-new{% endif %}" id="comment-{{ comment.id }}">
     <div class="comment-side" data-comment-collapse>
         <a class="avatar comment-side-avatar" href="{% url "profile" comment.author.slug %}">
-            <img src="{{ comment.author.get_avatar }}" alt="Аватар {{ comment.author.full_name }}" loading="lazy" />
+            <img src="{{ comment.author.get_avatar }}" alt="Avatar {{ comment.author.full_name }}" loading="lazy" />
         </a>
         <div class="thread-ruler">
             <div class="thread-ruler-icons">
@@ -84,7 +84,7 @@
         </div>
 
         <div class="comment-collapse-stub" data-comment-collapse>
-            <i class="fas fa-angle-double-down"></i>&nbsp;&nbsp;Развернуть <span class="thread-collapse-length">1 комментарий</span>
+            <i class="fas fa-angle-double-down"></i>&nbsp;&nbsp;Expand <span class="thread-collapse-length">1 comment</span>
         </div>
 
         <div class="comment-footer thread-collapse-toggle">
@@ -94,9 +94,9 @@
 
             {% if me.id == comment.author_id or me.id == comment.post.author_id or me.is_moderator %}
                 {% if comment.is_deleted %}
-                    <a href="{% url "delete_comment" comment.id %}" class="comment-footer-button comment-button-visible-on-hover js-post-action" data-confirm="Восстанавливаем?"><i class="fas fa-trash-restore"></i></a>
+                    <a href="{% url "delete_comment" comment.id %}" class="comment-footer-button comment-button-visible-on-hover js-post-action" data-confirm="Restore?"><i class="fas fa-trash-restore"></i></a>
                {% else %}
-                    <a href="{% url "delete_comment" comment.id %}" class="comment-footer-button comment-button-visible-on-hover js-post-action" data-confirm="Удаляем?"><i class="fas fa-trash"></i></a>
+                    <a href="{% url "delete_comment" comment.id %}" class="comment-footer-button comment-button-visible-on-hover js-post-action" data-confirm="Delete?"><i class="fas fa-trash"></i></a>
                 {% endif %}
             {% endif %}
 
@@ -105,7 +105,7 @@
             {% endif %}
 
             {% if me and me.is_active_membership and comment.post.is_commentable %}
-                <span class="comment-footer-button" data-reply-to="{{ comment.id }}" data-reply-username="{{ comment.author.slug }}" data-reply-draft=""><i class="fas fa-reply"></i>&nbsp;ответить</span>
+                <span class="comment-footer-button" data-reply-to="{{ comment.id }}" data-reply-username="{{ comment.author.slug }}" data-reply-draft=""><i class="fas fa-reply"></i>&nbsp;reply</span>
             {% endif %}
         </div>
     </div>

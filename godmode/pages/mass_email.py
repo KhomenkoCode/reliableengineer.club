@@ -7,13 +7,13 @@ from notifications.email.custom import send_custom_mass_email
 
 class GodmodeMassEmailForm(forms.Form):
     email_title = forms.CharField(
-        label="Заголовок",
+        label="Title",
         required=True,
         max_length=128,
     )
 
     email_text = forms.CharField(
-        label="Текст сообщения в Markdown (будет отправлен по почте и в telegram)",
+        label="Message text in Markdown (sent by email and Telegram)",
         required=True,
         max_length=10000,
         widget=forms.Textarea(
@@ -25,7 +25,7 @@ class GodmodeMassEmailForm(forms.Form):
     )
 
     recipients = forms.CharField(
-        label="Получатели: имейлы или ники в Клубе через запятую",
+        label="Recipients: emails or Club nicknames, comma-separated",
         required=True,
         max_length=10000,
         widget=forms.Textarea(
@@ -37,7 +37,7 @@ class GodmodeMassEmailForm(forms.Form):
     )
 
     is_promo = forms.BooleanField(
-        label="Это промо?",
+        label="Is this promotional?",
         required=False,
     )
 
@@ -55,8 +55,8 @@ def mass_email(request, admin_page):
                 is_promo=form.cleaned_data["is_promo"],
             )
             return render_to_string("godmode/pages/message.html", {
-                "title": f"📧 Рассылка запущена на {len(emails_or_slugs)} получателей",
-                "message": "Вот этим людям щас будет отправлено письмо:\n" + ", ".join(emails_or_slugs)
+                "title": f"📧 Mailing started for {len(emails_or_slugs)} recipients",
+                "message": "The email is about to go to these people:\n" + ", ".join(emails_or_slugs)
             }, request=request)
 
     else:

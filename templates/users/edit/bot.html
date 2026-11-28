@@ -2,41 +2,41 @@
 {% load static %}
 
 {% block title %}
-    Бот — {{ block.super }}
+    Bot — {{ block.super }}
 {% endblock %}
 
 {% block content %}
     <div class="content user-edit">
-        <div class="form-title">🤖<br>Телеграм-бот</div>
+        <div class="form-title">🤖<br>Telegram bot</div>
 
         <div class="block">
             <div class="block-description">
                 <p>
-                    <strong>Бот — ваш личный компаньон для взаимодействия с Клубом.</strong>
-                    Он оповещает о новых комментариях, наградах, статусе модерации постов и причинах отказа.
-                    Через него можно даже отвечать на комменты и посты, не открывая сайт.
+                    <strong>The bot is your personal companion for interacting with the Club.</strong>
+                    It notifies you about new comments, badges, post moderation status and rejection reasons.
+                    You can even reply to comments and posts through it without opening the site.
                 </p>
 
                 <p>
-                    Короче, бот удобнее и быстрее, чем захламлять вам почтовый ящик. Подключите его :)
+                    In short, the bot is more convenient and faster than cluttering your inbox. Connect it :)
                 </p>
 
                 <p>
                     {% if user.telegram_id %}
-                        <strong>Сейчас привязан аккаунт: {{ user.telegram_data.username }} ✅</strong>
+                        <strong>Linked account: {{ user.telegram_data.username }} ✅</strong>
                     {% endif %}
                 </p>
 
                 <p>
                     <a href="{{ settings.TELEGRAM_BOT_URL }}?start={{ me.secret_hash }}" target="_blank" class="button button-blue">
-                        Привязать бота
+                        Link the bot
                     </a>
                 </p>
 
                 <p style="font-size: 80%; opacity: 0.8; padding-top: 80px;">
-                    🥶️ Если совсем ничего не помогает, откройте бота и скопируйте ему команду:<br>
+                    🥶️ If nothing else works, open the bot and send it this command:<br>
                     <strong>/auth {{ user.secret_hash }}</strong><br><br>
-                    Только никому не говорите этот код!
+                    Don't tell anyone this code!
                 </p>
             </div>
         </div>

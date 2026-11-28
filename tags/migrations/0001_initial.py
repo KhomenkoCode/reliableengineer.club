@@ -16,7 +16,7 @@ class Migration(migrations.Migration):
             name='Tag',
             fields=[
                 ('code', models.CharField(max_length=32, primary_key=True, serialize=False, unique=True)),
-                ('group', models.CharField(choices=[('personal', 'Я'), ('tech', 'Технологии'), ('club', 'Для других членов Клуба я...'), ('hobbies', 'Хобби'), ('collectible', 'Коллекционные теги'), ('other', 'Другие')], default='other', max_length=32)),
+                ('group', models.CharField(choices=[('personal', 'Me'), ('tech', 'Technologies'), ('club', 'For other Club members I...'), ('hobbies', 'Hobbies'), ('collectible', 'Collectible tags'), ('other', 'Other')], default='other', max_length=32)),
                 ('name', models.CharField(max_length=64)),
                 ('index', models.IntegerField(default=0)),
                 ('is_visible', models.BooleanField(default=True)),

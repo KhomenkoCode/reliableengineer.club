@@ -10,7 +10,7 @@ from users.models.user import User
 
 class UserAchievementForm(forms.Form):
     new_achievement = forms.ChoiceField(
-        label="Выдать новую ачивку",
+        label="Give a new achievement",
         choices=[(None, "---")] + [(key, value.get("name")) for key, value in ACHIEVEMENTS],
         required=True,
     )
@@ -44,8 +44,8 @@ def post_achievement_action(request, user: User, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Юзер {user.full_name} получил ачивку {achievement.name}",
-            "message": f"Ура 🎉",
+            "title": f"{user.full_name} got the achievement {achievement.name}",
+            "message": f"Hooray 🎉",
         })
     else:
         return render(request, "godmode/action.html", {

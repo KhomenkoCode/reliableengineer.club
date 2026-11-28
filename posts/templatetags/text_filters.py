@@ -8,7 +8,7 @@ from django.contrib.humanize.templatetags.humanize import naturaltime
 from django.template.defaultfilters import date
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
-from typus import ru_typus
+from typus import en_typus
 
 from common.regexp import YOUTUBE_RE
 from common.markdown.markdown import markdown_text
@@ -75,10 +75,10 @@ def cool_date(dt):
         return naturaltime(dt)
     elif dt.year != now.year:
         # different year
-        return date(dt, "j E Y")
+        return date(dt, "j F Y")
     else:
         # standard format
-        return date(dt, "j E в H:i")
+        return date(dt, r"j F \a\t H:i")
 
 
 @register.filter
@@ -93,23 +93,8 @@ def percentage_of(value, arg):
 
 
 @register.filter
-def rupluralize(value, arg="дурак,дурака,дураков"):
-    args = arg.split(",")
-    number = abs(int(value or 0))
-    a = number % 10
-    b = number % 100
-
-    if (a == 1) and (b != 11):
-        return args[0]
-    elif (a >= 2) and (a <= 4) and ((b < 10) or (b >= 20)):
-        return args[1]
-    else:
-        return args[2]
-
-
-@register.filter
-def rutypography(value):
-    return ru_typus(value)
+def typography(value):
+    return en_typus(value)
 
 
 @register.filter

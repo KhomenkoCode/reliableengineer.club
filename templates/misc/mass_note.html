@@ -3,7 +3,7 @@
 {% load text_filters %}
 
 {% block title %}
-    Массовые заметки — {{ block.super }}
+    Mass notes — {{ block.super }}
 {% endblock %}
 
 {% block content %}
@@ -13,7 +13,7 @@
             {% if status == "done" %}
                 <span class="block-header">✅</span>
                 <span class="block-description block-description-center">
-                    Заметка «{{ note }}» успешно прописана {{ updated_users|length }} юзерам. Можете заценить их внизу 👇
+                    The note “{{ note }}” was added to {{ updated_users|length }} users. Check them out below 👇
                 </span>
 
                 <div class="top-users top-users-medium">
@@ -25,7 +25,7 @@
                 {% if not achievement and not users %}
                     <form action="." method="get">
                         <span class="block-header">
-                            Возьмите всех юзеров с ачивкой:
+                            Take all users with the achievement:
                         </span>
                         <span class="form-row form-row-center">
                             <select name="achievement_code" onchange="this.form.submit()">
@@ -36,20 +36,20 @@
                             </select>
                         </span>
                         <span class="block-header">
-                            или впишите их никнеймы через запятую:
+                            or enter their nicknames, comma-separated:
                         </span>
                         <span class="form-row form-row-center">
                             <textarea name="handpicked_users" placeholder="vas3k,huyastrik,pivastrik"></textarea>
                         </span>
                         <span class="form-row">
-                            <input type="submit" value="Следующий шаг ➡️" class="button">
+                            <input type="submit" value="Next step ➡️" class="button">
                         </span>
                     </form>
                 {% else %}
                     <form action="." method="post">
                         {% csrf_token %}
                         <span class="block-header">
-                            Вот такую заметку:
+                            This note:
                         </span>
 
                         <span class="form-row form-row-center">
@@ -57,7 +57,7 @@
                         </span>
 
                         <span class="block-header">
-                            мы щас пропишем вот этим юзерам:
+                            will now be added to these users:
                         </span>
 
                         <div class="top-users top-users-medium">
@@ -67,19 +67,19 @@
                         </div>
 
                         <span class="form-row form-row-center">
-                            <label><input type="checkbox" name="only_new" value="1">&nbsp;&nbsp;прописать только тем, кому я еще не писал заметку ранее</label>
+                            <label><input type="checkbox" name="only_new" value="1">&nbsp;&nbsp;only add it for users I haven't written a note for yet</label>
                         </span>
 
                         <span class="form-row form-row-center">
                             <details style="width: 100%; text-align: center;">
-                                <summary>Редактируемый список</summary>
+                                <summary>Editable list</summary>
                                 <textarea name="users">{% for user in users %}{{ user.slug }},{% endfor %}</textarea>
-                                <small>☝️ из этого поля можно руками удалить людей, для которых вы не хотите прописывать заметку</small>
+                                <small>☝️ you can manually remove people you don't want to add the note for from this field</small>
                             </details>
                         </span>
 
                         <span class="form-row">
-                            <input type="submit" value="Прописывай!" class="button button-red">
+                            <input type="submit" value="Add it!" class="button button-red">
                         </span>
                     </form>
                 {% endif %}

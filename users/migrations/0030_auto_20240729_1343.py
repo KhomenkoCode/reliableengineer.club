@@ -13,7 +13,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='user',
             name='profile_publicity_level',
-            field=models.CharField(choices=[('private', 'Параноик'), ('normal', 'Обычный'), ('public', 'Публичный')], default='normal', max_length=16),
+            field=models.CharField(choices=[('private', 'Paranoid'), ('normal', 'Normal'), ('public', 'Public')], default='normal', max_length=16),
         ),
         migrations.RunSQL(
             "update users set profile_publicity_level = 'public' where is_profile_public = true;"

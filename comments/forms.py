@@ -7,19 +7,19 @@ from posts.models.post import Post
 
 class CommentForm(forms.ModelForm):
     text = forms.CharField(
-        label="Текст комментария",
+        label="Comment text",
         required=True,
         max_length=20000,
         widget=forms.Textarea(
             attrs={
                 "maxlength": 20000,
-                "placeholder": "Напишите комментарий...",
+                "placeholder": "Write a comment...",
                 "class": "markdown-editor-invisible",
             }
         ),
     )
     subscribe_to_post = forms.BooleanField(
-        label="подписаться на комментарии",
+        label="subscribe to comments",
         label_suffix="",
         initial=True,
         required=False,
@@ -32,18 +32,18 @@ class CommentForm(forms.ModelForm):
 
 class ReplyForm(forms.ModelForm):
     text = forms.CharField(
-        label="Ответ",
+        label="Reply",
         required=True,
         max_length=20000,
         widget=forms.Textarea(
             attrs={
                 "maxlength": 20000,
-                "placeholder": "Напишите ответ...",
+                "placeholder": "Write a reply...",
                 "class": "markdown-editor-invisible",
             }
         ),
     )
-    reply_to_id = forms.UUIDField(label="Ответ на", required=True)
+    reply_to_id = forms.UUIDField(label="Reply to", required=True)
 
     class Meta:
         model = Comment
@@ -58,10 +58,10 @@ class ReplyForm(forms.ModelForm):
         try:
             reply_to = Comment.objects.get(id=cleaned_data["reply_to_id"])
         except Comment.DoesNotExist:
-            raise ValidationError("Ответ на неизвестный коммент")
+            raise ValidationError("Reply to an unknown comment")
 
         if reply_to.is_deleted:
-            raise ValidationError("Нельзя ответить на удалённый комментарий")
+            raise ValidationError("You can't reply to a deleted comment")
 
         self.instance.reply_to = reply_to
 
@@ -70,33 +70,33 @@ class ReplyForm(forms.ModelForm):
 
 class BattleCommentForm(forms.ModelForm):
     battle_side = forms.ChoiceField(
-        label="На чьей вы стороне?",
+        label="Whose side are you on?",
         required=True,
         choices=[("a", "A"), ("b", "B")],
     )
     title = forms.CharField(
-        label="Кратко",
+        label="In short",
         required=True,
         max_length=128,
         widget=forms.TextInput(attrs={
             "maxlength": 128,
-            "placeholder": "Кратко ваш аргумент почему",
+            "placeholder": "Your argument in brief",
         })
     )
     text = forms.CharField(
-        label="Развернутая мысль",
+        label="Full argument",
         required=True,
         max_length=20000,
         widget=forms.Textarea(
             attrs={
                 "maxlength": 20000,
-                "placeholder": "Развернутый ответ...",
+                "placeholder": "Detailed answer...",
                 "class": "markdown-editor-invisible",
             }
         ),
     )
     subscribe_to_post = forms.BooleanField(
-        label="подписаться на комментарии",
+        label="subscribe to comments",
         label_suffix="",
         initial=True,
         required=False,

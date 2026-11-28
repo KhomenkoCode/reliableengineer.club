@@ -1,28 +1,28 @@
 {% extends "message.html" %}
 
 {% block message %}
-    <h2>Ваш профиль проходит ревью 👍</h2>
+    <h2>Your profile is under review 👍</h2>
 
     <p>
-        Откиньтесь в кресле, налейте вина и насладитесь минуткой.
-        Модераторы Клуба получили оповещение и скорее всего уже смотрят на вас.
+        Lean back in your chair, pour some wine and enjoy the moment.
+        The Club moderators have been notified and are most likely looking at you already.
     </p>
 
     <p>
-        Обычно это не занимает много времени, но если вы не указали никаких ссылочек или мало рассказали о себе,
-        модераторам придётся искать вас по интернетам, чтобы понять, что вы не аноним.
-        Тогда ревью может затянуться вплоть до суток.
+        It usually doesn't take long, but if you didn't include any links or said little about yourself,
+        the moderators will have to search the internet for you to make sure you're not anonymous.
+        Then the review can take up to a day.
     </p>
 
     <p>
-        По любым вопросам — <a href="{% url "show_post" "docs" "contact" %}">пишите</a>.
+        For any questions, <a href="{% url "show_post" "docs" "contact" %}">write to us</a>.
     </p>
 
     <p>
-        Чтобы скоротать время, можете почитать про <a href="{{ settings.VALUES_GUIDE_URL }}">наши ценности</a> и «<a href="{{ settings.APP_HOST }}/docs/about/#enter">как вкатиться в Клуб с нуля</a>».
+        To pass the time, you can read about <a href="{{ settings.VALUES_GUIDE_URL }}">our values</a> and “<a href="{{ settings.APP_HOST }}/docs/about/#enter">how to get into the Club from scratch</a>”.
     </p>
 
     <p>
-        <br><a href="{% url "intro" %}" class="button">Ой, я хочу кое-что подправить</a>
+        <br><a href="{% url "intro" %}" class="button">Oops, I want to fix something</a>
     </p>
 {% endblock %}

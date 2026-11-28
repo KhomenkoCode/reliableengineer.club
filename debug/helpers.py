@@ -108,4 +108,4 @@ class HelperClient(Client):
 
     @staticmethod
     def is_access_denied(response):
-        return HelperClient.is_response_contain(response, text="Эта страница доступна только участникам Клуба")
+        return HelperClient.is_response_contain(response, text="This page is only available to Club members")

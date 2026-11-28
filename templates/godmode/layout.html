@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}
-    {{ title | default:"Админим" }} — {{ block.super }}
+    {{ title | default:"Admin" }} — {{ block.super }}
 {% endblock %}
 
 {% block content %}
@@ -32,29 +32,29 @@
             </div>
             <div class="block godmode-content">
                 <button class="godmode-mobile-menu-toggle" onclick="document.getElementById('godmode').classList.toggle('mobile-menu-opened')">
-                    ≡ Админка
+                    ≡ Admin
                 </button>
                 {% block godmode_content %}
                      <div class="compose-types">
                         <a href="{% url "godmode_show_page" "digest" %}" class="compose-type">
                             <span class="compose-type-icon">📰</span>
-                            <span class="compose-type-name">Дайджест</span>
+                            <span class="compose-type-name">Digest</span>
                         </a>
                         <a href="{% url "godmode_show_page" "invite" %}" class="compose-type">
                             <span class="compose-type-icon">🎁</span>
-                            <span class="compose-type-name">Инвайты</span>
+                            <span class="compose-type-name">Invites</span>
                         </a>
                         <a href="{% url "godmode_show_page" "mass_achievement" %}" class="compose-type">
                             <span class="compose-type-icon">🥇</span>
-                            <span class="compose-type-name">Массовые ачивки</span>
+                            <span class="compose-type-name">Mass achievements</span>
                         </a>
                         <a href="{% url "mass_note" %}" class="compose-type">
                             <span class="compose-type-icon">📝</span>
-                            <span class="compose-type-name">Массовые заметки</span>
+                            <span class="compose-type-name">Mass notes</span>
                         </a>
                         <a href="{% url "godmode_show_page" "mass_email" %}" class="compose-type">
                             <span class="compose-type-icon">💌</span>
-                            <span class="compose-type-name">Массовые рассылки</span>
+                            <span class="compose-type-name">Mass mailings</span>
                         </a>
                     </div>
                 {% endblock %}

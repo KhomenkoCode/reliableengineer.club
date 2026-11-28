@@ -2,19 +2,19 @@
 <div class="badge-generator-results">
     <div class="block profile-card h-card">
         <div class="profile-card-photo u-photo">
-            <div class="avatar profile-user-avatar"><img src="{{ user.get_avatar }}" alt="Аватар {{ user.full_name }}" loading="lazy" /></div>
+            <div class="avatar profile-user-avatar"><img src="{{ user.get_avatar }}" alt="Avatar {{ user.full_name }}" loading="lazy" /></div>
 
             {% if not hide_stats %}
                 <div class="profile-card-age">
                     {% if user.membership_created_days < 40 %}
                         <span class="profile-status-number">{{ user.membership_created_days | ceil | cool_number }}</span>
-                        <span class="profile-status-text">{{ user.membership_created_days | ceil | rupluralize:"день,дня,дней" }} в Клубе</span>
+                        <span class="profile-status-text">{{ user.membership_created_days | ceil | pluralize:"day,days" }} in the Club</span>
                     {% elif user.membership_created_days <= 360 %}
                         <span class="profile-status-number">{{ user.membership_created_days | days_to_months | cool_number  }}</span>
-                        <span class="profile-status-text">мес. в Клубе</span>
+                        <span class="profile-status-text">mo. in the Club</span>
                     {% else %}
                         <span class="profile-status-number">{{ user.membership_created_days | days_to_years | cool_number }}</span>
-                        <span class="profile-status-text">{{ user.membership_created_days | days_to_years | rupluralize:"год,года,лет" }} в Клубе</span>
+                        <span class="profile-status-text">{{ user.membership_created_days | days_to_years | pluralize:"year,years" }} in the Club</span>
                     {% endif %}
                 </div>
             {% endif %}

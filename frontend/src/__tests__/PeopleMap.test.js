@@ -575,13 +575,13 @@ describe("PeopleMap", () => {
         it("re-enables the button when the vote fails", async () => {
             var el = zoomedInMessage({ upvotes: 0 });
             var button = el.querySelector(".people-map-message-upvote");
-            ClubApi.post.mockRejectedValue(new Error("Нельзя"));
+            ClubApi.post.mockRejectedValue(new Error("Not allowed"));
 
             button.click();
             await act(async () => {});
 
             expect(button.disabled).toBe(false);
-            expect(button.title).toBe("Нельзя");
+            expect(button.title).toBe("Not allowed");
         });
 
         it("does not let a user vote for the same message twice", async () => {
@@ -601,7 +601,7 @@ describe("PeopleMap", () => {
             var button = el.querySelector(".people-map-message-upvote");
 
             expect(button.disabled).toBe(true);
-            expect(button.title).toContain("свои сообщения");
+            expect(button.title).toContain("your own messages");
             expect(el.querySelector(".people-map-message-upvotes").innerText).toBe(2);
 
             button.click();
@@ -619,7 +619,7 @@ describe("PeopleMap", () => {
             mountMapWithMessages(makeMessages([]));
             var link = wrapper.container.querySelector(".people-map-buttons a");
             expect(link.getAttribute("href")).toBe("/user/me/edit/profile/#map-location");
-            expect(link.textContent).toContain("Передвинуть себя");
+            expect(link.textContent).toContain("Move myself");
 
             wrapper.unmount();
             wrapper = render(PeopleMap, { geojson: makeGeojson([]) });
@@ -639,8 +639,8 @@ describe("PeopleMap", () => {
 
             var button = wrapper.container.querySelector(".people-map-compose-button");
             expect(button.disabled).toBeTruthy();
-            expect(button.textContent).toContain("Подождите 24 часа");
-            expect(button.textContent).not.toContain("Оставить сообщение");
+            expect(button.textContent).toContain("Wait 24 hours");
+            expect(button.textContent).not.toContain("Leave a message");
 
             act(() => wrapper.instance.toggleComposeMode());
             expect(wrapper.instance.state.composeMode).toBe(false);
@@ -748,11 +748,11 @@ describe("PeopleMap", () => {
             act(() => wrapper.instance.onMapClick({ lngLat: { lat: 1, lng: 2 } }));
             act(() => wrapper.instance.setState({ draftText: "hello" }));
 
-            ClubApi.postForm.mockRejectedValue(new Error("Слишком длинное"));
+            ClubApi.postForm.mockRejectedValue(new Error("Too long"));
 
             await act(async () => wrapper.instance.saveDraft());
 
-            expect(wrapper.instance.state.draftError).toBe("Слишком длинное");
+            expect(wrapper.instance.state.draftError).toBe("Too long");
             expect(wrapper.instance.state.draft).not.toBe(null);
             expect(wrapper.instance.state.isSaving).toBe(false);
         });
@@ -786,7 +786,7 @@ describe("PeopleMap", () => {
                     geometry: { type: "Point", coordinates: room.coords || [13.4, 52.52] },
                     properties: {
                         id: room.id || `room-${i}`,
-                        title: room.title || "Берлин",
+                        title: room.title || "Berlin",
                         image: room.image || "https://example.com/berlin.jpg",
                         color: room.color || "#FFCC00",
                         url: room.url === undefined ? "/room/berlin/chat/" : room.url,
@@ -807,7 +807,7 @@ describe("PeopleMap", () => {
         }
 
         it("does not add polygon layers for geo chats", () => {
-            mountMapWithRooms(makeRooms([{ title: "Берлин" }]));
+            mountMapWithRooms(makeRooms([{ title: "Berlin" }]));
 
             expect(mockMap.addSource).not.toHaveBeenCalledWith("roomsAreas", expect.anything());
             expect(mockMap.addLayer).not.toHaveBeenCalledWith(expect.objectContaining({
@@ -826,7 +826,7 @@ describe("PeopleMap", () => {
 
         it("creates a room marker that links to the chat", () => {
             mountMapWithRooms(makeRooms([{
-                title: "Берлин",
+                title: "Berlin",
                 url: "/room/berlin/chat/",
                 memberCount: 2085,
             }]));
@@ -837,12 +837,12 @@ describe("PeopleMap", () => {
             expect(el.href).toContain("/room/berlin/chat/");
             expect(el.classList.contains("people-map-room-marker")).toBe(true);
             expect(el.style.backgroundImage).toContain("berlin.jpg");
-            expect(el.querySelector(".people-map-room-label").innerText).toBe("Чат Берлин ・ 2085 человек");
+            expect(el.querySelector(".people-map-room-label").innerText).toBe("Chat Berlin ・ 2085 people");
         });
 
         it("toggles the compact class when the map zoom changes", () => {
             mockMap.getZoom.mockReturnValue(0);
-            mountMapWithRooms(makeRooms([{ title: "Берлин" }]));
+            mountMapWithRooms(makeRooms([{ title: "Berlin" }]));
 
             var MarkerCtor = mapboxgl.Marker;
             var el = MarkerCtor.mock.calls[0][0].element;

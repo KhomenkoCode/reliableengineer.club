@@ -2,7 +2,7 @@ import { pluralize } from "./utils";
 
 const COLLAPSED_COMMENTS_LOCAL_STORAGE_KEY = "collapsed-comments";
 const WEEK_LENGTH_IN_MS = 7 * 24 * 60 * 60 * 1000;
-const COMMENT_PLURAL_FORMS = ["комментарий", "комментария", "комментариев"];
+const COMMENT_PLURAL_FORMS = ["comment", "comments"];
 
 export const getCollapsedCommentThreadsForTwoWeeks = () => {
     const currentValue = localStorage[COLLAPSED_COMMENTS_LOCAL_STORAGE_KEY];

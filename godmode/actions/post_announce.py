@@ -9,7 +9,7 @@ from posts.models.post import Post
 
 class PostAnnounceForm(forms.Form):
     text = forms.CharField(
-        label="Текст анонса",
+        label="Announcement text",
         required=True,
         max_length=500000,
         widget=forms.Textarea(
@@ -19,11 +19,11 @@ class PostAnnounceForm(forms.Form):
         ),
     )
     image = forms.CharField(
-        label="Картинка",
+        label="Image",
         required=False,
     )
     with_image = forms.BooleanField(
-        label="Постим с картинкой?",
+        label="Post with the image?",
         required=False,
         initial=True,
     )
@@ -54,7 +54,7 @@ def post_announce_action(request, post: Post, **context):
         )
 
         if sent_message is None:
-            form.add_error(None, "Не удалось отправить анонс в Telegram. Попробуйте ещё раз.")
+            form.add_error(None, "Couldn't send the announcement to Telegram. Try again.")
             return render(request, "godmode/action.html", {
                 **context,
                 "item": post,
@@ -63,8 +63,8 @@ def post_announce_action(request, post: Post, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Запощено ✅",
-            "message": f"Пост «{post.title}» анонсирован на канале",
+            "title": f"Posted ✅",
+            "message": f"Post “{post.title}” announced on the channel",
         })
     else:
         return render(request, "godmode/action.html", {

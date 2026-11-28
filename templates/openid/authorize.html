@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}
-    Авторизация для {{ app.name }} — {{ block.super }}
+    Authorize {{ app.name }} — {{ block.super }}
 {% endblock %}
 
 {% block content %}
@@ -10,7 +10,7 @@
         <div class="block">
             <div class="block-header">
                 <span class="block-header-big">🪪</span><br>
-                Хотите разрешить приложению «{{ app.name }}» доступ к вашему аккаунту в Клубе?
+                Do you want to allow the app “{{ app.name }}” to access your Club account?
             </div>
 
             {% if app.description or app.website %}
@@ -18,18 +18,18 @@
                     {% if app.description %}<p>{{ app.description }}</p>{% endif %}
                     <p>
                         {% if app.website %}🌍 {{ app.website | urlize }}&nbsp;&nbsp;&nbsp;{% endif %}
-                        от: 👤 <a href="{% url "profile" app.owner.slug %}">{{ app.owner.full_name }}</a>
+                        by: 👤 <a href="{% url "profile" app.owner.slug %}">{{ app.owner.full_name }}</a>
                     </p>
                 </div>
             {% endif %}
 
             <div class="block-description block-description-center">
                 <p>
-                    ✅ {{ app.name }} сможет видеть данные вашего профиля,<br> включая email
+                    ✅ {{ app.name }} will be able to see your profile data,<br> including email
                 </p>
 
                 <p>
-                    ⛔ Но не сможет писать посты и комментарии
+                    ⛔ But it won't be able to write posts or comments
                 </p>
             </div>
 
@@ -37,10 +37,10 @@
 
             <div class="block-description">
                 <div class="form-row form-row-space-between">
-                    <a href="{% url "index" %}" class="button">Нет!</a>
+                    <a href="{% url "index" %}" class="button">No!</a>
                     <form action="{{ request.get_full_path }}" method="post">
                         <input type="hidden" name="confirmed" value="true">
-                        <button class="button button-blue">Да, разрешить 👍</button>
+                        <button class="button button-blue">Yes, allow 👍</button>
                     </form>
                 </div>
             </div>

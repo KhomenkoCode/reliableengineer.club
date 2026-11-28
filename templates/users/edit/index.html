@@ -2,47 +2,47 @@
 {% load static %}
 
 {% block title %}
-    Настройки — {{ block.super }}
+    Settings — {{ block.super }}
 {% endblock %}
 
 {% block content %}
     <div class="content">
-        <div class="form-title">🕹<br>Настройки</div>
+        <div class="form-title">🕹<br>Settings</div>
 
         <div class="block dashboard">
             <a href="{% url "edit_profile" user.slug %}" class="dashboard-item">
                 <span class="dashboard-item-icon">😎</span>
-                <span class="dashboard-item-title">Профиль</span>
+                <span class="dashboard-item-title">Profile</span>
             </a>
 
             <a href="{% url "edit_notifications" user.slug %}" class="dashboard-item">
                 <span class="dashboard-item-icon">🔔</span>
-                <span class="dashboard-item-title">Уведомления</span>
+                <span class="dashboard-item-title">Notifications</span>
             </a>
 
             <a href="{% url "edit_data" user.slug %}" class="dashboard-item">
                 <span class="dashboard-item-icon">💾</span>
-                <span class="dashboard-item-title">Мои данные</span>
+                <span class="dashboard-item-title">My data</span>
             </a>
 
             <a href="{% url "edit_bot" user.slug %}" class="dashboard-item">
                 <span class="dashboard-item-icon">🤖</span>
-                <span class="dashboard-item-title">Бот</span>
+                <span class="dashboard-item-title">Bot</span>
             </a>
 
             <a href="{% url "edit_sessions" user.slug %}" class="dashboard-item">
                 <span class="dashboard-item-icon">🧑‍💻</span>
-                <span class="dashboard-item-title">Сессии</span>
+                <span class="dashboard-item-title">Sessions</span>
             </a>
 
             <a href="{% url "apps" %}" class="dashboard-item">
                 <span class="dashboard-item-icon">🤖</span>
-                <span class="dashboard-item-title">API и приложения</span>
+                <span class="dashboard-item-title">API and apps</span>
             </a>
 
             <a href="{% url "edit_account" user.slug %}" class="dashboard-item">
                 <span class="dashboard-item-icon">🧨</span>
-                <span class="dashboard-item-title">Удалить аккаунт</span>
+                <span class="dashboard-item-title">Delete account</span>
             </a>
         </div>
     </div>

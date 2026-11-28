@@ -2,18 +2,18 @@
 
 {% block title %}
     {% if mode == "create" %}
-        Новая дока — {{ block.super }}
+        New doc — {{ block.super }}
     {% else %}
-        Редактируем доку — {{ block.super }}
+        Editing doc — {{ block.super }}
     {% endif %}
 {% endblock %}
 
 {% block content %}
     <div class="content compose">
         {% if mode == "create" %}
-            <div class="content-header">Новая дока</div>
+            <div class="content-header">New doc</div>
         {% else %}
-            <div class="content-header">Редактируем доку</div>
+            <div class="content-header">Editing doc</div>
         {% endif %}
 
         <div class="block compose-text">
@@ -30,8 +30,8 @@
                     {{ form.text }}
                     {% if form.text.errors %}<span class="compose-form-errors">{{ form.text.errors }}</span>{% endif %}
                     <span class="form-row-help form-row-help-wide">
-                        Можно использовать <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a>.
-                        Для загрузки картинок просто перетащите их в редактор.
+                        You can use <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a>.
+                        To upload images, just drag them into the editor.
                     </span>
                 </div>
 

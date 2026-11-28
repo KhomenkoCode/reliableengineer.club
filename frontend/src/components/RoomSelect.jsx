@@ -18,8 +18,8 @@ export default function RoomSelect({ name, id, rooms = [], initialValue = "" }) 
             className="search-select-room"
             name={name}
             id={id}
-            label="Комната"
-            placeholder="Найти комнату"
+            label="Room"
+            placeholder="Find a room"
             selected={selected}
             onChange={setSelected}
             items={items}

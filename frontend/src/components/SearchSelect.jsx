@@ -77,7 +77,7 @@ export default function SearchSelect({
                                     autoComplete="off"
                                     autoCapitalize="none"
                                     spellCheck={false}
-                                    placeholder={full ? "Добавлено 10 соавторов" : placeholder}
+                                    placeholder={full ? "10 co-authors added" : placeholder}
                                     value={open ? query : multiple ? "" : selected?.label || ""}
                                     onChange={(event) => onQueryChange(event.target.value)}
                                     onClick={() => {
@@ -124,7 +124,7 @@ export default function SearchSelect({
                                         <img className="search-select-avatar" src={item.image} alt="" loading="lazy" />
                                     )}
                                     <span className="search-select-option-text">
-                                        {item.create ? `Создать «${item.label}»` : item.label}
+                                        {item.create ? `Create “${item.label}”` : item.label}
                                         {item.detail && <small>{item.detail}</small>}
                                     </span>
                                     <span className="search-select-check">
@@ -133,7 +133,7 @@ export default function SearchSelect({
                                 </ComboboxOption>
                             ))}
                             {!items.length && !hint && !loading && !error && (
-                                <div className="search-select-empty">Ничего не найдено</div>
+                                <div className="search-select-empty">Nothing found</div>
                             )}
                         </ComboboxOptions>
                     </>

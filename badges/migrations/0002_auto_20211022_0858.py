@@ -13,16 +13,16 @@ class Migration(migrations.Migration):
         migrations.RunSQL("""
             INSERT INTO "badges"("code","created_at","title","description","price_days","is_visible")
             VALUES
-            ('bad','2021-10-15 11:37:53.514167+02','Так плохо, что даже хорошо',NULL,110,FALSE),
-            ('bmw','2021-10-15 11:37:53.514167+02','Беха','Выдать автору беху по программе помощи миллионерам',150,TRUE),
-            ('cool','2021-10-15 11:37:53.514167+02','ОХУЕННО','Вот такой контент я хочу видеть в Клубе!',40,TRUE),
-            ('cry','2021-10-15 11:37:53.514167+02','Я не плачу...','...это дождь',80,TRUE),
-            ('dolor','2021-10-15 11:37:53.514167+02','Держи долор','Его заберёт налоговая, но нам останется ХоРоШеЕ НаСтРоЕнИе!',30,TRUE),
-            ('hug','2021-10-15 11:37:53.514167+02','Дай обниму',NULL,60,TRUE),
-            ('insight','2021-10-15 11:37:53.514167+02','Я понял!','Моя жизнь больше не будет прежней',50,TRUE),
-            ('love','2021-10-15 11:37:53.514167+02','Супер-любовь','За восстановление веры в человечество',80,TRUE),
-            ('faang','2021-10-15 11:37:53.514167+02','Оффер в FAANG','Я бы тебя нанял',200,TRUE),
-            ('year','2021-10-15 11:37:53.514167+02','Пост Года','Лучшее, что я читал в этом году',365,TRUE),
-            ('lol','2021-10-15 11:37:53.514167+02','Как же я ору',NULL,60,TRUE);
+            ('bad','2021-10-15 11:37:53.514167+02','So bad it''s good',NULL,110,FALSE),
+            ('bmw','2021-10-15 11:37:53.514167+02','A Beemer','Give the author a BMW under the millionaire aid program',150,TRUE),
+            ('cool','2021-10-15 11:37:53.514167+02','AWESOME','This is the content I want to see in the Club!',40,TRUE),
+            ('cry','2021-10-15 11:37:53.514167+02','I''m not crying...','...it''s just the rain',80,TRUE),
+            ('dolor','2021-10-15 11:37:53.514167+02','Here''s a dollar','The taxman will take it, but we''ll keep the GoOd MoOd!',30,TRUE),
+            ('hug','2021-10-15 11:37:53.514167+02','Let me hug you',NULL,60,TRUE),
+            ('insight','2021-10-15 11:37:53.514167+02','I get it!','My life will never be the same',50,TRUE),
+            ('love','2021-10-15 11:37:53.514167+02','Super love','For restoring my faith in humanity',80,TRUE),
+            ('faang','2021-10-15 11:37:53.514167+02','FAANG offer','I''d hire you',200,TRUE),
+            ('year','2021-10-15 11:37:53.514167+02','Post of the Year','The best thing I''ve read this year',365,TRUE),
+            ('lol','2021-10-15 11:37:53.514167+02','I''m dying laughing',NULL,60,TRUE);
         """)
     ]

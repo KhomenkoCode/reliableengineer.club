@@ -10,7 +10,7 @@ from users.models.user import User
 
 class PostOwnerForm(forms.Form):
     transfer_ownership = forms.CharField(
-        label="Передать владение постом другому юзернейму",
+        label="Transfer post ownership to another username",
         required=True,
     )
 
@@ -38,8 +38,8 @@ def post_owner_action(request, post: Post, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Настройки поста «{post.title}» сохранены",
-            "message": f"Ура 🎉",
+            "title": f"Settings for post “{post.title}” saved",
+            "message": f"Hooray 🎉",
         })
     else:
         return render(request, "godmode/action.html", {

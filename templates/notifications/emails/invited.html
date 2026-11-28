@@ -25,35 +25,35 @@ ul {
 {% endblock %}
 
 {% block title %}
-    🚀 Вас пригласили в Клуб
+    🚀 You've been invited to the Club
 {% endblock %}
 
 {% block body %}
     <p>
-        👋 Привет, это модератор <a href="{{ settings.APP_HOST }}">reliableengineer.club</a>.
+        👋 Hi, this is a moderator of <a href="{{ settings.APP_HOST }}">reliableengineer.club</a>.
     </p>
 
     <p>
-        Добрый человек <strong>{{ from_user.full_name }}</strong> оплатил вам членство в Клубе на год.
-        Наверняка у него на это были какие-то основания.
+        A kind soul, <strong>{{ from_user.full_name }}</strong>, invited you to the Club.
+        They surely had their reasons.
     </p>
 
     <p>
-        Вам теперь нужно лишь заполнить свой профиль и написать интро, если вы хотите присоединиться к нашей тусовке.
-        Используйте почту <strong>{{ to_user.email }}</strong> для входа.
+        All you need to do now is fill in your profile and write an intro if you want to join our crowd.
+        Use <strong>{{ to_user.email }}</strong> to log in.
     </p>
 
     <p>
-        Вот вам волшебная кнопка 👇
+        Here's the magic button 👇
     </p>
 
     <p>
-        <a href="{{ settings.APP_HOST }}{% url "login" %}?email={{ to_user.email }}" class="button">Заполнить профиль</a>
+        <a href="{{ settings.APP_HOST }}{% url "login" %}?email={{ to_user.email }}" class="button">Fill in your profile</a>
     </p>
 
     <p>
-        Если вы не понимаете что происходит и зачем вам какой-то Клуб — просто удалите это сообщение и
-        мы никогда вам больше не напишем.
+        If you don't understand what's going on or why you'd need some Club, just delete this message and
+        we'll never write to you again.
     </p>
 
     <br><br><br>

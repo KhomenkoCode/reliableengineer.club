@@ -6,7 +6,7 @@
 {% load paginator %}
 
 {% block title %}
-    Комментарии от {{ user.full_name }} — {{ block.super }}
+    Comments by {{ user.full_name }} — {{ block.super }}
 {% endblock %}
 
 {% block content %}
@@ -14,7 +14,7 @@
         {% include "users/widgets/card.html" with user=user %}
 
         <div class="profile-header">
-            {{ comments.paginator.count }} {{ comments.paginator.count|rupluralize:"комментарий,комментария,комментариев" }}
+            {{ comments.paginator.count }} {{ comments.paginator.count|pluralize:"comment,comments" }}
         </div>
 
         <div class="profile-list">
@@ -24,7 +24,7 @@
                 {% endfor %}
             {% else %}
                 <div class="profile-list-placeholder">
-                    Пользователь пока не оставил комментариев...
+                    The user hasn't left any comments yet...
                 </div>
             {% endif %}
 

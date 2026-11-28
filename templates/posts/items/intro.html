@@ -2,7 +2,7 @@
 {% load posts %}
 <article class="feed-post feed-post-type-{{ post.type }} h-entry {% css_classes post %}">
     <div class="feed-post-author">
-        <a href="{% url "profile" post.author.slug %}" class="avatar" tabindex="-1"><img src="{{ post.author.get_avatar }}" alt="Аватар {{ post.author.full_name }}" loading="lazy" /></a>
+        <a href="{% url "profile" post.author.slug %}" class="avatar" tabindex="-1"><img src="{{ post.author.get_avatar }}" alt="Avatar {{ post.author.full_name }}" loading="lazy" /></a>
     </div>
 
     <div class="feed-post-header">
@@ -29,7 +29,7 @@
 
             {% if post.comment_count > 0 %}
                 <a href="{% url "show_post" post.type post.slug %}#comments" class="feed-post-comments">
-                    {{ post.comment_count }} {{ post.comment_count | rupluralize:"комментарий,комментария,комментариев" }}
+                    {{ post.comment_count }} {{ post.comment_count | pluralize:"comment,comments" }}
                 </a>
             {% endif %}
         </div>

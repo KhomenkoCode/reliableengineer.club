@@ -288,7 +288,7 @@ class TestSendPublishedPostToModerators(TestCase):
 
         self.assertEqual(mock_send.call_count, 2)
         fallback_call = mock_send.call_args_list[1]
-        self.assertIn("Не удалось", fallback_call.kwargs["text"])
+        self.assertIn("Couldn't", fallback_call.kwargs["text"])
 
     @patch("notifications.telegram.posts.ai_rate_post_quality")
     @patch("notifications.telegram.posts.send_telegram_message", return_value=None)

@@ -51,50 +51,50 @@ ul {
 {% endblock %}
 
 {% block title %}
-    Велком дринк 🍸
+    Welcome drink 🍸
 {% endblock %}
 
 {% block body %}
     <p>
-        Добро пожаловать в <a href="{{ settings.APP_HOST }}">Клуб</a>! Ваш профиль успешно прошел модерацию и вы можете заходить.
+        Welcome to the <a href="{{ settings.APP_HOST }}">Club</a>! Your profile passed moderation and you can come in.
     </p>
 
     <p>
-        Ваш юзернейм в Клубе: <b>@{{ user.slug }}</b><br>
-        Почта для входа: <b>{{ user.email }}</b>
+        Your Club username: <b>@{{ user.slug }}</b><br>
+        Login email: <b>{{ user.email }}</b>
     </p>
 
     <p style="font-size: 14px;">
-        👆 попробуйте <a href="{{ settings.APP_HOST }}{% url "login" %}">войти в свой профиль</a>, там можно натыкать другие веселые штуки типа хобби
+        👆 try <a href="{{ settings.APP_HOST }}{% url "login" %}">logging in to your profile</a>, where you can click on other fun things like hobbies
     </p>
 
     <br><br>
 
     {% if not user.is_email_verified %}
         <p>
-            Так как паролей у нас нет и вход по кодам из почты, давайте для начала убедимся, что этот ящик действительно ваш.
+            Since we have no passwords and log in with codes sent by email, let's first make sure this inbox is really yours.
         </p>
 
         <p>
-            <a href="{% url "email_confirm" user.id secret_code %}" class="button">Подтвердить адрес почты</a>
+            <a href="{% url "email_confirm" user.id secret_code %}" class="button">Confirm email address</a>
         </p>
     {% endif %}
 
     <p>
-        Коротко расскажу что у нас тут и как.
+        Here's a quick rundown of how things work here.
     </p>
 
     <ul>
-        <li>🎩 Клуб — это прежде всего <a href="{% url "people" %}">коммьюнити</a>. Не телевизор с лонгридами, а именно сообщество живых людей. Большая часть пользы Клуба именно в общении, полезных знакомствах и возможности обратиться за помощью к любому члену Клуба напрямую. Смело вливайтесь и не сидите долго ридонли.</li>
-        <li>💬 Врывайтесь в наши <a href="{{ settings.APP_HOST }}{% url "network" %}">каналы и чаты</a> — там жизнь кипит круглосуточно. Тащите туда интересные ссылки и берите инициативу на себя!</li>
-        <li>🤖 Познакомьтесь с нашим <a href="{% url "edit_bot" "me" %}">телеграм-ботом</a>. Через него приходит большинство уведомлений.</li>
-        <li>🆕 Почитайте подборку ссылок <a href="{{ settings.APP_HOST }}/docs/about/#enter">«как вкатиться в Клуб с нуля»</a> — там много полезного!</li>
-        <li>🤔 <a href="{% url "show_post" "docs" "about" %}">Правила Клуба</a> основаны на том, что мы здесь взрослые занятые люди, собравшиеся для взаимной выгоды и веселья. Сюда не приходят соревноваться в сарказме и оскорблениях, для этого у нас уже есть твиттер. Мы за них баним.</li>
-        <li>😎 Комментарии больше не зашквар. Многие давно перестали комментировать что-то в интернете, так вот у нас всё наоборот. Комментировать в Клубе даже почётнее, чем постить посты.</li>
-        <li>🤝 У нас есть <a href="{% url "people" %}">поиск по людям</a>, где можно найти себе друга для прогулок по Амстердаму, ментора для запуска первого бизнеса или новую работу. Коммьюнити — тоже инструмент, которым надо учиться пользоваться.</li>
-        <li>🔨 В Клубе есть модераторы, которые следят за качеством контента и дискуссий. Они набраны из таких же обычных членов клуба и иногда могут ошибаться. Мы всегда за аргументированный <a href="{% url "show_post" "docs" "contact" %}">диалог</a>.</li>
-        <li>🤪 Расслабьтесь и не душните. Мы терпеть не можем серьёзные лица.</li>
-        <li>🚀🚀🚀️ Когда ты добр — ты непобедим!</li>
+        <li>🎩 The Club is above all a <a href="{% url "people" %}">community</a>. Not a TV with longreads, but a community of real people. Most of the Club's value is in conversation, useful connections and being able to ask any member for help directly. Jump in and don't lurk for too long.</li>
+        <li>💬 Burst into our <a href="{{ settings.APP_HOST }}{% url "network" %}">channels and chats</a>, where life is buzzing around the clock. Bring interesting links and take the initiative!</li>
+        <li>🤖 Meet our <a href="{% url "edit_bot" "me" %}">Telegram bot</a>. Most notifications come through it.</li>
+        <li>🆕 Read the collection of links <a href="{{ settings.APP_HOST }}/docs/about/#enter">“how to get into the Club from scratch”</a>, there's a lot of useful stuff there!</li>
+        <li>🤔 <a href="{% url "show_post" "docs" "about" %}">Club rules</a> are based on the idea that we're busy adults who gathered here for mutual benefit and fun. People don't come here to compete in sarcasm and insults, that's what Twitter is for. We ban for that.</li>
+        <li>😎 Comments aren't lame anymore. Many people stopped commenting online long ago, but here it's the opposite. Commenting in the Club is even more honorable than posting.</li>
+        <li>🤝 We have a <a href="{% url "people" %}">people search</a> where you can find a friend for walks around Amsterdam, a mentor for your first business or a new job. A community is a tool you need to learn to use too.</li>
+        <li>🔨 The Club has moderators who look after the quality of content and discussions. They're regular Club members too and can sometimes make mistakes. We're always open to a reasoned <a href="{% url "show_post" "docs" "contact" %}">dialogue</a>.</li>
+        <li>🤪 Relax and don't be a bore. We can't stand serious faces.</li>
+        <li>🚀🚀🚀️ When you're kind, you're invincible!</li>
     </ul>
 
     <br><br><br>

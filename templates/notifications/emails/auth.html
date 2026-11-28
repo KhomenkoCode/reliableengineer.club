@@ -58,25 +58,25 @@ ul {
 
 {% block body %}
     <p>
-        Это ваш код для входа в Клуб.
+        This is your Club login code.
     </p>
 
     <p>
-        Можете скопировать его или нажать на эту кнопку чтобы сразу войти на сайт 👇
+        Copy it or press this button to log in to the site right away 👇
     </p>
 
     <p>
-        <a href="{{ settings.APP_HOST }}{% url "email_login_code" %}?email={{ code.recipient | urlencode }}&code={{ code.code }}" class="button">Войти в Клуб</a>
+        <a href="{{ settings.APP_HOST }}{% url "email_login_code" %}?email={{ code.recipient | urlencode }}&code={{ code.code }}" class="button">Log in to the Club</a>
     </p>
 
     <p>
-        Если вы не запрашивали никаких кодов, значит кто-то пытается войти в ваш аккаунт.
-        Но без кода у них ничего не получится, а через несколько неправильных попыток мы их удаляем и не даём больше запрашивать какое-то время.
-        Активные сессии всегда можно проверить и завершить <a href="{{ settings.APP_HOST }}{% url "edit_sessions" user.slug %}">здесь</a>.
+        If you didn't request a code, someone is trying to log in to your account.
+        Without the code they won't get in, and after a few wrong attempts we delete the codes and block new requests for a while.
+        You can always review and end active sessions <a href="{{ settings.APP_HOST }}{% url "edit_sessions" user.slug %}">here</a>.
     </p>
 
     <p>
-        Кстати, лайфхак, эти коды намного быстрее доходят через телеграм-бота. Подключите его в своем профиле, если еще не.
+        By the way, these codes arrive much faster through the Telegram bot. Connect it in your profile if you haven't yet.
     </p>
 
     <br><br><br>

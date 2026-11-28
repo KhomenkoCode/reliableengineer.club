@@ -38,36 +38,36 @@ p {
 {% endblock %}
 
 {% block title %}
-     👨‍🦳 Время обновлять интро!
+     👨‍🦳 Time to update your intro!
 {% endblock %}
 
 {% block body %}
     <p>
-        Привет, {{ user.full_name }}! 👋
+        Hi, {{ user.full_name }}! 👋
     </p>
 
     <p>
-        Наш хитрый всевидящий искусственный интеллект заметил, что вы не обновляли <a href="{{ settings.APP_HOST }}{% url "show_post" intro.type intro.slug %}">свое интро</a> вот уже как <strong>{{ years }} {{ years | rupluralize:"год,года,лет" }}</strong>!
+        Our cunning all-seeing artificial intelligence noticed that you haven't updated <a href="{{ settings.APP_HOST }}{% url "show_post" intro.type intro.slug %}">your intro</a> for <strong>{{ years }} {{ years | pluralize:"year,years" }}</strong>!
     </p>
 
     <p>
-        Наверняка с тех пор многое изменилось, так что пришло время перечитать его и поправить! Актуальное интро — залог того, что вас найдут нужные и полезные люди в Клубе 🎯
+        A lot has surely changed since then, so it's time to reread and update it! An up-to-date intro is how the right people in the Club find you 🎯
     </p>
 
     <p>
-        Ну и просто никто не любит старые дохлые интры! Так что давайте 👇
+        And nobody likes stale old intros! So let's go 👇
     </p>
 
     <p>
-        <a href="{{ settings.APP_HOST }}{% url "edit_post" intro.slug %}" class="button">Обновить интро</a>
+        <a href="{{ settings.APP_HOST }}{% url "edit_post" intro.slug %}" class="button">Update intro</a>
     </p>
 
     <p>
-        Также еще не забудьте проверить, что данные по локейшену и месту работы <a href="{{ settings.APP_HOST }}{% url "profile" user.slug %}">в вашем профиле</a> всё еще актуальны. А то сейчас время такое, что они в среднем меняются чаще обычного :)
+        Also don't forget to check that your location and workplace <a href="{{ settings.APP_HOST }}{% url "profile" user.slug %}">in your profile</a> are still current. These days they change more often than usual :)
     </p>
 
     <p>
-        Поцелуйчики 😘
+        Kisses 😘
     </p>
 
     <br><br><br>
@@ -75,6 +75,6 @@ p {
 
 {% block unsubscribe %}
     <p style="font-size: 12px;">
-        Если вам больше не хочется никогда получать никаких писем от Клуба,<br> нажмите <a href="{{ settings.APP_HOST }}/notifications/unsubscribe/%user_id%/%secret_code%/">отписаться вообще от всего</a>.
+        If you never want to receive any Club emails again,<br> click <a href="{{ settings.APP_HOST }}/notifications/unsubscribe/%user_id%/%secret_code%/">unsubscribe from everything</a>.
     </p>
 {% endblock %}

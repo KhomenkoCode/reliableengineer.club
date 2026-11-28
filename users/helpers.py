@@ -63,7 +63,7 @@ def unban_user(user: User):
 
 def extend_membership(days, user):
     if days <= 0:
-        raise BadRequest(message="Количество дней должно быть больше 0")
+        raise BadRequest(message="The number of days must be greater than 0")
 
     with transaction.atomic():
         user = User.objects.select_for_update().get(id=user.id)

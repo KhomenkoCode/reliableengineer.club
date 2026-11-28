@@ -1,1 +1,1 @@
-{% load text_filters %}На этой неделе у нас +{{ newbie_count }} {{ newbie_count|rupluralize:"новый член,новых члена,новых членов" }} Клуба. Всего за неделю написали {{ post_count }} {{ post_count | rupluralize:"пост,поста,постов" }}.
+{% load text_filters %}This week we have +{{ newbie_count }} {{ newbie_count|pluralize:"new member,new members" }} in the Club. This week people wrote {{ post_count }} {{ post_count | pluralize:"post,posts" }}.

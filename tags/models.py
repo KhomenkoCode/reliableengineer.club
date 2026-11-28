@@ -15,12 +15,12 @@ class Tag(models.Model):
     GROUP_COLLECTIBLE = "collectible"
     GROUP_OTHER = "other"
     GROUPS = [
-        (GROUP_PERSONAL, "Я"),
-        (GROUP_TECH, "Технологии"),
-        (GROUP_CLUB, "Для других членов Клуба я..."),
-        (GROUP_HOBBIES, "Хобби"),
-        (GROUP_COLLECTIBLE, "Коллекционные теги"),
-        (GROUP_OTHER, "Другие"),
+        (GROUP_PERSONAL, "Me"),
+        (GROUP_TECH, "Technologies"),
+        (GROUP_CLUB, "For other Club members I..."),
+        (GROUP_HOBBIES, "Hobbies"),
+        (GROUP_COLLECTIBLE, "Collectible tags"),
+        (GROUP_OTHER, "Other"),
     ]
 
     code = models.CharField(primary_key=True, max_length=32, null=False, unique=True)

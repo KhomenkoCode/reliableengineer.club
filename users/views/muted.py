@@ -14,8 +14,8 @@ def toggle_mute(request, user_slug):
     user_to = get_object_or_404(User, slug=user_slug)
     if user_to.is_moderator or user_to == request.me:
         raise AccessDenied(
-            title="Нельзя",
-            message="Мьютить можно всех, кроме модераторов и себя"
+            title="Not allowed",
+            message="You can mute anyone except moderators and yourself"
         )
 
     total_user_muted_count = UserMuted.objects.filter(user_from=request.me).count()
@@ -46,8 +46,8 @@ def toggle_mute(request, user_slug):
     # Only check mute limit when trying to create a new mute
     if not is_already_muted and total_user_muted_count >= settings.MAX_MUTE_COUNT:
         raise AccessDenied(
-            title="Вы замьютили слишком много людей",
-            message="Рекомендуем притормозить и подумать о будущем..."
+            title="You've muted too many people",
+            message="We suggest slowing down and thinking about the future..."
         )
 
     comment = request.POST.get("comment") or ""

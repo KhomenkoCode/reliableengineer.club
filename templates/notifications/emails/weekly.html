@@ -7,7 +7,7 @@
 
 {% block og_meta %}
     <meta property="og:site_name" content="reliableengineer.club" />
-    <meta property="og:title" content="Клубный журнал. Итоги недели. Выпуск #{{ issue_number }}" />
+    <meta property="og:title" content="Club Journal. Week in review. Issue #{{ issue_number }}" />
     <meta property="og:type" content="article" />
     <meta property="og:description" content="{{ og_description }}" />
 
@@ -104,12 +104,12 @@
 {% endblock %}
 
 {% block title %}
-    Журнал reliableengineer.club<br>
+    reliableengineer.club Journal<br>
 
     {% if not digest_title %}
-        <span class="issue">Итоги недели. Выпуск #{{ issue_number }}</span>
+        <span class="issue">Week in review. Issue #{{ issue_number }}</span>
     {% else %}
-        <span class="issue">{{ digest_title }}. Выпуск #{{ issue_number }}</span>
+        <span class="issue">{{ digest_title }}. Issue #{{ issue_number }}</span>
     {% endif %}
 {% endblock %}
 
@@ -121,12 +121,12 @@
     {% endif %}
 
     {% if intros %}
-        <h2>🤘 Новенькие</h2>
+        <h2>🤘 Newcomers</h2>
 
         <div class="center editorial">
-            На этой неделе у нас <strong><a href="{% url "people" %}">+{{ newbie_count }} {{ newbie_count|rupluralize:"новый член,новых члена,новых членов" }} Клуба</a></strong>.
-            Вот самые интересные из них, набравшие больше всего плюсиков за своё #intro.
-            Не стесняйтесь писать им комменты и расспрашивать за жизнь. Для того мы здесь и собрались!
+            This week we have <strong><a href="{% url "people" %}">+{{ newbie_count }} {{ newbie_count|pluralize:"new member,new members" }}</a></strong> in the Club.
+            Here are the most interesting ones, who got the most upvotes for their #intro.
+            Don't be shy, comment and ask them about their lives. That's why we're all here!
         </div>
 
         {% for intro in intros|slice:":3" %}
@@ -142,7 +142,7 @@
                     <p>{{ intro.text | markdown | striptags | truncatechars:400 }}</p>
 
                     <span>
-                        <a href="{{ settings.APP_HOST }}{% url "show_post" "intro" intro.slug %}">Читать всё #intro &rarr;</a>
+                        <a href="{{ settings.APP_HOST }}{% url "show_post" "intro" intro.slug %}">Read the full #intro &rarr;</a>
                     </span>
                 </div>
             </div>
@@ -152,7 +152,7 @@
     {% if pro_tip %}
         <br><br><br>
 
-        <h2>💡 Про-тип:<br>{{ pro_tip.title }}</h2>
+        <h2>💡 Pro tip:<br>{{ pro_tip.title }}</h2>
 
         <div class="block">
             <p>
@@ -164,7 +164,7 @@
     {% if featured_post %}
         <br><br><br>
 
-        <h2>🚀 Тема недели</h2>
+        <h2>🚀 Topic of the week</h2>
 
         <div class="block post">
             <h3>
@@ -181,8 +181,8 @@
                     <img src="{{ featured_post.author.get_avatar }}" alt="" width="24" height="24" class="avatar-small">
                     &nbsp;{{ featured_post.author.full_name }}
                 </a>
-                | {{ featured_post.view_count }}&nbsp;{{ featured_post.view_count | rupluralize:"просмотр,просмотра,просмотров" }}
-                | {{ featured_post.comment_count }}&nbsp;{{ featured_post.comment_count | rupluralize:"комментарий,комментария,комментариев" }}
+                | {{ featured_post.view_count }}&nbsp;{{ featured_post.view_count | pluralize:"view,views" }}
+                | {{ featured_post.comment_count }}&nbsp;{{ featured_post.comment_count | pluralize:"comment,comments" }}
             </span>
         </div>
     {% endif %}
@@ -190,11 +190,11 @@
     {% if posts %}
         <br><br><br>
 
-        <h2>😎 Лучшие посты</h2>
+        <h2>😎 Best posts</h2>
 
         <p class="center editorial">
-            Всего за неделю написали <strong><a href="{% url "feed_ordering" "all" "top_week" %}">{{ post_count }} {{ post_count | rupluralize:"пост,поста,постов" }}</a></strong>.
-            Вот самые популярные из них.
+            This week people wrote <strong><a href="{% url "feed_ordering" "all" "top_week" %}">{{ post_count }} {{ post_count | pluralize:"post,posts" }}</a></strong>.
+            Here are the most popular ones.
         </p>
 
         {% for post in posts %}
@@ -226,8 +226,8 @@
                         <img src="{{ post.author.get_avatar }}" alt="" width="24" height="24" class="avatar-small">
                         &nbsp;{{ post.author.full_name }}
                     </a>
-                    | {{ post.view_count }}&nbsp;{{ post.view_count | rupluralize:"просмотр,просмотра,просмотров" }}
-                    | {{ post.comment_count }}&nbsp;{{ post.comment_count | rupluralize:"комментарий,комментария,комментариев" }}
+                    | {{ post.view_count }}&nbsp;{{ post.view_count | pluralize:"view,views" }}
+                    | {{ post.comment_count }}&nbsp;{{ post.comment_count | pluralize:"comment,comments" }}
                 </span>
             </div>
         {% endfor %}
@@ -236,7 +236,7 @@
     {% if comments %}
         <br><br><br>
 
-        <h2>💭 Топ комментариев</h2>
+        <h2>💭 Top comments</h2>
 
         {% for comment in comments %}
             <div class="block comment">
@@ -248,7 +248,7 @@
                         <img src="{{ comment.author.get_avatar }}" alt="" width="24" height="24" class="avatar-small">
                         &nbsp;{{ comment.author.full_name }}
                     </a>
-                    на {{ comment.post.prefix|default:"пост"|lower }}
+                    on {{ comment.post.prefix|default:"post"|lower }}
                     <a href="{% url "show_post" comment.post.type comment.post.slug %}#comment-{{ comment.id }}">{{ comment.post.title }}</a>
                 </div>
                 <div>
@@ -261,11 +261,11 @@
     {% if badges %}
         <br><br><br>
 
-        <h2>🥇 Награды</h2>
+        <h2>🥇 Badges</h2>
 
         <p class="center">
-            Члены Клуба дарят их друг другу чтобы отметить посты и комментарии, которые им особенно понравились.
-            Топ можно смотреть на <a href="{% url "stats" %}">странице статистики</a>.
+            Club members give them to each other to highlight posts and comments they especially liked.
+            See the top on the <a href="{% url "stats" %}">stats page</a>.
         </p>
 
         <div class="badges">
@@ -277,7 +277,7 @@
                             alt="{{ badge.badge.title }}"
                             class="badge-image">
                         <span class="badge-title">🎖&nbsp;{{ badge.to_user.full_name }}</span>
-                        <span class="badge-info">за комментарий</span>
+                        <span class="badge-info">for a comment</span>
                     </a>
                 {% else %}
                     <a href="{% url "show_post" badge.post.type badge.post.slug %}" class="badge zoom-on-hover">
@@ -286,7 +286,7 @@
                             alt="{{ badge.badge.title }}"
                             class="badge-image">
                         <span class="badge-title">🎖&nbsp;{{ badge.to_user.full_name }}</span>
-                        <span class="badge-info">за пост «{{ badge.post.title }}»</span>
+                        <span class="badge-info">for the post “{{ badge.post.title }}”</span>
                     </a>
                 {% endif %}
             {% endfor %}
@@ -296,14 +296,14 @@
     {% if achievements %}
         <br><br><br>
 
-        <h2>🏆 Новые ачивки</h2>
+        <h2>🏆 New achievements</h2>
 
         <div class="block comment" style="font-size: 20px; text-align: center;">
             {% regroup achievements by achievement as achievement_groups %}
             {% for achievement_group in achievement_groups %}
                 <p>
-                    {% for achievement in achievement_group.list %}<img src="{{ achievement.user.get_avatar }}" alt="" width="24" height="24" class="avatar-small">&nbsp;<a href="{% url "profile" achievement.user.slug %}">{{ achievement.user.full_name }}</a>{% if forloop.revcounter0 == 1 %} и {% else %}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}
-                    {% if achievement_group.list|length == 1 %}получил{% else %}получили{% endif %} ачивку <a href="{% url "stats" %}" class="achievement" style="{{ achievement_group.grouper.style }}"><img src="{{ achievement_group.grouper.image }}" alt="" height="35" width="35" class="achievement-image">&nbsp;{{ achievement_group.grouper.name }}</a>
+                    {% for achievement in achievement_group.list %}<img src="{{ achievement.user.get_avatar }}" alt="" width="24" height="24" class="avatar-small">&nbsp;<a href="{% url "profile" achievement.user.slug %}">{{ achievement.user.full_name }}</a>{% if forloop.revcounter0 == 1 %} and {% else %}{% if not forloop.last %}, {% endif %}{% endif %}{% endfor %}
+                    got the achievement <a href="{% url "stats" %}" class="achievement" style="{{ achievement_group.grouper.style }}"><img src="{{ achievement_group.grouper.image }}" alt="" height="35" width="35" class="achievement-image">&nbsp;{{ achievement_group.grouper.name }}</a>
                 </p>
             {% endfor %}
         </div>
@@ -312,10 +312,10 @@
     {% if top_old_post %}
         <br><br><br>
 
-        <h2>⏱️ Год назад</h2>
+        <h2>⏱️ A year ago</h2>
 
         <p class="center editorial">
-            Лучший пост, написанный год назад в то же время.
+            The best post written at this time a year ago.
         </p>
 
         <div class="block post">
@@ -346,8 +346,8 @@
                     <img src="{{ top_old_post.author.get_avatar }}" alt="" width="24" height="24" class="avatar-small">
                     &nbsp;{{ top_old_post.author.full_name }}
                 </a>
-                | {{ top_old_post.view_count }}&nbsp;{{ top_old_post.view_count | rupluralize:"просмотр,просмотра,просмотров" }}
-                | {{ top_old_post.comment_count }}&nbsp;{{ top_old_post.comment_count | rupluralize:"комментарий,комментария,комментариев" }}
+                | {{ top_old_post.view_count }}&nbsp;{{ top_old_post.view_count | pluralize:"view,views" }}
+                | {{ top_old_post.comment_count }}&nbsp;{{ top_old_post.comment_count | pluralize:"comment,comments" }}
             </span>
         </div>
     {% endif %}
@@ -355,7 +355,7 @@
     {% if top_video_comment or top_video_post %}
         <br><br><br>
 
-        <h2>🎥 Видосик недели</h2>
+        <h2>🎥 Video of the week</h2>
 
         {% if top_video_comment %}
             <div class="block comment">
@@ -364,7 +364,7 @@
                         <img src="{{ top_video_comment.author.get_avatar }}" alt="" width="24" height="24" class="avatar-small">
                         &nbsp;{{ top_video_comment.author.full_name }}
                     </a>
-                    на {{ top_video_comment.post.prefix|default:"пост"|lower }}
+                    on {{ top_video_comment.post.prefix|default:"post"|lower }}
                     <a href="{% url "show_post" top_video_comment.post.type top_video_comment.post.slug %}#comment-{{ top_video_comment.id }}">{{ top_video_comment.post.title }}</a>
                 </div>
                 <div>
@@ -390,11 +390,11 @@
 
     <br>
 
-    <h2>На этом всё 👋</h2>
+    <h2>That's all 👋</h2>
 
     <div class="center editorial">
-        Услышимся в журнале через неделю. Приносите годные ссылочки, пишите посты и палите инсайды.
-        Только вместе мы делаем Клуб таким полезным и охуенным!
+        See you in next week's journal. Bring good links, write posts and share insights.
+        Only together do we make the Club this useful and awesome!
     </div>
 
     <br><br><br>
@@ -402,7 +402,7 @@
 
 {% block footer %}
     <p>
-        Напоминаем, что вы всегда можете <a href="{{ settings.APP_HOST }}/notifications/switch/daily/%user_id%/%secret_code%/">перейти на ежедневный дайджест</a> чтобы получать контент чаще или <a href="{{ settings.APP_HOST }}/notifications/switch/nope/%user_id%/%secret_code%/">вообще отписаться от них</a> и жить в темноте и грусти.
+        A reminder that you can always <a href="{{ settings.APP_HOST }}/notifications/switch/daily/%user_id%/%secret_code%/">switch to the daily digest</a> to get content more often, or <a href="{{ settings.APP_HOST }}/notifications/switch/nope/%user_id%/%secret_code%/">unsubscribe from them altogether</a> and live in darkness and sadness.
     </p>
 {% endblock %}
 

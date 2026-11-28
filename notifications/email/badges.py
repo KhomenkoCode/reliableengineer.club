@@ -9,7 +9,7 @@ def send_new_badge_email(user_badge: UserBadge):
         email_template = loader.get_template("notifications/emails/badge.html")
         send_transactional_email(
             recipient=user_badge.to_user.email,
-            subject=f"🏅 Вам подарили награду «{user_badge.badge.title}»",
+            subject=f"🏅 You received the badge “{user_badge.badge.title}”",
             html=email_template.render({"user_badge": user_badge}),
             tags=["badge"]
         )

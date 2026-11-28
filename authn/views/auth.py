@@ -32,14 +32,14 @@ def join(request):
         validate_email(email)
     except ValidationError:
         return render(request, "error.html", {
-            "title": "Плохой e-mail адрес 😣",
-            "message": "Проверьте адрес почты: кажется, в нём опечатка.",
+            "title": "Invalid email address 😣",
+            "message": "Check your email address: it seems to have a typo.",
         }, status=400)
 
     if request.POST.get("iconsent") != "true":
         return render(request, "error.html", {
-            "title": "Нужно ваше согласие 🙏",
-            "message": "Отметьте согласие на обработку данных и с правилами Клуба, чтобы вступить.",
+            "title": "We need your consent 🙏",
+            "message": "Tick the box to agree to data processing and the Club rules to join.",
         }, status=400)
 
     # membership is free, so new members get the same effectively permanent membership as dev logins

@@ -11,13 +11,13 @@ from common.regexp import USER_URL_RE
 
 class GodmodeMassAchievementForm(forms.Form):
     achievement = forms.ModelChoiceField(
-        label="Ачивка",
+        label="Achievement",
         queryset=Achievement.objects.filter(is_visible=True),
         empty_label="---",
     )
 
     recipients = forms.CharField(
-        label="Получатели (ники или ссылки на профили с новой строки)",
+        label="Recipients (nicknames or profile links, one per line)",
         required=True,
         max_length=10000,
         widget=forms.Textarea(
@@ -54,10 +54,10 @@ def mass_achievement(request, admin_page):
 
             some_user_not_found = len(slugs) != users.count()
             return render_to_string("godmode/pages/message.html", {
-                "title": f"🏆 Ачивка '{form.cleaned_data['achievement'].name}' выдана {users.count()} юзерам",
-                "message": "Вот эти юзеры не найдены в Клубе, возможно ошибка в нике: " + ", ".join(
+                "title": f"🏆 Achievement '{form.cleaned_data['achievement'].name}' given to {users.count()} users",
+                "message": "These users weren't found in the Club, maybe a typo in the nickname: " + ", ".join(
                     list(set(slugs) - set([u.slug for u in users]))
-                ) if some_user_not_found else "Все юзеры получили ачивки!"
+                ) if some_user_not_found else "All users got their achievements!"
             }, request=request)
     else:
         form = GodmodeMassAchievementForm()

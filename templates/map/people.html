@@ -5,11 +5,11 @@
 {% load map react %}
 
 {% block title %}
-    Люди — {{ block.super }}
+    People — {{ block.super }}
 {% endblock %}
 
 {% block og_tags %}
-    <meta property="og:title" content="Люди — {{ settings.APP_NAME }}">
+    <meta property="og:title" content="People — {{ settings.APP_NAME }}">
     <meta property="og:site_name" content="{{ settings.APP_NAME }}">
     <meta property="og:url" content="{{ settings.APP_HOST }}">
     <meta property="og:type" content="website" />
@@ -17,7 +17,7 @@
     <meta property="og:image" content="{% static "images/share.png" %}">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Люди — {{ settings.APP_NAME }}">
+    <meta name="twitter:title" content="People — {{ settings.APP_NAME }}">
     <meta name="twitter:description" content="">
     <meta name="twitter:image" content="{% static "images/share.png" %}">
 {% endblock %}
@@ -43,79 +43,79 @@
             <div class="people-wrapper">
                 <div class="people-title">
                     {% if users_total %}
-                        <strong>{{ users_total }}</strong> {{ users_total|rupluralize:"человек,человека,человек" }}
+                        <strong>{{ users_total }}</strong> {{ users_total|pluralize:"person,people" }}
                     {% else %}
-                        Никого 😢
+                        Nobody 😢
                     {% endif %}
                 </div>
                 <div class="people-search">
                     <div class="people-search-text">
-                        <input name="query" type="text" value="{{ people_query.query | default:"" }}" placeholder="Компания, город, ключевые слова...">
+                        <input name="query" type="text" value="{{ people_query.query | default:"" }}" placeholder="Company, city, keywords...">
                     </div>
 
                     <div class="people-search-country">
                         <select name="country" onchange="this.form.submit()">
-                            <option value="">Весь мир</option>
+                            <option value="">Whole world</option>
                             {% for country in active_countries %}
                                 <option value="{{ country.country }}" {% if country.country == people_query.country %}selected{% endif %}>{{ country.country }} ({{ country.country_count }})</option>
                             {% endfor %}
                         </select>
                     </div>
 
-                    <button type="submit" class="button people-filters-button show-on-iphone">Отфильтровать</button>
+                    <button type="submit" class="button people-filters-button show-on-iphone">Filter</button>
                 </div>
 
                 <div class="block people-filters">
                     <div class="people-filters-title hide-on-iphone">
-                        <a href="{% url "people" %}">Коммьюнити</a>
+                        <a href="{% url "people" %}">Community</a>
                         &nbsp;<a href="https://reliableengineer.club/post/2584/"><i class="fas fa-question-circle"></i></a>
                     </div>
 
                     <div class="show-on-iphone">
                         <button class="button"
                                 type="button"
-                                onclick="this.innerText = document.getElementsByClassName('people-filters-group')[0].classList.toggle('visible') ? 'Скрыть фильтры' : 'Показать фильтры'">
-                            Показать фильтры
+                                onclick="this.innerText = document.getElementsByClassName('people-filters-group')[0].classList.toggle('visible') ? 'Hide filters' : 'Show filters'">
+                            Show filters
                         </button>
                     </div>
 
                     <div class="people-filters-group">
                         <div class="people-filters-tag">
                             <input type="checkbox" name="filters" value="same_city" id="filter_same_city" {% if "same_city" in people_query.filters %}checked{% endif %} onchange="this.form.submit()">
-                            <label for="filter_same_city">📍 В моем городе</label>
+                            <label for="filter_same_city">📍 In my city</label>
                         </div>
 
                         <div class="people-filters-tag">
                             <input type="checkbox" name="tags" value="can_meet" id="tag_can_meet" {% if "can_meet" in people_query.tags %}checked{% endif %} onchange="this.form.submit()">
-                            <label for="tag_can_meet">🎉 Открыты к общению</label>
+                            <label for="tag_can_meet">🎉 Open to chat</label>
                         </div>
 
                         <div class="people-filters-tag">
                             <input type="checkbox" name="tags" value="search_friend" id="tag_search_friend" {% if "search_friend" in people_query.tags %}checked{% endif %} onchange="this.form.submit()">
-                            <label for="tag_search_friend">🤟 Ищут друзей</label>
+                            <label for="tag_search_friend">🤟 Looking for friends</label>
                         </div>
 
                         <div class="people-filters-tag">
                             <input type="checkbox" name="tags" value="search_events" id="tag_search_events" {% if "search_events" in people_query.tags %}checked{% endif %} onchange="this.form.submit()">
-                            <label for="tag_search_events">🤪️ Любят движуху</label>
+                            <label for="tag_search_events">🤪️ Up for anything</label>
                         </div>
 
                         <div class="people-filters-tag">
                             <input type="checkbox" name="filters" value="friends" id="filter_friends" {% if "friends" in people_query.filters %}checked{% endif %} onchange="this.form.submit()">
-                            <label for="filter_friends">🤝 Мои подписки</label>
+                            <label for="filter_friends">🤝 People I follow</label>
                         </div>
 
                         <div class="people-filters-tag">
                             <input type="checkbox" name="filters" value="active_members" id="filter_active_members" {% if "active_members" in people_query.filters %}checked{% endif %} onchange="this.form.submit()">
-                            <label for="filter_active_members">💚 Активные юзеры</label>
+                            <label for="filter_active_members">💚 Active users</label>
                         </div>
 
                         <div class="people-filters-tag">
                             <input type="checkbox" name="filters" value="messages_only" id="filter_messages_only" {% if "messages_only" in people_query.filters %}checked{% endif %} onchange="this.form.submit()">
-                            <label for="filter_messages_only">💬 Только сообщения</label>
+                            <label for="filter_messages_only">💬 Messages only</label>
                         </div>
 
-                        <div class="people-filters-header">Путешествия</div>
+                        <div class="people-filters-header">Travel</div>
 
                         {% for tag in tag_stat_groups.travel %}
                             <div class="people-filters-tag">
@@ -124,7 +124,7 @@
                             </div>
                         {% endfor %}
 
-                        <div class="people-filters-header">Профессиональное</div>
+                        <div class="people-filters-header">Professional</div>
 
                         {% for tag in tag_stat_groups.work %}
                             <div class="people-filters-tag">
@@ -133,7 +133,7 @@
                             </div>
                         {% endfor %}
 
-                        <div class="people-filters-header">Взаимопомощь</div>
+                        <div class="people-filters-header">Mutual help</div>
                         {% for tag in tag_stat_groups.grow %}
                             <div class="people-filters-tag">
                                 <input type="checkbox" name="tags" value="{{ tag.code }}" id="tag_{{ tag.code }}" {% if tag.code in people_query.tags %}checked{% endif %} onchange="this.form.submit()">
@@ -141,7 +141,7 @@
                             </div>
                         {% endfor %}
 
-                        <div class="people-filters-header">Личные качества</div>
+                        <div class="people-filters-header">Personal traits</div>
                         {% for tag in tag_stat_groups.personal %}
                             <div class="people-filters-tag">
                                 <input type="checkbox" name="tags" value="{{ tag.code }}" id="tag_{{ tag.code }}" {% if tag.code in people_query.tags %}checked{% endif %}>
@@ -152,9 +152,9 @@
                             </div>
                         {% endfor %}
 
-                        <button type="submit" class="button people-filters-button">Отфильтровать</button>
+                        <button type="submit" class="button people-filters-button">Filter</button>
 
-                        <div class="people-filters-header">Увлечения</div>
+                        <div class="people-filters-header">Hobbies</div>
                         {% for tag in tag_stat_groups.hobbies %}
                             <div class="people-filters-tag">
                                 <input type="checkbox" name="tags" value="{{ tag.code }}" id="tag_{{ tag.code }}" {% if tag.code in people_query.tags %}checked{% endif %}>
@@ -165,9 +165,9 @@
                             </div>
                         {% endfor %}
 
-                        <button type="submit" class="button people-filters-button">Отфильтровать</button>
+                        <button type="submit" class="button people-filters-button">Filter</button>
 
-                        <div class="people-filters-header">Коллекционные теги</div>
+                        <div class="people-filters-header">Collectible tags</div>
                         {% for tag in tag_stat_groups.collectible %}
                             <div class="people-filters-tag">
                                 <input type="checkbox" name="tags" value="{{ tag.code }}" id="tag_{{ tag.code }}" {% if tag.code in people_query.tags %}checked{% endif %}>
@@ -177,7 +177,7 @@
                             </div>
                         {% endfor %}
 
-                        <button type="submit" class="button people-filters-button">Отфильтровать</button>
+                        <button type="submit" class="button people-filters-button">Filter</button>
                     </div>
                 </div>
 
@@ -189,7 +189,7 @@
 
                         {% paginator users_paginated %}
                     {% else %}
-                        <div class="people-results-placeholder">😖 Никого не найдено...</div>
+                        <div class="people-results-placeholder">😖 Nobody found...</div>
                     {% endif %}
                 </div>
             </div>

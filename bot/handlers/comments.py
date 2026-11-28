@@ -60,14 +60,14 @@ async def reply_to_comment(update: Update, context: CallbackContext) -> None:
 
     if is_comment_rate_limit_exceeded(comment.post, user):
         await update.message.reply_text(
-            f"🙅‍♂️ Извините, вы комментировали слишком часто и достигли дневного лимита"
+            f"🙅‍♂️ Sorry, you've been commenting too often and hit the daily limit"
         )
         return None
 
     text = update.message.text or update.message.caption
     if not text:
         await update.message.reply_text(
-            f"😣 Сорян, я пока умею только в текстовые реплаи"
+            f"😣 Sorry, I can only handle text replies for now"
         )
         return None
 
@@ -108,7 +108,7 @@ async def reply_to_comment(update: Update, context: CallbackContext) -> None:
     })
 
     await update.message.reply_text(
-        f"➜ <a href=\"{new_comment_url}\">Отвечено</a> 👍",
+        f"➜ <a href=\"{new_comment_url}\">Replied</a> 👍",
         parse_mode=ParseMode.HTML,
         link_preview_options=LinkPreviewOptions(is_disabled=True)
     )
@@ -131,14 +131,14 @@ async def comment_to_post(update: Update, context: CallbackContext) -> None:
 
     if is_comment_rate_limit_exceeded(post, user):
         await update.message.reply_text(
-            f"🙅‍♂️ Извините, вы комментировали слишком часто и достигли дневного лимита"
+            f"🙅‍♂️ Sorry, you've been commenting too often and hit the daily limit"
         )
         return None
 
     text = update.message.text or update.message.caption
     if not text:
         await update.message.reply_text(
-            f"😣 Сорян, я пока умею только в текстовые реплаи"
+            f"😣 Sorry, I can only handle text replies for now"
         )
         return None
 
@@ -148,7 +148,7 @@ async def comment_to_post(update: Update, context: CallbackContext) -> None:
 
     if len(text) < MIN_COMMENT_LEN:
         await update.message.reply_text(
-            f"😋 Твой коммент слишком короткий. Не буду постить его в Клуб, пускай остается в чате"
+            f"😋 Your comment is too short. I won't post it to the Club, let it stay in the chat"
         )
         return None
 
@@ -179,7 +179,7 @@ async def comment_to_post(update: Update, context: CallbackContext) -> None:
     })
 
     await update.message.reply_text(
-        f"➜ <a href=\"{new_comment_url}\">Отвечено</a> 👍",
+        f"➜ <a href=\"{new_comment_url}\">Replied</a> 👍",
         parse_mode=ParseMode.HTML,
         link_preview_options=LinkPreviewOptions(is_disabled=True)
     )

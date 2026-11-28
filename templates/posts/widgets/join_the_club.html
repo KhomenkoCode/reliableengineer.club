@@ -2,14 +2,14 @@
     <p class="block-comments-restricted-icon">😎</p>
 
     <p class="block-comments-restricted-message">
-        Автор поста открыл его для большого интернета, но комментирование и движухи доступны только участникам Клуба
+        The author opened this post to the whole internet, but commenting and taking part are only for Club members
     </p>
 
     <p>
-        <a href="{% url "show_post" "docs" "about" %}" target="_blank">Что вообще здесь происходит?</a>
+        <a href="{% url "show_post" "docs" "about" %}" target="_blank">What's going on here?</a>
     </p>
 
     <p>
-        <br><a href="{% url "login" %}?goto={{ settings.APP_HOST }}{{ request.path }}" class="button">Войти</a>&nbsp;&nbsp;или&nbsp;&nbsp;<a href="{% url "join" %}" class="button">Вступить в Клуб</a>
+        <br><a href="{% url "login" %}?goto={{ settings.APP_HOST }}{{ request.path }}" class="button">Log in</a>&nbsp;&nbsp;or&nbsp;&nbsp;<a href="{% url "join" %}" class="button">Join the Club</a>
     </p>
 </div>

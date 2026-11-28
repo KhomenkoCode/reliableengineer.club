@@ -7,7 +7,7 @@
 
 {% block content %}
     <div class="content">
-        <div class="form-title">🤖<br>Мои приложения</div>
+        <div class="form-title">🤖<br>My apps</div>
 
         <div class="block apps">
             {% if apps %}
@@ -21,13 +21,13 @@
                 </div>
             {% else %}
                 <div class="apps-list-placeholder">
-                    У вас нет ни одного приложения.<br>
-                    Но если вы чувствуете себя программистом — можете создать.
+                    You don't have any apps.<br>
+                    But if you feel like a programmer, you can create one.
                 </div>
             {% endif %}
 
             <div class="apps-list-create-button">
-                <a href="{% url "create_app" %}" class="button">Создать новое приложение</a>
+                <a href="{% url "create_app" %}" class="button">Create a new app</a>
             </div>
         </div>
 
@@ -36,145 +36,145 @@
 
             <div class="block-description">
                 <p>
-                    Наш API еще маленький и глупый, но для простых ботов и интеграций с Клубом его хватает.
-                    Основная идея в том, что многие его эндпоинты повторяют обычные URL сайта, но с добавлением .json или .md в конце как расширение.
-                    Так легче запомнить.
+                    Our API is still small and silly, but it's enough for simple bots and Club integrations.
+                    The main idea is that many endpoints mirror regular site URLs, with .json or .md added at the end as an extension.
+                    That makes them easy to remember.
                 </p>
 
                 <p>
-                    Если вам нужен новый эндпоинт — вы всегда можете попросить на гитхабе или даже написать его сами. Во славу опенсорса!
+                    If you need a new endpoint, you can always ask on GitHub or even write it yourself. For the glory of open source!
                 </p>
 
                 <br><br>
 
-                <h2>Фид и посты</h2>
+                <h2>Feed and posts</h2>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/feed.json">{{ settings.APP_HOST }}/feed.json</a>
-                    — вернёт главную страницу в формате <a href="https://www.jsonfeed.org/version/1.1/" target="_blank">JSON Feed</a>.
-                    Возможна пажинация. Эндпоинт открыт на публику (это аналог RSS), однако если запрос идёт от неавторизованного пользователя — контент приватных постов будет скрыт.
+                    returns the main page as <a href="https://www.jsonfeed.org/version/1.1/" target="_blank">JSON Feed</a>.
+                    Pagination is supported. The endpoint is public (it's like RSS), but if the request comes from an unauthenticated user, the content of private posts is hidden.
                 </p>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/post/top/feed.json">{{ settings.APP_HOST }}/post/top/feed.json</a>
-                    — фид, отфильтрованный по типу постов (all, post, question, thread, ...) и отсортированный по одному из критериев (activity, new, hot, top, top_week, top_month, top_year).
+                    the feed filtered by post type (all, post, question, thread, ...) and sorted by one of the criteria (activity, new, hot, top, top_week, top_month, top_year).
                 </p>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/post/2584.json">{{ settings.APP_HOST }}/post/2584.json</a>
-                    — получить текст и метаданные конкретного поста в том же формате JSON Feed Item.
+                    returns a specific post's text and metadata in the same JSON Feed Item format.
                 </p>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/post/2584.md">{{ settings.APP_HOST }}/post/2584.md</a>
-                    — вернет текст и заголовок поста в Markdown.
+                    returns the post's text and title in Markdown.
                 </p>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/post/2584/comments.json">{{ settings.APP_HOST }}/post/2584/comments.json</a>
-                    — вернёт список комментов к посту в JSON.
+                    returns the post's comments as JSON.
                 </p>
 
                 <br><br>
 
-                <p><a href="{{ settings.APP_HOST }}{% url 'api_search_posts' %}?q=борщ">Поиск по постам</a> — GET /search/posts.json?q=…</p>
+                <p><a href="{{ settings.APP_HOST }}{% url 'api_search_posts' %}?q=borscht">Search posts</a> — GET /search/posts.json?q=…</p>
 
-                <h2>Юзеры</h2>
+                <h2>Users</h2>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/user/{{ request.me.slug }}.json">{{ settings.APP_HOST }}/user/{{ request.me.slug }}.json</a>
-                    — получить данные юзера по никнейму в Клубе.
+                    returns a user's data by Club nickname.
                 </p>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/user/by_telegram_id/{{ request.me.telegram_id|default:"TG_ID" }}.json">{{ settings.APP_HOST }}/user/by_telegram_id/{{ request.me.telegram_id|default:"TG_ID" }}.json</a>
-                    — найти юзера по его Telegram ID (не по нику в телеграме, именно по цифровому ID). Удобно для ботов, чтобы проверять зарегистрирован ли пользователь бота в Клубе.
+                    finds a user by Telegram ID (the numeric ID, not the Telegram username). Handy for bots to check whether a bot user is registered in the Club.
                 </p>
 
                 <p>
-                    💡 <strong>Hint:</strong> Чтобы получить данные о себе, можно использовать универсальный юзернейм "me" — <a href="{{ settings.APP_HOST }}/user/me.json">{{ settings.APP_HOST }}/user/me.json</a>
+                    💡 <strong>Hint:</strong> To get data about yourself, use the universal username "me": <a href="{{ settings.APP_HOST }}/user/me.json">{{ settings.APP_HOST }}/user/me.json</a>
                 </p>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/user/{{ request.me.slug }}/tags.json">{{ settings.APP_HOST }}/user/{{ request.me.slug }}/tags.json</a>
-                    — теги юзера, сгруппированные по группам (club, tech, hobbies, personal, collectible, other).
+                    the user's tags, grouped (club, tech, hobbies, personal, collectible, other).
                 </p>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/user/{{ request.me.slug }}/achievements.json">{{ settings.APP_HOST }}/user/{{ request.me.slug }}/achievements.json</a>
-                    — ачивки юзера.
+                    the user's achievements.
                 </p>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/user/{{ request.me.slug }}/badges.json">{{ settings.APP_HOST }}/user/{{ request.me.slug }}/badges.json</a>
-                    — значки, которые юзеру подарили другие.
+                    badges other members gave the user.
                 </p>
 
                 <br><br>
 
-                <h2>Поиск</h2>
+                <h2>Search</h2>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/search/users.json?prefix=vas">{{ settings.APP_HOST }}/search/users.json?prefix=vas</a>
-                    — найти юзеров по префиксу никнейма. Используется для автокомплита.
+                    finds users by nickname prefix. Used for autocomplete.
                 </p>
 
                 <p>
                     <a href="{{ settings.APP_HOST }}/search/tags.json?group=collectible">{{ settings.APP_HOST }}/search/tags.json?group=collectible</a>
-                    — получить теги в группе (collectible, hobbies, personal, club, tech, other). Можно использовать вместе с ?prefix для автокомплита.
+                    returns the tags in a group (collectible, hobbies, personal, club, tech, other). Can be combined with ?prefix for autocomplete.
                 </p>
 
                 <p>
-                    <a href="{{ settings.APP_HOST }}/search.json?q=борщ">{{ settings.APP_HOST }}/search.json?q=борщ</a>
-                    — тот же поиск, что и на <a href="{{ settings.APP_HOST }}/search/?q=борщ">странице поиска</a>, только JSON.
-                    Нужна авторизация.
+                    <a href="{{ settings.APP_HOST }}/search.json?q=borscht">{{ settings.APP_HOST }}/search.json?q=borscht</a>
+                    the same search as on the <a href="{{ settings.APP_HOST }}/search/?q=borscht">search page</a>, but as JSON.
+                    Requires authentication.
                 </p>
 
                 <p>
-                    Параметры: <code>q</code> (обязательный), <code>type</code> (post, comment или user; без него ищет везде),
-                    <code>ordering</code> (<code>-rank</code>, <code>-upvotes</code>, <code>-created_at</code>, <code>created_at</code>) и <code>page</code>.
-                    В запросе работает тот же синтаксис, что на сайте: кавычки для точной фразы, минус чтобы исключить слово,
-                    <code>author:vas3k</code>, <code>title:борщ</code>, <code>since:2024</code>, <code>until:2024-03-09</code>, <code>AND</code> и <code>OR</code>.
+                    Parameters: <code>q</code> (required), <code>type</code> (post, comment or user; searches everywhere without it),
+                    <code>ordering</code> (<code>-rank</code>, <code>-upvotes</code>, <code>-created_at</code>, <code>created_at</code>) and <code>page</code>.
+                    Queries support the same syntax as the site: quotes for an exact phrase, a minus to exclude a word,
+                    <code>author:vas3k</code>, <code>title:borscht</code>, <code>since:2024</code>, <code>until:2024-03-09</code>, <code>AND</code> and <code>OR</code>.
                 </p>
 
                 <br><br>
 
-                <h2>Комнаты</h2>
+                <h2>Rooms</h2>
 
                 <p>
                     <code>POST</code> <a href="{{ settings.APP_HOST }}/room/dev/subscribe/">{{ settings.APP_HOST }}/room/dev/subscribe/</a>
-                    — подписаться на комнату или отписаться. Ответ: <code>created</code> или <code>deleted</code>.
+                    subscribes to or unsubscribes from a room. Response: <code>created</code> or <code>deleted</code>.
                 </p>
 
                 <p>
                     <code>POST</code> <a href="{{ settings.APP_HOST }}/room/dev/mute/">{{ settings.APP_HOST }}/room/dev/mute/</a>
-                    — замьютить комнату или снять мьют. Ответ такой же.
+                    mutes or unmutes a room. Same response.
                 </p>
             </div>
         </div>
 
         <div class="block">
-            <div class="block-header">🤖️ Авторизация для ботов</div>
+            <div class="block-header">🤖️ Authentication for bots</div>
 
             <div class="block-description">
                 <p>
-                    API-запросы к закрытым постам или профилям юзеров требуют авторизации.
+                    API requests for private posts or user profiles require authentication.
                 </p>
 
                 <p>
-                    Если вы пишете простого бота, вы можете использовать сервис-токен.
-                    Он выдаётся один раз при создании приложения и уникален для него.
-                    С ним можно делать запросы к API, как будто вы полноценный пользователь.
+                    If you're writing a simple bot, you can use a service token.
+                    It's issued once when you create the app and is unique to it.
+                    With it, you can make API requests as if you were a full user.
                 </p>
 
                 <p>
-                    ⛔️ Если сервис-токен утечёт — срочно удаляйте приложение и создавайте новое.
-                    Токен специально привязан к автору приложения, чтобы вы сразу заметили, когда ваш аккаунт похакают.
-                    Так что храните его в секретах, передавайте через env-переменные и никогда не комитьте в открытые репозитории.
+                    ⛔️ If the service token leaks, delete the app right away and create a new one.
+                    The token is deliberately tied to the app's author, so you notice right away if your account gets hacked.
+                    So keep it secret, pass it through environment variables and never commit it to public repositories.
                 </p>
 
                 <p>
-                    Использовать сервис-токен в запросах можно вот так:
+                    Use the service token in requests like this:
                 </p>
 
                 <p>
@@ -182,51 +182,51 @@
                 </p>
 
                 <p>
-                    Для простоты дебага есть второй способ — передавать токен в GET-параметре:
+                    For easier debugging there's a second way, passing the token as a GET parameter:
                 </p>
 
                 <pre><code>curl {{ settings.APP_HOST }}/user/me.json?service_token=TOKEN</code></pre>
 
                 <p>
-                    ⚠️ Этот способ не рекомендуется для продакшен приложений.
-                    GET-параметры имеют свойство утекать через логи сервера или браузера.
-                    Используйте его только для собственных нужд.
+                    ⚠️ This method isn't recommended for production apps.
+                    GET parameters tend to leak through server or browser logs.
+                    Use it only for your own needs.
                 </p>
             </div>
         </div>
 
         <div class="block">
-            <div class="block-header">🪪 OpenID Connect — авторизация людей</div>
+            <div class="block-header">🪪 OpenID Connect: authenticating people</div>
 
             <div class="block-description">
                 <p>
-                    Чтобы аутентифицировать конкретных юзеров через Клуб, у нас есть OAuth/OpenID провайдер.
-                    Такой способ подойдет, если вы делаете сторонний проект типа Сикрет Санты и хотите сделать кнопку «Войти через reliableengineer.club».
+                    To authenticate specific users through the Club, we have an OAuth/OpenID provider.
+                    This works if you're building a side project like a Secret Santa and want a “Log in with reliableengineer.club” button.
                 </p>
 
                 <p>
-                    Пример можно посмотреть у меня в <a href="https://vas3k.blog/login/" target="_blank">блоге</a> (вот <a href="https://github.com/vas3k/vas3k.blog/blob/main/authn/views.py#L27" target="_blank">код</a>).
+                    You can see an example in my <a href="https://vas3k.blog/login/" target="_blank">blog</a> (here's the <a href="https://github.com/vas3k/vas3k.blog/blob/main/authn/views.py#L27" target="_blank">code</a>).
                 </p>
 
                 <p>
-                    Протокол стандартный и открытый, так что вы тоже так можете.
+                    The protocol is standard and open, so you can do it too.
                 </p>
 
                 <p>
-                    <strong>Шаг 0.</strong> Почитайте <a href="https://developer.okta.com/blog/2019/10/21/illustrated-guide-to-oauth-and-oidc" target="_blank">как работают OAuth и OpenID Connect</a>, если еще не знакомы с ними.
+                    <strong>Step 0.</strong> Read <a href="https://developer.okta.com/blog/2019/10/21/illustrated-guide-to-oauth-and-oidc" target="_blank">how OAuth and OpenID Connect work</a> if you're not familiar with them yet.
                 </p>
 
                 <p>
-                    <strong>Шаг 1.</strong> Создайте новое <a href="{% url "create_app" %}">приложение</a>.
-                    После этого вам дадут Client ID и Secret.
+                    <strong>Step 1.</strong> Create a new <a href="{% url "create_app" %}">app</a>.
+                    You'll then get a Client ID and Secret.
                 </p>
 
                 <p>
-                    <strong>Шаг 2.</strong> Теперь отправляйтесь в наш гайд по <a href="https://reliableengineer.club/post/openid/">OpenID в Клубе</a>.
+                    <strong>Step 2.</strong> Now head to our guide to <a href="https://reliableengineer.club/post/openid/">OpenID in the Club</a>.
                 </p>
 
                 <p>
-                    <strong>Шаг 3.</strong> Вы великолепны. У вас есть классический access_token в формате JWT и им можно авторизовать запросы прямо вот так:
+                    <strong>Step 3.</strong> You're awesome. You have a classic JWT access_token and can authorize requests with it like this:
 
                     <p>
                         <pre><code>curl -H "Authorization: Bearer ACCESS_TOKEN" {{ settings.APP_HOST }}/user/me.json</code></pre>
@@ -236,27 +236,27 @@
         </div>
 
         <div class="block">
-            <div class="block-header">👷‍♀️ Код Клуба</div>
+            <div class="block-header">👷‍♀️ Club code</div>
 
             <div class="block-description">
                 <p>
-                    Исходный код Клуба открыт на гитхабе: <a href="https://github.com/KhomenkoCode/reliableengineer.club" target="_blank">github.com/KhomenkoCode/reliableengineer.club</a>
+                    The Club's source code is open on GitHub: <a href="https://github.com/KhomenkoCode/reliableengineer.club" target="_blank">github.com/KhomenkoCode/reliableengineer.club</a>
                 </p>
 
                 <p>
-                    Можно присылать баги в <a href="https://github.com/KhomenkoCode/reliableengineer.club/issues" target="_blank">Issues</a> или даже сразу фиксить их в <a href="https://github.com/KhomenkoCode/reliableengineer.club/pulls" target="_blank">пулл-реквестах</a>.
+                    You can report bugs in <a href="https://github.com/KhomenkoCode/reliableengineer.club/issues" target="_blank">Issues</a> or even fix them directly in <a href="https://github.com/KhomenkoCode/reliableengineer.club/pulls" target="_blank">pull requests</a>.
                 </p>
 
                 <p>
-                    Обсуждение разработки и идей — в дев-чате <a href="https://t.me/vas3k_club_dev" target="_blank">t.me/vas3k_club_dev</a>.
+                    Development and ideas are discussed in the dev chat <a href="https://t.me/vas3k_club_dev" target="_blank">t.me/vas3k_club_dev</a>.
                 </p>
 
                 <p>
-                    Мы в опенсорсе, потому что не скрываем наших алгоритмов. Так, например, любой человек может ознакомиться с <a href="https://github.com/KhomenkoCode/reliableengineer.club/blob/master/posts/views/feed.py" target="_blank">ранжированием</a> на главной, посмотреть <a href="https://github.com/KhomenkoCode/reliableengineer.club/blob/master/users/models/user.py" target="_blank">какие</a> данные мы храним о пользователях или узнать как <a href="https://github.com/KhomenkoCode/reliableengineer.club/blob/master/frontend/src/components/PeopleMap.jsx" target="_blank">работает</a> карта Клуба.
+                    We're open source because we don't hide our algorithms. For example, anyone can look at the <a href="https://github.com/KhomenkoCode/reliableengineer.club/blob/master/posts/views/feed.py" target="_blank">ranking</a> on the main page, see <a href="https://github.com/KhomenkoCode/reliableengineer.club/blob/master/users/models/user.py" target="_blank">what</a> data we store about users, or learn how the Club map <a href="https://github.com/KhomenkoCode/reliableengineer.club/blob/master/frontend/src/components/PeopleMap.jsx" target="_blank">works</a>.
                 </p>
 
                 <p>
-                    Форкать Клуб можно, но на свой страх и риск. Движок Клуба слишком сильно захардкожен под наши нужды, так что проще будет найти что-то универсальное.
+                    You can fork the Club, but at your own risk. The engine is heavily hardcoded for our needs, so it may be easier to find something general-purpose.
                 </p>
             </div>
         </div>

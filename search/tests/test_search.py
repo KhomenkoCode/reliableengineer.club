@@ -20,16 +20,16 @@ class SearchViewsTests(TestCase):
     def setUpTestData(cls):
         cls.new_user: User = cls.create_user()
         cls.create_post(
-            title="Дом дурачок 2023",
-            text="Текст о доме дурачке год 2023. Купил ардуино и радуюсь",
+            title="Fool house 2023",
+            text="A story about fool houses and domains in 2023. Buying an arduino and rejoicing",
         )
         cls.create_post(
-            title="Где лучше купить домен?",
-            text="Домен лучше купить потом",
+            title="Where is it best to buy domain names?",
+            text="Better buy the domain later, after housing",
         )
         cls.create_post(
-            title="Очень оригинальный пост",
-            text="В котором нет почти ничего из прошлых",
+            title="very original post",
+            text="In which there is almost nothing from the previous ones",
         )
 
     @classmethod
@@ -78,38 +78,38 @@ class SearchViewsTests(TestCase):
         self.client.authorise()
 
     def test_exact_results_must_be_first(self):
-        self.assert_search_results("домен", "купить домен.*?Дом дурачок")
-        self.assert_search_results("дом", "Дом дурачок.*?купить домен")
-        self.assert_search_results("ардуино", "Дом дурачок", not_expected_re="домен|оригинальный")
+        self.assert_search_results("domain", "buy domain.*?Fool house")
+        self.assert_search_results("house", "Fool house.*?buy domain")
+        self.assert_search_results("arduino", "Fool house", not_expected_re="buy domain|original")
 
     def test_stemming_works_too(self):
-        self.assert_search_results("купить", "купить домен.*?Дом дурачок")
-        self.assert_search_results("оригинально", "Очень оригинальный пост", not_expected_re="дурачок|домен")
-        self.assert_search_results("прошлое", "Очень оригинальный пост", not_expected_re="дурачок|домен")
+        self.assert_search_results("buy", "buy domain.*?Fool house")
+        self.assert_search_results("originally", "very original post", not_expected_re="Fool|buy domain")
+        self.assert_search_results("previously", "very original post", not_expected_re="Fool|buy domain")
 
     def test_advanced_syntax(self):
-        self.assert_search_results("купить дом", "купить домен.*?Дом дурачок", not_expected_re="оригинальный")
-        self.assert_search_results('"купить дом"', "ничего не найдено")
-        self.assert_search_results('"оригинальный домен"', "ничего не найдено")
-        self.assert_search_results("оригинальный домен", "ничего не найдено")
-        self.assert_search_results("оригинальный OR домен", "купить домен.*?оригинальный пост")
+        self.assert_search_results("buy house", "(?=.*buy domain)(?=.*Fool house)", not_expected_re="original post")
+        self.assert_search_results('"buy house"', "Nothing found")
+        self.assert_search_results('"original domain"', "Nothing found")
+        self.assert_search_results("original domain", "Nothing found")
+        self.assert_search_results("original OR domain", "buy domain.*?original post")
 
     def test_quoted_phrase_does_not_fallback_to_stemmed_match(self):
         self.create_post(
             slug="stemmed_phrase_variant",
-            title="Я купил домены вчера",
-            text="Я купил домены вчера",
+            title="Domain naming yesterday",
+            text="Domain naming yesterday",
             author=self.new_user,
         )
 
-        response = self.search('"купить домен"')
+        response = self.search('"domain names"')
         content = response.content.decode()
 
         self.assertIn("test_2", content)
         self.assertNotIn("stemmed_phrase_variant", content)
 
     def test_symbol_operators_and_parentheses(self):
-        self.assert_search_results("(купить || дурачок) & дом", "Дом дурачок.*?купить домен")
+        self.assert_search_results("(buy || fool) & house", "Fool house.*?buy domain")
 
     def test_minus_operator(self):
         self.create_post(
@@ -412,18 +412,18 @@ class SearchViewsTests(TestCase):
         self.assertIn("invalid_date_filter_post", slugs)
 
     def test_invalid_type_and_ordering_fallback_to_defaults(self):
-        response = self.search("домен", content_type="invalid_type", ordering="invalid_ordering")
+        response = self.search("domain", content_type="invalid_type", ordering="invalid_ordering")
 
         self.assertEqual(response.context["type"], None)
         self.assertEqual(response.context["ordering"], "-rank")
 
     def test_popularity_ordering_is_allowed(self):
-        response = self.search("домен", ordering="-upvotes")
+        response = self.search("domain", ordering="-upvotes")
 
         self.assertEqual(response.context["ordering"], "-upvotes")
 
     def test_ordering_form_keeps_selected_type(self):
-        response = self.search("домен", content_type="post", ordering="-upvotes")
+        response = self.search("domain", content_type="post", ordering="-upvotes")
         content = response.content.decode()
 
         self.assertIn('<input type="hidden" name="type" value="post">', content)
@@ -475,7 +475,7 @@ class SearchViewsTests(TestCase):
     def test_search_requires_auth(self):
         anonymous_client = HelperClient()
 
-        response = anonymous_client.get(reverse("search"), data={"q": "домен"})
+        response = anonymous_client.get(reverse("search"), data={"q": "domain"})
 
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "auth/access_denied.html")

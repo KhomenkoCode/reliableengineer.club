@@ -100,21 +100,21 @@ def show_post_og(request, post_type, post_slug):
 def unpublish_post(request, post_slug):
     if request.method != "POST":
         return render(request, "confirm.html", {
-            "title": f"Перенести пост в черновики?",
-            "message": "Пост больше не будет виден в фиде, но останется у вас в черновиках",
-            "button": "Да, в черновики его!"
+            "title": f"Move the post to drafts?",
+            "message": "The post won't be visible in the feed anymore, but it will stay in your drafts",
+            "button": "Yes, to drafts!"
         })
 
     post = get_object_or_404(Post, slug=post_slug)
     if not request.me.is_moderator:
         if post.author != request.me:
-            raise AccessDenied(title="Только автор или модератор может удалить пост")
+            raise AccessDenied(title="Only the author or a moderator can delete the post")
 
         if not post.is_safely_deletable_by_author:
             raise AccessDenied(
-                title="Только модератор может полностью удалить этот пост",
-                message=f"Так как в нём уже больше {settings.MAX_COMMENTS_FOR_DELETE_VS_CLEAR} комментов "
-                        f"и некоторые из них могут быть ценны их авторам и коммьюнити в целом"
+                title="Only a moderator can fully delete this post",
+                message=f"Because it already has more than {settings.MAX_COMMENTS_FOR_DELETE_VS_CLEAR} comments "
+                        f"and some of them may be valuable to their authors and the community as a whole"
             )
 
     post.unpublish()
@@ -126,15 +126,15 @@ def unpublish_post(request, post_slug):
 def clear_post(request, post_slug):
     if request.method != "POST":
         return render(request, "confirm.html", {
-            "title": f"Очистить пост?",
-            "message": "Контент поста будет удален, а автор анонимизирован. "
-                       "От поста останется только заголовок и комментарии под ним",
-            "button": "Очищаем!"
+            "title": f"Clear the post?",
+            "message": "The post's content will be deleted and the author anonymized. "
+                       "Only the title and the comments will remain",
+            "button": "Clear it!"
         })
 
     post = get_object_or_404(Post, slug=post_slug)
     if post.author != request.me and not request.me.is_moderator:
-        raise AccessDenied(title="Только автор или модератор может очистить пост")
+        raise AccessDenied(title="Only the author or a moderator can clear the post")
 
     post.clear()
 
@@ -151,9 +151,9 @@ def delete_post(request, post_slug):
         # restore post
         if request.method != "POST":
             return render(request, "confirm.html", {
-                "title": f"Восстановить пост?",
-                "message": "Он снова появится у вас в черновиках",
-                "button": "Да, восстанавливаем"
+                "title": f"Restore the post?",
+                "message": "It will reappear in your drafts",
+                "button": "Yes, restore"
             })
 
         post.undelete()
@@ -161,9 +161,9 @@ def delete_post(request, post_slug):
         # delete post
         if request.method != "POST":
             return render(request, "confirm.html", {
-                "title": f"Удалить пост?",
-                "message": "Он пропадёт с главной и из ваших черновиков",
-                "button": "Да, удаляем"
+                "title": f"Delete the post?",
+                "message": "It will disappear from the main page and your drafts",
+                "button": "Yes, delete"
             })
 
         post.delete()
@@ -203,7 +203,7 @@ def create_or_edit(request, post_type, post=None, mode="create"):
     FormClass = POST_TYPE_MAP.get(post_type) or PostTextForm
 
     if post_type == Post.TYPE_DOCS and not request.me.is_god:
-        raise AccessDenied("Вы не можете создавать или редактировать доки :(")
+        raise AccessDenied("You can't create or edit docs :(")
 
     # show blank form on GET
     if request.method != "POST":
@@ -228,8 +228,8 @@ def create_or_edit(request, post_type, post=None, mode="create"):
             is_ok = Post.check_rate_limits(request.me)
             if not is_ok:
                 raise RateLimitException(
-                    title="🙅‍♂️ Слишком много постов",
-                    message="В последнее время вы создали слишком много постов. Потерпите, пожалуйста."
+                    title="🙅‍♂️ Too many posts",
+                    message="You've created too many posts lately. Please be patient."
                 )
 
         post = form.save(commit=False)

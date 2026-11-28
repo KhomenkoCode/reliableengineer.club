@@ -12,74 +12,74 @@ PROGRESSIVE_BAN_DAYS = [0, 3, 10, 30, 90, 365]  # in case of 0 it takes "min_dur
 
 TEMPORARY_BAN_REASONS = {
     "flame": BanReason(
-        name="Профилактический бан за срач",
-        description="Кажется пора закрыть интернет и потрогать траву. "
-                    "В ценностях Клуба не просто так сказано про лёгкость, открытость и уважение к другим. "
-                    "Здесь не место для флеймов, срачей и пассивной агрессии. Мы за конструктивный диалог.",
+        name="Cooling-off ban for flame wars",
+        description="Looks like it's time to close the internet and touch grass. "
+                    "The Club's values talk about lightness, openness and respect for others for a reason. "
+                    "This is no place for flames, fights or passive aggression. We're for constructive dialogue.",
         min_duration=1
     ),
     "useless": BanReason(
-        name="Бесполезные негативные комментарии",
-        description="В правилах Клуба сказано, что мы здесь не любим бесполезные негативные комментарии, "
-                    "которые не добавляют ничего нового дискуссии, а лишь транслируют хейтспич и провоцируют срач. "
-                    "Даём вам время перечитать их еще раз и пересмотреть своё поведение в будущем.",
+        name="Useless negative comments",
+        description="The Club rules say we don't like useless negative comments here, "
+                    "the kind that add nothing to the discussion and only spread hate and provoke fights. "
+                    "We're giving you time to reread them and rethink your behavior going forward.",
         min_duration=2
     ),
     "aggression": BanReason(
-        name="Агрессия и хейт",
-        description="Клуб — не твиттер, мы здесь не приемлем здесь агрессивного общения, троллинга "
-                    "и пассивной агрессии. Рекомендуем перечитать ценности Клуба еще раз. "
-                    "При повторных банах дни будут прогрессивно увеличиваться.",
+        name="Aggression and hate",
+        description="The Club isn't Twitter; we don't accept aggressive talk, trolling "
+                    "or passive aggression here. We recommend rereading the Club's values. "
+                    "Repeat bans get progressively longer.",
         min_duration=5
     ),
     "insult": BanReason(
-        name="Оскорбление",
-        description="Вместо конструктивного диалога вы решили перейти на личности и оскорблять собеседника. "
-                    "У нас так не принято, даже если «ну он первый начал».",
+        name="Insults",
+        description="Instead of a constructive dialogue, you got personal and insulted the other person. "
+                    "That's not how we do things here, even if “he started it”.",
         min_duration=7
     ),
     "spam": BanReason(
-        name="Спам",
-        description="Однотипные посты, агрессивная самореклама и попытки обойти модерацию — "
-                    "не лучший способ привлечь к себе внимание. Передохните и подумайте.",
+        name="Spam",
+        description="Repetitive posts, aggressive self-promotion and attempts to dodge moderation "
+                    "aren't the best way to get attention. Take a break and think it over.",
         min_duration=2
     ),
     "disrespect": BanReason(
-        name="Неуважение к Клубу или модераторам",
-        description="Если вам так не нравится Клуб и те, кто его поддерживает, то возможно вам стоит найти "
-                    "другую площадку, которая даст вашему креативу раскрыться? В интернете еще много сообществ.",
+        name="Disrespect for the Club or its moderators",
+        description="If you dislike the Club and the people who keep it running that much, maybe you should find "
+                    "another place where your creativity can shine? The internet has plenty of communities.",
         min_duration=5
     ),
 }
 
 PERMANENT_BAN_REASONS = {
     "vibe": BanReason(
-        name="Не сошлись по вайбу",
-        description="К сожалению, ваше поведение, манера общения или действия не соответствуют общей атмосфере "
-                    "и ценностям нашего сообщества. Мы стремимся поддерживать дружелюбную, открытую и конструктивную "
-                    "обстановку, в котором людям будет комфортно делиться личным опытом и вести обсуждения без "
-                    "душнил и троллей из внешнего интернета. Потому мы приняли решение с вами проститься. "
-                    "Спасибо за время, но вам не сюда.",
+        name="Vibes didn't match",
+        description="Unfortunately, your behavior, way of talking or actions don't fit the overall atmosphere "
+                    "and values of our community. We work to keep a friendly, open and constructive "
+                    "space where people feel comfortable sharing personal experience and discussing things without "
+                    "bores and trolls from the outside internet. So we've decided to say goodbye. "
+                    "Thanks for your time, but this isn't the place for you.",
     ),
     "complaints": BanReason(
-        name="Многочисленные жалобы соклубней",
-        description="Мы получили критически большое количество жалоб от других других участников на ваше "
-                    "поведение или действия. Модераторы проверили ваш профиль и приняли решение попрощаться с вами. "
-                    "Польза от вашего пребывания в Клубе не покрывает тот негатив, который вы сюда приносите. "
-                    "Спасибо за время, но нам не по пути."
+        name="Numerous complaints from members",
+        description="We received a critical number of complaints from other members about your "
+                    "behavior or actions. The moderators reviewed your profile and decided to say goodbye. "
+                    "The good you bring to the Club doesn't outweigh the negativity you bring with you. "
+                    "Thanks for your time, but our paths part here."
     ),
     "multiple_violations": BanReason(
-        name="Повторяющиеся нарушения правил",
-        description="Вы неоднократно нарушали правила нашего сообщества, несмотря на наши предупреждения и просьбы. "
-                    "Модераторы проверили ваш профиль и приняли решение попрощаться с вами. "
-                    "Ваша полезность для Клуба не покрывает те проблемы, которые исходят от вас. "
-                    "Спасибо за время, но нам не по пути."
+        name="Repeated rule violations",
+        description="You repeatedly broke our community rules despite our warnings and requests. "
+                    "The moderators reviewed your profile and decided to say goodbye. "
+                    "Your usefulness to the Club doesn't outweigh the problems you cause. "
+                    "Thanks for your time, but our paths part here."
     ),
     "excitement": BanReason(
-        name="Недостаточная восторженность",
-        description="Вам явно не нравится Клуб, а Клубу явно не нравитесь вы. "
-                    "Матч не состоялся, но штош, так бывает. "
-                    "Мы не хотим, чтобы вы страдали от пребывания в нашем Клубе, так что давайте просто расстанемся."
+        name="Not enthusiastic enough",
+        description="You clearly don't like the Club, and the Club clearly doesn't like you. "
+                    "It wasn't a match, but oh well, it happens. "
+                    "We don't want you to suffer in our Club, so let's just part ways."
     ),
 }
 

@@ -1,10 +1,10 @@
 {% extends "message.html" %}
 
 {% block message %}
-    <h2>☠️ Вы запросили удаление аккаунта</h2>
+    <h2>☠️ You've requested account deletion</h2>
 
     <p>
-        Сейчас вам на почту упадёт код подтверждения, который нужно ввести ниже чтобы начать процедуру удаление аккаунта.
+        A confirmation code will arrive in your email shortly. Enter it below to start the account deletion process.
     </p>
 
     <div class="block login-code">
@@ -13,7 +13,7 @@
                 {% csrf_token %}
                 <input type="text" name="code" placeholder="A1B2C3D4E5F6G7" class="login-code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" autofocus>
                 <input type="hidden" name="secret_hash" value="{{ user.secret_hash }}">
-                <button type="submit" class="button login-code-button">Удалиться</button>
+                <button type="submit" class="button login-code-button">Delete me</button>
             </form>
         </div>
     </div>

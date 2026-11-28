@@ -22,7 +22,7 @@ export default function Toggle({ isActiveByDefault = false, isInverted = false, 
                     <span className="event-rsvp-button-icon">
                         <i className={active ? "fas fa-check-square" : "far fa-square"} />
                     </span>
-                    <span className="event-rsvp-button-text">{active ? "Я в деле!" : "Я приду"}</span>
+                    <span className="event-rsvp-button-text">{active ? "I'm in!" : "I'll come"}</span>
                 </>
             ) : (
                 label

@@ -137,7 +137,7 @@ class WebhookEventRoutingTest(WebhookTestMixin, TestCase):
     def test_json_data_preserved_exactly(self):
         payload = {
             "nested": {"list": [1, 2, 3], "null": None},
-            "unicode": "тест",
+            "unicode": "naïve café ☕",
         }
         self._post_webhook("email_bounce", payload)
 

@@ -28,7 +28,7 @@ export default function PostBookmark({ initialIsBookmarked = false, bookmarkUrl,
                 className={`bookmark-remove ${className}`}
                 onClick={toggle}
                 disabled={busy}
-                title={error || "Убрать из закладок"}
+                title={error || "Remove from bookmarks"}
             >
                 <i className="fas fa-times" />
             </button>
@@ -42,7 +42,7 @@ export default function PostBookmark({ initialIsBookmarked = false, bookmarkUrl,
             ) : (
                 <>
                     <i className={active ? "fas fa-bookmark" : "far fa-bookmark"} />
-                    &nbsp;{active ? "Убрать из закладок" : "В закладки"}
+                    &nbsp;{active ? "Remove from bookmarks" : "Bookmark"}
                 </>
             )}
         </a>

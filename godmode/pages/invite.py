@@ -15,7 +15,7 @@ class InviteByEmailForm(forms.Form):
     )
 
     days = forms.IntegerField(
-        label="Дней",
+        label="Days",
         required=True,
         initial=365,
     )
@@ -58,19 +58,19 @@ def invite_user_by_email(request, admin_page):
                 send_invited_email(request.me, user)
                 send_telegram_message(
                     chat=ADMIN_CHAT,
-                    text=f"🎁 <b>Юзера '{email}' заинвайтили за донат</b>",
+                    text=f"🎁 <b>'{email}' was invited for a donation</b>",
                 )
             else:
                 send_account_renewed_email(request.me, user)
                 send_telegram_message(
                     chat=ADMIN_CHAT,
-                    text=f"🎁 <b>Юзеру '{email}' продлили аккаунт за донат</b>",
+                    text=f"🎁 <b>'{email}' got their account extended for a donation</b>",
                 )
 
             return render_to_string("godmode/pages/message.html", {
-                "title": "🎁 Юзер приглашен",
-                "message": f"Сейчас он получит на почту '{email}' уведомление об этом. "
-                           f"Ему будет нужно залогиниться по этой почте и заполнить интро."
+                "title": "🎁 User invited",
+                "message": f"They'll now get a notification at '{email}'. "
+                           f"They'll need to log in with that email and fill in their intro."
             }, request=request)
     else:
         form = InviteByEmailForm()

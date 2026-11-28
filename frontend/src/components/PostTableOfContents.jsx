@@ -65,7 +65,7 @@ export default function PostTableOfContents({ commentsCount = 0 }) {
                         </li>
                     ))}
                     <li className="post-toc-item-level-1 post-toc-item-comments">
-                        <a href="#comments">Комментарии {Number(commentsCount) > 0 ? `(${commentsCount})` : ""}</a>
+                        <a href="#comments">Comments {Number(commentsCount) > 0 ? `(${commentsCount})` : ""}</a>
                     </li>
                 </ul>
             ) : (

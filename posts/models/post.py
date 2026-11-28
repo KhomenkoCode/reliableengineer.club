@@ -34,18 +34,18 @@ class Post(models.Model, ModelDiffMixin):
     TYPE_DOCS = "docs"
     TYPE_REQUEST = "request"
     TYPES = [
-        (TYPE_POST, "Текст"),
+        (TYPE_POST, "Text"),
         (TYPE_INTRO, "#intro"),
-        (TYPE_LINK, "Ссылка"),
-        (TYPE_QUESTION, "Вопрос"),
-        (TYPE_PROJECT, "Проект"),
-        (TYPE_EVENT, "Событие"),
-        (TYPE_BATTLE, "Батл"),
-        (TYPE_WEEKLY_DIGEST, "Журнал Клуба"),
-        (TYPE_GUIDE, "Путеводитель"),
-        (TYPE_THREAD, "Тред"),
-        (TYPE_DOCS, "Доки"),
-        (TYPE_REQUEST, "Запрос на пост"),
+        (TYPE_LINK, "Link"),
+        (TYPE_QUESTION, "Question"),
+        (TYPE_PROJECT, "Project"),
+        (TYPE_EVENT, "Event"),
+        (TYPE_BATTLE, "Battle"),
+        (TYPE_WEEKLY_DIGEST, "Club Journal"),
+        (TYPE_GUIDE, "Guide"),
+        (TYPE_THREAD, "Thread"),
+        (TYPE_DOCS, "Docs"),
+        (TYPE_REQUEST, "Post request"),
     ]
 
     TYPE_TO_EMOJI = {
@@ -64,16 +64,16 @@ class Post(models.Model, ModelDiffMixin):
 
     TYPE_TO_PREFIX = {
         TYPE_POST: "",
-        TYPE_INTRO: "Интро",
+        TYPE_INTRO: "Intro",
         TYPE_LINK: "➜",
-        TYPE_QUESTION: "Вопрос:",
-        TYPE_PROJECT: "Проект:",
-        TYPE_EVENT: "Событие:",
-        TYPE_BATTLE: "Батл:",
+        TYPE_QUESTION: "Question:",
+        TYPE_PROJECT: "Project:",
+        TYPE_EVENT: "Event:",
+        TYPE_BATTLE: "Battle:",
         TYPE_GUIDE: "🗺",
-        TYPE_THREAD: "Тред:",
+        TYPE_THREAD: "Thread:",
         TYPE_DOCS: "",
-        TYPE_REQUEST: "Хочу пост:",
+        TYPE_REQUEST: "Post request:",
     }
 
     MODERATION_NONE = "none"
@@ -82,20 +82,20 @@ class Post(models.Model, ModelDiffMixin):
     MODERATION_FORGIVEN = "forgiven"
     MODERATION_REJECTED = "rejected"
     MODERATION_STATUSES = [
-        (MODERATION_NONE, "✍️ Еще не был на модерации"),
-        (MODERATION_PENDING, "🕓 Пост на модерации"),
-        (MODERATION_APPROVED, "👍 Хороший пост"),
-        (MODERATION_FORGIVEN, "☹️ Пост не одобрен, но оставлен на сайте"),
-        (MODERATION_REJECTED, "❌ Пост отклонен модератором"),
+        (MODERATION_NONE, "✍️ Not moderated yet"),
+        (MODERATION_PENDING, "🕓 Pending moderation"),
+        (MODERATION_APPROVED, "👍 Good post"),
+        (MODERATION_FORGIVEN, "☹️ Not approved, but left on the site"),
+        (MODERATION_REJECTED, "❌ Rejected by a moderator"),
     ]
 
     VISIBILITY_DRAFT = "draft"
     VISIBILITY_LINK_ONLY = "link_only"
     VISIBILITY_EVERYWHERE = "everywhere"
     VISIBILITY = [
-        (VISIBILITY_DRAFT, "Черновик"),
-        (VISIBILITY_LINK_ONLY, "Только по ссылке"),
-        (VISIBILITY_EVERYWHERE, "Виден везде"),
+        (VISIBILITY_DRAFT, "Draft"),
+        (VISIBILITY_LINK_ONLY, "Link only"),
+        (VISIBILITY_EVERYWHERE, "Visible everywhere"),
     ]
 
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
@@ -409,7 +409,7 @@ class Post(models.Model, ModelDiffMixin):
             type=cls.TYPE_INTRO,
             defaults=dict(
                 slug=user.slug,
-                title=f"#intro от @{user.slug}",
+                title=f"#intro by @{user.slug}",
                 text=text,
                 visibility=Post.VISIBILITY_EVERYWHERE if is_visible else Post.VISIBILITY_DRAFT,
                 is_public=False,

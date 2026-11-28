@@ -24,7 +24,7 @@
             <header class="post-header">
                 <div class="post-title">
                     {% block post_title %}
-                        <h1 class="post-inline-title p-name">{{ post.title | rutypography }}</h1>
+                        <h1 class="post-inline-title p-name">{{ post.title | typography }}</h1>
                     {% endblock %}
 
                     <span class="post-publicity-preferences">
@@ -41,7 +41,7 @@
                     {% if post.deleted_at %}
                         <div class="post-label">
                             <span class="label label-type-deleted">
-                                <span class="label-title">Удалённый пост</span>
+                                <span class="label-title">Deleted post</span>
                             </span>
                         </div>
                     {% elif post.visibility == "draft" %}

@@ -5,28 +5,28 @@
 {% block content %}
     <div class="content">
         <div class="block">
-            <div class="block-header">🤐 Мне не нравится {{ user.full_name }}</div>
+            <div class="block-header">🤐 I don't like {{ user.full_name }}</div>
 
             <div class="block-description">
                 <p>
-                    Мы в Клубе стараемся построить сообщество людей на одной волне,
-                    но иногда даже среди них бывают те, кто приносит нам дискомфорт.
-                    Мы готовы замьютить человека для вас, если вы поделитесь своим мнением.
-                    Это значит:
+                    In the Club, we try to build a community of like-minded people,
+                    but sometimes even among them there are those who make us uncomfortable.
+                    We're ready to mute someone for you if you share your opinion.
+                    This means:
                 </p>
 
                     <ul>
-                        <li>🧹 Вы не будете видеть посты юзера на главной (включая новые)</li>
-                        <li>🗯 Комментарии юзера будут скрыты от вас. Возможности развернуть и подглядеть их не будет</li>
-                        <li>🔕 Вы больше не получите уведомлений, если юзер вас упомянет</li>
-                        <li>💀 Ваша жалоба поступит модераторам. Ничего делать не нужно, просто когда их наберется много — мы рассмотрим вариант исключения человека из Клуба насовсем</li>
-                        <li>⚠️ Вы всё еще сможете читать посты по прямой ссылке</li>
-                        <li>☝️ Количество мьютов ограничено, <strong><a href="{% url "muted" request.me.slug %}">у вас их осталось {{ mutes_left }}</a></strong>. Так надо, чтобы мьюты не превращались в оружие борьбы с несогласными и не создавали пузырей</li>
+                        <li>🧹 You won't see the user's posts on the main page (including new ones)</li>
+                        <li>🗯 The user's comments will be hidden from you. There won't be a way to expand them and peek</li>
+                        <li>🔕 You won't get notifications anymore if the user mentions you</li>
+                        <li>💀 Your report goes to the moderators. You don't need to do anything; once enough of them pile up, we'll consider removing the person from the Club for good</li>
+                        <li>⚠️ You'll still be able to read posts via a direct link</li>
+                        <li>☝️ The number of mutes is limited, <strong><a href="{% url "muted" request.me.slug %}">you have {{ mutes_left }} left</a></strong>. This keeps mutes from becoming a weapon against people who disagree and from creating bubbles</li>
                     </ul>
 
                     <p>
-                        Расскажите модераторам почему вам не нравится {{ user.full_name }}.
-                        Приложите ссылочки на конкретные комментарии — это поможет нам обсудить и принять решение.
+                        Tell the moderators why you don't like {{ user.full_name }}.
+                        Attach links to specific comments; it'll help us discuss and make a decision.
                     </p>
             </div>
 
@@ -35,14 +35,14 @@
                     <textarea
                         name="comment"
                         maxlength="1000"
-                        placeholder="Почему вам не нравится {{ user.full_name }}? Сообщение будет видно только модераторам."
+                        placeholder="Why don't you like {{ user.full_name }}? Only moderators will see this message."
                         class="create-badge-note"
                         required>
                     </textarea>
                 </div>
 
                 <div class="block-description block-description-center">
-                    <button type="submit" class="button">Замьютить и пожаловаться</button>
+                    <button type="submit" class="button">Mute and report</button>
                 </div>
             </form>
         </div>

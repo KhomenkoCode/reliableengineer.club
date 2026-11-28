@@ -31,7 +31,7 @@ async def approve_post(update: Update, context: CallbackContext) -> None:
     post = Post.objects.get(id=post_id)
     if post.moderation_status in [Post.MODERATION_APPROVED, Post.MODERATION_FORGIVEN, Post.MODERATION_REJECTED]:
         await update.effective_chat.send_message(
-            f"Пост «{post.title}» уже был отмодерирован ранее: {post.moderation_status}"
+            f"Post “{post.title}” was already moderated: {post.moderation_status}"
         )
         await update.callback_query.edit_message_reply_markup(reply_markup=None)
         return None
@@ -51,13 +51,13 @@ async def approve_post(update: Update, context: CallbackContext) -> None:
 
     if post.room_id and post.is_room_only:
         await update.effective_chat.send_message(
-            f"😎 Пост «{post.title}» хорош для комнаты «{post.room.title}», "
-            f"но не будет отображаться на главной ({update.effective_user.full_name}): {post_url}",
+            f"😎 Post “{post.title}” is good for the room “{post.room.title}”, "
+            f"but won't be shown on the main page ({update.effective_user.full_name}): {post_url}",
             link_preview_options=LinkPreviewOptions(is_disabled=True)
         )
     else:
         await update.effective_chat.send_message(
-            f"👍 Пост «{post.title}» одобрен ({update.effective_user.full_name}): {post_url}",
+            f"👍 Post “{post.title}” approved ({update.effective_user.full_name}): {post_url}",
             link_preview_options=LinkPreviewOptions(is_disabled=True)
         )
 
@@ -85,7 +85,7 @@ async def forgive_post(update: Update, context: CallbackContext) -> None:
     post = Post.objects.get(id=post_id)
     if post.moderation_status in [Post.MODERATION_APPROVED, Post.MODERATION_FORGIVEN, Post.MODERATION_REJECTED]:
         await update.effective_chat.send_message(
-            f"Пост «{post.title}» уже был отмодерирован ранее: {post.moderation_status}"
+            f"Post “{post.title}” was already moderated: {post.moderation_status}"
         )
         await update.callback_query.edit_message_reply_markup(reply_markup=None)
         return None
@@ -105,7 +105,7 @@ async def forgive_post(update: Update, context: CallbackContext) -> None:
     })
 
     await update.effective_chat.send_message(
-        f"😕 Пост «{post.title}» не одобрен, но оставлен на сайте ({update.effective_user.full_name}): {post_url}",
+        f"😕 Post “{post.title}” not approved, but left on the site ({update.effective_user.full_name}): {post_url}",
         link_preview_options=LinkPreviewOptions(is_disabled=True)
     )
 
@@ -140,7 +140,7 @@ async def reject_post(update: Update, context: CallbackContext) -> None:
     post = Post.objects.get(id=post_id)
     if post.moderation_status in [Post.MODERATION_APPROVED, Post.MODERATION_FORGIVEN, Post.MODERATION_REJECTED]:
         await update.effective_chat.send_message(
-            f"Пост «{post.title}» уже был отмодерирован ранее: {post.moderation_status}"
+            f"Post “{post.title}” was already moderated: {post.moderation_status}"
         )
         await update.callback_query.edit_message_reply_markup(reply_markup=None)
         return None
@@ -161,7 +161,7 @@ async def reject_post(update: Update, context: CallbackContext) -> None:
     async_task(notify_post_rejected, post)
 
     await update.effective_chat.send_message(
-        f"👎 Пост «{post.title}» перенесен в черновики по причине «{reason.value}» ({update.effective_user.full_name})"
+        f"👎 Post “{post.title}” moved to drafts for “{reason.value}” ({update.effective_user.full_name})"
     )
 
     await update.callback_query.edit_message_reply_markup(reply_markup=None)
@@ -176,12 +176,12 @@ async def approve_user_profile(update: Update, context: CallbackContext) -> None
 
     user = User.objects.get(id=user_id)
     if user.moderation_status == User.MODERATION_STATUS_APPROVED:
-        await update.effective_chat.send_message(f"Пользователь «{user.full_name}» уже одобрен")
+        await update.effective_chat.send_message(f"User “{user.full_name}” is already approved")
         await update.callback_query.edit_message_reply_markup(reply_markup=None)
         return None
 
     if user.moderation_status == User.MODERATION_STATUS_REJECTED:
-        await update.effective_chat.send_message(f"Пользователь «{user.full_name}» уже был отклонен")
+        await update.effective_chat.send_message(f"User “{user.full_name}” was already rejected")
         await update.callback_query.edit_message_reply_markup(reply_markup=None)
         return None
 
@@ -210,7 +210,7 @@ async def approve_user_profile(update: Update, context: CallbackContext) -> None
     async_task(announce_in_club_chats, intro)
 
     await update.effective_chat.send_message(
-        f"✅ Пользователь «{user.full_name}» одобрен ({update.effective_user.full_name})"
+        f"✅ User “{user.full_name}” approved ({update.effective_user.full_name})"
     )
 
     await update.callback_query.edit_message_reply_markup(reply_markup=None)
@@ -235,14 +235,14 @@ async def reject_user_profile(update: Update, context: CallbackContext):
     user = User.objects.get(id=user_id)
     if user.moderation_status == User.MODERATION_STATUS_REJECTED:
         await update.effective_chat.send_message(
-            f"Пользователь «{user.full_name}» уже был отклонен и пошел все переделывать"
+            f"User “{user.full_name}” was already rejected and is redoing everything"
         )
         await update.callback_query.edit_message_reply_markup(reply_markup=None)
         return None
 
     if user.moderation_status == User.MODERATION_STATUS_APPROVED:
         await update.effective_chat.send_message(
-            f"Пользователь «{user.full_name}» уже был принят, его нельзя реджектить"
+            f"User “{user.full_name}” was already accepted and can't be rejected"
         )
         await update.callback_query.edit_message_reply_markup(reply_markup=None)
         return None
@@ -254,7 +254,7 @@ async def reject_user_profile(update: Update, context: CallbackContext):
     send_user_rejected_email(user, reason)
 
     await update.effective_chat.send_message(
-        f"❌ Пользователь «{user.full_name}» отклонен по причине «{reason.value}» ({update.effective_user.full_name})"
+        f"❌ User “{user.full_name}” rejected for “{reason.value}” ({update.effective_user.full_name})"
     )
 
     await update.callback_query.edit_message_reply_markup(reply_markup=None)

@@ -4,28 +4,26 @@
 
 {% block content %}
     <div class="content join">
-        <div class="join-title"><a href="{% url "index" %}">Вступить в Клуб 🎩</a></div>
+        <div class="join-title"><a href="{% url "index" %}">Join the club 🎩</a></div>
 
         <div class="join-description">
-            Всегда рады новым членам! Напоминаем, у нас тут не любят анонимов, поэтому мы просим всех новичков заполнить профиль и честно рассказать о себе.
-            <br><br>
-            Если вам не подходят наши <a href="{% url "show_post" "docs" "about" %}" target="_blank">правила</a>, вы боитесь деанона или пришли «просто почитать посты» рекомендуем сэкономить нам всем время и пойти на <a href="https://ok.ru/" rel="nofollow">Одноклассники</a>, там как-то с этим попроще.
+            We’re always happy to welcome new members! Just a reminder: we’re not big on anonymity here, so we ask all newcomers to complete their profiles and tell us honestly about themselves.
         </div>
 
         <form action="{% url "join" %}" method="post">
         {% csrf_token %}
 
-        <div class="join-subtitle">Ваш e-mail</div>
+        <div class="join-subtitle">Your e-mail</div>
 
         <div class="block join-email">
             <div class="join-email-form">
-                <label>Вот сюда 👉&nbsp;&nbsp;<input type="email" name="email" placeholder="your@gmail.com" required></label>
+                <label>over here 👉&nbsp;&nbsp;<input type="email" name="email" placeholder="your@gmail.com" required></label>
             </div>
         </div>
 
-        <label class="join-consent"><input type="checkbox" name="iconsent" value="true" required> &larr; я даю согласие на обработку <a href="{% url "show_post" "docs" "privacy_policy" %}" target="_blank">персональных данных</a>, соглашаюсь с <a href="{% url "show_post" "docs" "about" %}" target="_blank">правилами</a> Клуба и помню, что мне придётся написать интро и пройти модерацию</label>
-
-        <button type="submit" class="button button-big join-button">Вступить</button>
+        <label class="join-consent"><input type="checkbox" name="iconsent" value="true" required> &larr; I consent to the processing of <a href="{% url "show_post" "docs" "privacy_policy" %}" target="_blank">my personal data</a>, agree to the <a href="{% url "show_post" "docs" "about" %}" target="_blank">Club rules</a>, and understand that I’ll need to write an intro and pass moderation.</label>
+        <br>
+        <button type="submit" class="button button-big join-button">Join</button>
 
         </form>
     </div>

@@ -1,9 +1,9 @@
-{% load text_filters %}️ 👋 Привет, {{ user.full_name.split.0 }}!
+{% load text_filters %}️ 👋 Hi, {{ user.full_name.split.0 }}!
 
-Наша бездушная, но хитрая машина заметила, что вот уже <b>{{ years }} {{ years | rupluralize:"год,года,лет" }} как вы не обновляли свое <a href="{{ settings.APP_HOST }}{% url "show_post" intro.type intro.slug %}">интро</a></b>!
+Our soulless but cunning machine noticed that for <b>{{ years }} {{ years | pluralize:"year,years" }} you haven't updated your <a href="{{ settings.APP_HOST }}{% url "show_post" intro.type intro.slug %}">intro</a></b>!
 
-Наверняка с тех пор уже многое изменилось, так что настало время перечитать свое интро и проверить актуальность инфы в профиле. Никто не любит старые интры и неактуальные профили!
+A lot has surely changed since then, so it's time to reread your intro and check that your profile is up to date. Nobody likes old intros and outdated profiles!
 
-👉 <b><a href="{{ settings.APP_HOST }}{% url "profile" user.slug %}">Обновить интро вот тут</a></b>
+👉 <b><a href="{{ settings.APP_HOST }}{% url "profile" user.slug %}">Update your intro here</a></b>
 
-Поцелуйчики 😘
+Kisses 😘

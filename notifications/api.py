@@ -17,12 +17,12 @@ def link_telegram(request):
 
     if not data.get("id") or not isinstance(data.get("hash"), str) or not data["hash"]:
         raise ApiBadRequest(
-            title="Что-то пошло не так",
-            message="Попробуйте авторизоваться снова.",
+            title="Something went wrong",
+            message="Try logging in again.",
         )
 
     if not is_valid_telegram_data(data, settings.TELEGRAM_TOKEN):
-        raise AccessDenied(title="Подпись сообщения не совпадает")
+        raise AccessDenied(title="The message signature doesn't match")
 
     request.me.telegram_id = data["id"]
     request.me.telegram_data = data

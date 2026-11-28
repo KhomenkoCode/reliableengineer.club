@@ -22,25 +22,25 @@ def ordering(request):
     return {
         "feed_ordering_options": [
             {
-                "text": "вообще",
+                "text": "all time",
                 "value": ORDERING_TOP,
             },
             {
-                "text": "за год",
+                "text": "this year",
                 "value": ORDERING_TOP_YEAR,
             },
             {
-                "text": "за месяц",
+                "text": "this month",
                 "value": ORDERING_TOP_MONTH,
             },
             {
-                "text": "за неделю",
+                "text": "this week",
                 "value": ORDERING_TOP_WEEK
             }
         ],
         "feed_ordering_years": [
             {
-                "text": "за 365 дней",
+                "text": "last 365 days",
                 "value": ORDERING_TOP_YEAR,
             },
             *[
@@ -52,7 +52,7 @@ def ordering(request):
         ],
         "feed_ordering_months": [
             {
-                "text": "за 30 дней",
+                "text": "last 30 days",
                 "value": ORDERING_TOP_MONTH,
             },
             *[

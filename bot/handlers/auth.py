@@ -12,9 +12,10 @@ from users.models.user import User
 async def command_auth(update: Update, context: CallbackContext) -> None:
     if not update.message or not update.message.text or " " not in update.message.text:
         await update.effective_chat.send_message(
-            "☝️ Нужно прислать мне секретный код. "
-            "Напиши /auth и код из <a href=\"https://reliableengineer.club/user/me/edit/bot/\">профиля в Клубе</a> "
-            "через пробел. Только не публикуй его в публичных чатах!",
+            "☝️ You need to send me your secret code. "
+            "Write /auth and the code from your "
+            "<a href=\"https://reliableengineer.club/user/me/edit/bot/\">Club profile</a> "
+            "separated by a space. Just don't post it in public chats!",
             parse_mode=ParseMode.HTML
         )
         return None
@@ -23,7 +24,7 @@ async def command_auth(update: Update, context: CallbackContext) -> None:
     user = User.objects.filter(secret_hash=secret_code).first()
 
     if not user:
-        await update.effective_chat.send_message("Пользователь с таким кодом не найден")
+        await update.effective_chat.send_message("No user found with this code")
         return None
 
     user.telegram_id = update.effective_user.id
@@ -37,14 +38,16 @@ async def command_auth(update: Update, context: CallbackContext) -> None:
     user.save()
 
     try:
-        await update.effective_chat.send_message(f"Отличный код! Приятно познакомиться, {user.slug}")
+        await update.effective_chat.send_message(f"Great code! Nice to meet you, {user.slug}")
     except Forbidden:
         return None
 
     await update.message.delete()
 
     if user.moderation_status != User.MODERATION_STATUS_APPROVED:
-        await update.effective_chat.send_message(f"Теперь осталось пройти модерацию. Бот заработает сразу после этого")
+        await update.effective_chat.send_message(
+            "Now you just need to pass moderation. The bot will start working right after that"
+        )
 
     # Refresh the cache by deleting and requesting it again
     flush_users_cache()

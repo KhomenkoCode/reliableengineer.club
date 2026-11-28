@@ -55,7 +55,7 @@ export default function ReplyForm({ commentOrder, avatarUrl, username, createCom
             <div className="reply-form">
                 <div className="reply-form-avatar">
                     <div className="avatar">
-                        <img src={avatarUrl} alt={`Аватар ${username}`} loading="lazy" />
+                        <img src={avatarUrl} alt={`Avatar ${username}`} loading="lazy" />
                     </div>
                 </div>
                 <div className="reply-form-body comment-form-editor-container">
@@ -76,7 +76,7 @@ export default function ReplyForm({ commentOrder, avatarUrl, username, createCom
                 </div>
                 <div className="reply-form-button">
                     <button type="submit" className="button button-small">
-                        Отправить
+                        Send
                     </button>
                 </div>
             </div>

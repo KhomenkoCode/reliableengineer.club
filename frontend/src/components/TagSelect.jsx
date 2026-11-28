@@ -53,8 +53,8 @@ export default function TagSelect({ id, initialValue = "", searchUrl }) {
         <SearchSelect
             id={`id_${id}`}
             name={id}
-            label="Коллекционный тег"
-            placeholder="Найти тег или ввести 🎉 Новый тег"
+            label="Collectible tag"
+            placeholder="Find a tag or type 🎉 New tag"
             selected={selected}
             onChange={setSelected}
             items={options}
@@ -62,9 +62,9 @@ export default function TagSelect({ id, initialValue = "", searchUrl }) {
             onQueryChange={setQuery}
             hint={
                 text && !valid
-                    ? "Для нового тега: emoji, пробел и название. Не больше 32 символов."
+                    ? "For a new tag: an emoji, a space and a name. Up to 32 characters."
                     : text.length < 3
-                      ? "Введите минимум 3 символа для поиска"
+                      ? "Type at least 3 characters to search"
                       : ""
             }
             error={error}

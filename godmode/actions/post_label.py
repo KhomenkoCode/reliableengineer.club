@@ -10,13 +10,13 @@ from users.models.achievements import UserAchievement, Achievement
 
 class PostLabelForm(forms.Form):
     new_label = forms.ChoiceField(
-        label="Выдать лейбл",
+        label="Assign label",
         choices=[(None, "---")] + [(key, value.get("title")) for key, value in LABELS.items()],
         required=False,
     )
 
     remove_label = forms.BooleanField(
-        label="Удалить текуший лейбл",
+        label="Remove the current label",
         required=False
     )
 
@@ -57,8 +57,8 @@ def post_label_action(request, post: Post, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Посту «{post.title}» выдан лейбл «{data['new_label']}»",
-            "message": f"Ура 🎉",
+            "title": f"Post “{post.title}” got the label “{data['new_label']}”",
+            "message": f"Hooray 🎉",
         })
     else:
         return render(request, "godmode/action.html", {

@@ -38,7 +38,7 @@ class ViewsAuthTests(TestCase):
     def test_join_anonymous(self):
         response = self.client.get(reverse("join"))
         # check auth/join.html is rendered
-        self.assertContains(response=response, text="Всегда рады новым членам", status_code=200)
+        self.assertContains(response=response, text='name="iconsent"', status_code=200)
 
     def test_join_authorised(self):
         self.client.authorise()
@@ -49,7 +49,7 @@ class ViewsAuthTests(TestCase):
 
     def test_login_anonymous(self):
         response = self.client.get(reverse("login"))
-        self.assertContains(response=response, text="Вход по почте", status_code=200)
+        self.assertContains(response=response, text='name="email_or_login"', status_code=200)
 
     def test_login_authorised(self):
         self.client.authorise()
@@ -126,7 +126,7 @@ class ViewJoinTests(TestCase):
     def test_join_creates_intro_member_with_free_membership(self, mock_task):
         response = self.client.post(reverse("join"), data={"email": " New.Member@Example.com ", "iconsent": "true"})
 
-        self.assertContains(response=response, text="Вам отправлен код!", status_code=200)
+        self.assertContains(response=response, text="We've sent you a code!", status_code=200)
         self.assertContains(response=response, text=f'name="goto" value="{reverse("intro")}"')
         user = User.objects.get(email="new.member@example.com")
         self.assertEqual(user.moderation_status, User.MODERATION_STATUS_INTRO)
@@ -163,7 +163,7 @@ class ViewJoinTests(TestCase):
 
         response = self.client.post(reverse("join"), data={"email": existing.email, "iconsent": "true"})
 
-        self.assertContains(response=response, text="Вам отправлен код!", status_code=200)
+        self.assertContains(response=response, text="We've sent you a code!", status_code=200)
         self.assertEqual(User.objects.filter(email=existing.email).count(), 1)
         existing.refresh_from_db()
         self.assertEqual(existing.membership_expires_at, expires_at)
@@ -208,7 +208,7 @@ class ViewEmailLoginTests(TestCase):
         )
 
         # then
-        self.assertContains(response=response, text="Вам отправлен код!", status_code=200)
+        self.assertContains(response=response, text="We've sent you a code!", status_code=200)
         issued_code = Code.objects.filter(recipient=self.new_user.email).get()
         self.assertIsNotNone(issued_code)
         self.assertEqual(issued_code.ipaddress, "203.0.113.10")
@@ -247,7 +247,7 @@ class ViewEmailLoginTests(TestCase):
     def test_login_user_not_exist(self):
         response = self.client.post(reverse("email_login"),
                                     data={"email_or_login": "not-existed@user.com", })
-        self.assertContains(response=response, text="Такого юзера нет 🤔", status_code=404)
+        self.assertContains(response=response, text="No such user 🤔", status_code=404)
 
     def test_email_login_missed_input_data(self):
         response = self.client.post(reverse("email_login"), data={})
@@ -428,7 +428,7 @@ class ViewPatreonOauthCallbackTests(TestCase):
         response = self.client.get(reverse("patreon_sync_callback"), data={"code": "1234"})
 
         # then
-        self.assertContains(response=response, text="Ваш email не совпадает",
+        self.assertContains(response=response, text="Your email doesn't match",
                             status_code=400)
         created_user: User = User.objects.filter(email=membership.email).first()
         self.assertIsNone(created_user)
@@ -463,7 +463,7 @@ class ViewPatreonOauthCallbackTests(TestCase):
         response = self.client.get(reverse("patreon_sync_callback"), data={"code": "1234"})
 
         # then
-        self.assertContains(response=response, text="Не получилось загрузить ваш профиль с серверов патреона",
+        self.assertContains(response=response, text="Couldn't load your profile from Patreon's servers",
                             status_code=504)
 
     def test_patreon_not_membership(self, mocked_patreon):
@@ -476,11 +476,11 @@ class ViewPatreonOauthCallbackTests(TestCase):
         response = self.client.get(reverse("patreon_sync_callback"), data={"code": "1234"})
 
         # then
-        self.assertContains(response=response, text="Надо быть патроном, чтобы состоять в Клубе", status_code=402)
+        self.assertContains(response=response, text="You need to be a patron to be in the Club", status_code=402)
 
     def test_param_code_absent(self, mocked_patreon=None):
         response = self.client.get(reverse("patreon_sync_callback"), data={})
-        self.assertContains(response=response, text="Что-то сломалось между нами и патреоном", status_code=500)
+        self.assertContains(response=response, text="Something broke between us and Patreon", status_code=500)
 
 
 class ViewProfileGotoTests(TestCase):

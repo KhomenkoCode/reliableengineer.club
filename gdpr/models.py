@@ -34,10 +34,10 @@ class DataRequests(models.Model):
 
         if latest_request and latest_request.created_at > datetime.utcnow() - settings.GDPR_ARCHIVE_REQUEST_TIMEDELTA:
             raise RateLimitException(
-                title="Вы уже запрашивали архив совсем недавно",
-                message="Генерация архива — сложная задача, "
-                        "потому нам приходится ограничивать количество запросов в день. "
-                        "Приходите завтра!"
+                title="You requested an archive very recently",
+                message="Generating an archive is a heavy task, "
+                        "so we have to limit the number of requests per day. "
+                        "Come back tomorrow!"
             )
 
         return DataRequests.objects.create(

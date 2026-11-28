@@ -50,7 +50,7 @@ class Migration(migrations.Migration):
                 ('is_profile_reviewed', models.BooleanField(default=False)),
                 ('is_profile_rejected', models.BooleanField(default=False)),
                 ('is_banned_until', models.DateTimeField(null=True)),
-                ('roles', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(choices=[('moderator', 'Модератор'), ('god', 'Режим Бога')], max_length=32), default=list, size=None)),
+                ('roles', django.contrib.postgres.fields.ArrayField(base_field=models.CharField(choices=[('moderator', 'Moderator'), ('god', 'God mode')], max_length=32), default=list, size=None)),
             ],
             options={
                 'db_table': 'users',

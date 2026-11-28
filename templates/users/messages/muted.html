@@ -1,20 +1,20 @@
 {% extends "message.html" %}
 
 {% block message %}
-    <h2>🤐 Вы замьютили {{ user.full_name }}</h2>
+    <h2>🤐 You muted {{ user.full_name }}</h2>
 
     <p>
-        Ваша жалоба тоже записана и передана модераторам.
-        Вы больше не увидите посты и коммментарии от {{ user.full_name }}.
+        Your report has also been recorded and passed on to the moderators.
+        You won't see posts and comments from {{ user.full_name }} anymore.
     </p>
 
     <p>
-        Спасибо за ваше мнение.
-        Оно и правда помогает нам видеть что происходит в Клубе и делать его чище и добрее.
+        Thank you for your opinion.
+        It really helps us see what's going on in the Club and make it cleaner and kinder.
     </p>
 
     <p>
-        <br><a href="{% url "index" %}" class="button">Обратно на главную</a>
+        <br><a href="{% url "index" %}" class="button">Back to the main page</a>
     </p>
 
 {% endblock %}

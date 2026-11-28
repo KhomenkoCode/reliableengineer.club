@@ -64,7 +64,7 @@ class Code(models.Model):
             created_at__gte=datetime.utcnow() - settings.AUTH_MAX_CODE_TIMEDELTA,
         ).count()
         if last_codes_count >= settings.AUTH_MAX_CODE_COUNT:
-            raise RateLimitException(title="Вы запросили слишком много кодов", message="Подождите немного")
+            raise RateLimitException(title="You've requested too many codes", message="Please wait a bit")
 
         if ipaddress:
             last_codes_from_ip_count = Code.objects.filter(
@@ -72,13 +72,13 @@ class Code(models.Model):
                 created_at__gte=datetime.utcnow() - settings.AUTH_MAX_CODE_TIMEDELTA,
             ).count()
             if last_codes_from_ip_count >= settings.AUTH_MAX_CODE_COUNT_PER_IP:
-                raise RateLimitException(title="Вы запросили слишком много кодов", message="Подождите немного")
+                raise RateLimitException(title="You've requested too many codes", message="Please wait a bit")
 
         last_codes_total_count = Code.objects.filter(
             created_at__gte=datetime.utcnow() - settings.AUTH_MAX_CODE_TIMEDELTA,
         ).count()
         if last_codes_total_count >= settings.AUTH_MAX_CODE_COUNT_TOTAL:
-            raise RateLimitException(title="Вы запросили слишком много кодов", message="Подождите немного")
+            raise RateLimitException(title="You've requested too many codes", message="Please wait a bit")
 
         return Code.objects.create(
             recipient=recipient,
@@ -100,8 +100,8 @@ class Code(models.Model):
 
         if last_code.attempts >= settings.AUTH_MAX_CODE_ATTEMPTS:
             raise RateLimitException(
-                title="Вы ввели код неправильно несколько раз. Придётся запросить его заново",
-                message="Все прошлые коды больше недействительны ради защиты от перебора"
+                title="You entered the code wrong several times. You'll need to request a new one",
+                message="All previous codes are now invalid to protect against brute-forcing"
             )
 
         if last_code.is_expired() or last_code.code != code:

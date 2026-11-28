@@ -2,44 +2,44 @@
 {% load static %}
 
 {% block title %}
-    Удаление аккаунта — {{ block.super }}
+    Delete account — {{ block.super }}
 {% endblock %}
 
 {% block content %}
     <div class="content user-edit">
-        <div class="form-title">🧨<br>Удаление аккаунта</div>
+        <div class="form-title">🧨<br>Delete account</div>
 
         <div class="block">
             <div class="block-description">
                 <p>
-                    Мы в Клубе поддерживаем право на забвение. Любой человек может стереть свои данные из базы и покинуть нас.
-                    Мы так же разрешаем забрать свои данные с собой и перенести их на другую площадку.
-                    Для этого заранее <a href="{% url "edit_data" user.slug %}">запросите архив</a>.
+                    We in the Club support the right to be forgotten. Anyone can erase their data from the database and leave us.
+                    We also let you take your data with you and move it to another platform.
+                    To do that, <a href="{% url "edit_data" user.slug %}">request an archive</a> beforehand.
                 </p>
 
                 <p>
-                    Вот как мы это делаем:
+                    Here's how we do it:
                 </p>
 
                 <ul>
-                    <li>☠️ <b>Все данные из вашего профиля, включая интро, места работы, бейджики, удаляются из базы навсегда</b>. Восстановить аккаунт не получится даже через саппорт.</li>
-                    <li>☠️ Вас <b>удаляет из всех официальных чатов Клуба</b>.</li>
-                    <li>☠️ Обнуляется подписка на блог, ивенты, сервисы и другие зависимые от Клуба проекты.</li>
-                    <li>☠️ <b>Все ваши посты станут анонимными</b>. Под ними могут остаться комментарии других людей, которые не хотели бы их терять. Вы можете очистить содержимое своих постов при желании.</li>
-                    <li>☠️ <b>Ваши комментарии тоже анонимизируются</b>, чтобы не ломать ветки обсуждений. Вы всегда можете удалить их руками или написать нам.</li>
-                    <li>☠️ <b>У вас будет 3 дня на восстановление</b>, если вдруг вас взломали или вы передумали.</li>
+                    <li>☠️ <b>All data in your profile, including your intro, workplaces and badges, is deleted from the database forever</b>. The account can't be restored, not even through support.</li>
+                    <li>☠️ You're <b>removed from all official Club chats</b>.</li>
+                    <li>☠️ Your subscriptions to the blog, events, services and other Club-dependent projects are reset.</li>
+                    <li>☠️ <b>All your posts become anonymous</b>. They may keep comments from other people who wouldn't want to lose them. You can clear the content of your posts if you want.</li>
+                    <li>☠️ <b>Your comments are anonymized too</b>, so discussion threads don't break. You can always delete them by hand or write to us.</li>
+                    <li>☠️ <b>You'll have 3 days to restore it</b> in case you were hacked or changed your mind.</li>
                 </ul>
 
                 <p>
-                    Если готовы, напишите «{{ settings.GDPR_DELETE_CONFIRMATION }}» в поле внизу
+                    If you're ready, type «{{ settings.GDPR_DELETE_CONFIRMATION }}» in the field below
                 </p>
             </div>
 
             <div class="block-description block-description-center">
-                <form action="{% url "request_delete_account" %}" method="post" onsubmit="return confirm('Точно?')">
+                <form action="{% url "request_delete_account" %}" method="post" onsubmit="return confirm('Are you sure?')">
                     {% csrf_token %}
                     <input type="text" name="confirm" placeholder="{{ settings.GDPR_DELETE_CONFIRMATION }}" style="width: 280px;" required>
-                    <button type="submit" class="button button-small button-red">Подтверждаю</button>
+                    <button type="submit" class="button button-small button-red">I confirm</button>
                 </form>
             </div>
 

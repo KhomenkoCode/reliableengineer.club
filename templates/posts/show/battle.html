@@ -17,7 +17,7 @@
         {% if post.deleted_at %}
             <div class="post-label">
                 <span class="label label-type-deleted">
-                    <span class="label-title">Удалённый пост</span>
+                    <span class="label-title">Deleted post</span>
                 </span>
             </div>
         {% elif post.visibility == "draft" %}
@@ -35,13 +35,13 @@
     <div class="battle-title-main">
         <div class="block battle-title p-name" role="heading">
             <div class="battle-title-side-a">
-                <div>{{ post.metadata.battle.sides.a.name | rutypography }}</div>
+                <div>{{ post.metadata.battle.sides.a.name | typography }}</div>
             </div>
             <div class="battle-title-vs">
-                <div class="battle-title-vs-text">или</div>
+                <div class="battle-title-vs-text">or</div>
             </div>
             <div class="battle-title-side-b">
-                <div>{{ post.metadata.battle.sides.b.name | rutypography }}</div>
+                <div>{{ post.metadata.battle.sides.b.name | typography }}</div>
             </div>
         </div>
 
@@ -102,14 +102,14 @@
                 {% if subscription %}data-json-is-active-by-default="true"{% endif %}
                 data-prop-class-name="post-comments-subscription"
             >
-            подписка на аргументы
+            subscribe to arguments
             </span>
         {% endif %}
 
         {% if post.is_commentable and not post.comment_count %}
             <div class="post-comments-title">
                 <a href="#comments" class="post-comments-count">
-                    Аргументируйте первым 👇
+                    Be the first to argue 👇
                 </a>
             </div>
         {% endif %}
@@ -126,17 +126,17 @@
 
         {% if me and me.is_active_membership and post.is_commentable or me.is_moderator %}
             <div class="post-comments-form">
-                {% include "comments/forms/battle.html" with post=post form=comment_form save_message="Отправить" %}
+                {% include "comments/forms/battle.html" with post=post form=comment_form save_message="Send" %}
             </div>
 
             <div class="post-comments-rules">
-                <strong>Этикет батлов:</strong>
+                <strong>Battle etiquette:</strong>
                 <ul>
-                    <li>💣 Батл — это схватка двух крайностей. Мы пытаемся выделить аргументы каждой из сторон чтобы потом по ним составить свою картину мира. Рекомендуется избегать аргументов типа «каждый хорош для своего».</li>
-                    <li>☝️ Один аргумент — один комментарий. Не делайте списков, так сложнее вести дискуссию и подсчитывать статистику.</li>
-                    <li>😎 Можно топить как за одну, так и за обе стороны сразу. Просто выберите за кого вы при постинге.</li>
-                    <li>💬 На аргументы можно отвечать. Реплаи никуда не засчитываются и нужны только для срача.</li>
-                    <li>👮‍♀️ Авторам батлов нужно удалять повторы и комментарии не по формату.</li>
+                    <li>💣 A battle is a clash of two extremes. We try to collect arguments for each side so people can form their own view. Avoid arguments like “each is good for its own thing”.</li>
+                    <li>☝️ One argument per comment. Don't make lists; they make the discussion and the stats harder to follow.</li>
+                    <li>😎 You can argue for one side or both. Just pick your side when posting.</li>
+                    <li>💬 You can reply to arguments. Replies don't count toward anything and are just for debating.</li>
+                    <li>👮‍♀️ Battle authors should delete duplicates and comments that don't follow the format.</li>
                 </ul>
             </div>
         {% endif %}

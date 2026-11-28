@@ -1,7 +1,7 @@
-<b>{{ question.title }}</b> от <a href="{{ settings.APP_HOST }}{% url "profile" user.slug %}">{{ user.full_name }}</a>
+<b>{{ question.title }}</b> by <a href="{{ settings.APP_HOST }}{% url "profile" user.slug %}">{{ user.full_name }}</a>
 
 <i>{{ question.body }}</i>
 
-{% if channel_message_link %}<a href="{{ channel_message_link }}">🔗 Ссылка на вопрос в канале</a>
+{% if channel_message_link %}<a href="{{ channel_message_link }}">🔗 Link to the question in the channel</a>
 {% endif %}
-↩️ Вы можете ответить реплаем на это сообщение. Ваш ответ перешлётся в канал.
+↩️ You can reply to this message. Your reply will be forwarded to the channel.

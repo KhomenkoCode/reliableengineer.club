@@ -1,8 +1,8 @@
 {% if not form.instance.is_safely_deletable_by_author %}
     <div class="form-row form-row-space-between">
         <div class="block form-warning">
-            💬 В посте уже набралось больше {{ settings.MAX_COMMENTS_FOR_DELETE_VS_CLEAR }} комментариев.
-            Из уважения к их авторам, кнопка удаления поста превратилась в очистку и анонимизацию.
+            💬 The post already has more than {{ settings.MAX_COMMENTS_FOR_DELETE_VS_CLEAR }} comments.
+            Out of respect for their authors, the delete button has become clear and anonymize.
         </div>
     </div>
 {% endif %}
@@ -11,7 +11,7 @@
     {% if form.instance.visibility == "draft" %}
         <div>
             <button type="submit" class="button button-inverted">
-                Сохранить черновик
+                Save draft
             </button>
 
             {% if form.instance.slug %}
@@ -20,27 +20,27 @@
         </div>
 
         {% if form.instance.slug %}
-            <button type="submit" name="action" value="publish" class="button button-blue" onclick="return confirm('Публикуем? Пост увидят все и он попадет на модерацию')">
-                Опубликовать 🚀
+            <button type="submit" name="action" value="publish" class="button button-blue" onclick="return confirm('Publish? Everyone will see the post and it will go to moderation')">
+                Publish 🚀
             </button>
         {% else %}
             <button type="submit" name="action" value="preview" class="button">
-                Предпросмотр 👀
+                Preview 👀
             </button>
         {% endif %}
     {% else %}
         {% if form.instance.is_safely_deletable_by_author or request.me.is_moderator %}
             <a href="{% url "unpublish_post" form.instance.slug %}" class="button button-red">
-                Удалить пост
+                Delete post
             </a>
         {% endif %}
 
         {% if not form.instance.is_safely_deletable_by_author or request.me.is_moderator %}
             <a href="{% url "clear_post" form.instance.slug %}" class="button button-red">
-                Очистить пост
+                Clear post
             </a>
         {% endif %}
 
-        <button type="submit" class="button button-blue"><i class="fa fa-save"></i>&nbsp;&nbsp;Сохранить изменения</button>
+        <button type="submit" class="button button-blue"><i class="fa fa-save"></i>&nbsp;&nbsp;Save changes</button>
     {% endif %}
 </div>

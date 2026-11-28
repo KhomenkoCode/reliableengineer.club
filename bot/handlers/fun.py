@@ -15,7 +15,7 @@ from posts.models.post import Post
 async def command_horo(update: Update, context: CallbackContext) -> None:
     horoscope = parse_horoscope()
     await update.effective_chat.send_message(
-        "Сегодня {club_day} день от сотворения Клуба, {phase_sign}\n\n{phase_description}".format(**horoscope)
+        "Today is day {club_day} since the Club's creation, {phase_sign}\n\n{phase_description}".format(**horoscope)
     )
 
 

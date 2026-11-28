@@ -53,20 +53,20 @@ ul {
 {% endblock %}
 
 {% block title %}
-    😐 Пока нет
+    😐 Not yet
 {% endblock %}
 
 {% block body %}
     <p>
-        К сожалению, ваш профиль не прошел ревью.
+        Unfortunately, your profile didn't pass review.
     </p>
 
     <p>
-        Вот кнопочка чтобы дополнить анкету и податься еще раз 👇
+        Here's a button to complete your profile and apply again 👇
     </p>
 
     <p>
-        <a href="{{ settings.APP_HOST }}{% url "intro" %}" class="button">Податься на ревью еще раз</a>
+        <a href="{{ settings.APP_HOST }}{% url "intro" %}" class="button">Apply for review again</a>
     </p>
 
     <br><br><br>

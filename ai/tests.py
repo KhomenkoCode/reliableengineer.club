@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+from django.core.management import call_command
 from django.test import SimpleTestCase, TestCase
 from openai.types.responses import ResponseFunctionToolCall
 
@@ -432,3 +433,50 @@ class AssistantRateLimitTests(SimpleTestCase):
         self.assertEqual(set(keys), {
             "ai:quota:user:member:day", "ai:quota:ai_bot:hour", "ai:quota:ai_bot:day",
         })
+
+
+class TranslateContentCommandTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create(
+            slug="translated-author", full_name="Author", email="author@example.com",
+            moderation_status=User.MODERATION_STATUS_APPROVED,
+            membership_started_at=datetime.utcnow(), membership_expires_at=datetime.utcnow() + timedelta(days=30),
+        )
+        self.russian = Post.objects.create(
+            author=self.user, slug="russian-post", title="Привет", text="Текст поста", html="<p>Текст поста</p>",
+            visibility=Post.VISIBILITY_EVERYWHERE,
+        )
+        self.english = Post.objects.create(
+            author=self.user, slug="english-post", title="Hello", text="Post text",
+            visibility=Post.VISIBILITY_EVERYWHERE,
+        )
+
+    def translate(self, *args, response=None):
+        response = response or SimpleNamespace(
+            status="completed", output_text=json.dumps({"title": "Hello", "text": "Post text"}),
+        )
+
+        with patch("ai.management.commands.translate_content.create_response", return_value=response) as api:
+            call_command("translate_content", "--only", "posts", *args, stdout=Mock())
+
+        self.russian.refresh_from_db()
+        return api
+
+    def test_translates_only_russian_posts_and_resets_html(self):
+        api = self.translate()
+
+        self.assertEqual(api.call_count, 1)
+        self.assertEqual(json.loads(api.call_args.kwargs["input"]), {"title": "Привет", "text": "Текст поста"})
+        self.assertEqual((self.russian.title, self.russian.text, self.russian.html), ("Hello", "Post text", None))
+        self.assertEqual(SearchIndex.objects.get(post=self.russian).title, "Hello")
+
+    def test_dry_run_changes_nothing(self):
+        api = self.translate("--dry-run")
+
+        api.assert_not_called()
+        self.assertEqual(self.russian.title, "Привет")
+
+    def test_keeps_original_when_translation_has_other_fields(self):
+        self.translate(response=SimpleNamespace(status="completed", output_text=json.dumps({"title": "Hello"})))
+
+        self.assertEqual((self.russian.title, self.russian.html), ("Привет", "<p>Текст поста</p>"))

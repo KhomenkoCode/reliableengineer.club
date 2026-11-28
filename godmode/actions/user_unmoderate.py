@@ -8,7 +8,7 @@ from users.models.user import User
 
 class UserUnmoderateForm(forms.Form):
     is_rejected = forms.BooleanField(
-        label="Размодерирвать",
+        label="Unmoderate",
         required=True
     )
 
@@ -34,8 +34,8 @@ def post_unmoderate_action(request, user: User, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Юзера {user.full_name} размодерировали",
-            "message": f"Теперь ждем когда он перепишет интро",
+            "title": f"{user.full_name} was unmoderated",
+            "message": f"Now we wait for them to rewrite their intro",
         })
     else:
         return render(request, "godmode/action.html", {

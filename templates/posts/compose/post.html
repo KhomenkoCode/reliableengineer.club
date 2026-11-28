@@ -2,36 +2,36 @@
 
 {% block title %}
     {% if mode == "create" %}
-        Новый пост — {{ block.super }}
+        New post — {{ block.super }}
     {% else %}
-        Редактируем пост — {{ block.super }}
+        Editing post — {{ block.super }}
     {% endif %}
 {% endblock %}
 
 {% block content %}
     <div class="content compose">
         {% if mode == "create" %}
-            <div class="content-header">Новый пост</div>
+            <div class="content-header">New post</div>
         {% else %}
-            <div class="content-header">Редактируем пост</div>
+            <div class="content-header">Editing post</div>
         {% endif %}
 
         {% if mode == "create" or form.instance.visibility == "draft" %}
             <div class="content-description content-description-left">
                 <p>
-                    💎️ <strong>Хороший пост несёт личный опыт, инсайды и откровенность.</strong> Почитайте наш <a href="{{ settings.POSTING_GUIDE_URL }}" rel="noreferrer" target="_blank">гайд по хорошему и плохому контенту</a>.
+                    💎️ <strong>A good post carries personal experience, insights and candor.</strong> Read our <a href="{{ settings.POSTING_GUIDE_URL }}" rel="noreferrer" target="_blank">guide to good and bad content</a>.
                 </p>
 
                 <p>
-                    📚 <strong>Пишите искренне, не душните, не заумствуйте.</strong> Мы в Клубе ценим юмор, открытость и пользу.
+                    📚 <strong>Write sincerely, don't be a bore or a smart-aleck.</strong> In the Club we value humor, openness and usefulness.
                 </p>
 
                 <p>
-                    ✍️ Пишите короткими предложениями. Делите текст на абзацы (два нажатия Enter, а не одно). Используйте списки, картинки и не игнорируйте пунктуацию.
+                    ✍️ Write short sentences. Split the text into paragraphs (press Enter twice, not once). Use lists and images, and don't ignore punctuation.
                 </p>
 
                 <p>
-                    🚨 Если пост <strong>потенциально может разжечь срач или затрагивает чувствительные темы</strong> — предупредите об этом и установите правила. Доброжелательная атмосфера коммьюнити — большой труд. Вы, как автор, тоже можете помочь: удалять агрессивные комментарии и тушить возгорания словами. Если ничего не помогает, не стесняйтесь звать на помощь @moderator
+                    🚨 If a post <strong>could spark a flame war or touches on sensitive topics</strong>, warn about it and set rules. A friendly community atmosphere takes a lot of work. As the author, you can help too: delete aggressive comments and put out fires with words. If nothing helps, don't hesitate to call @moderator
                 </p>
             </div>
         {% endif %}
@@ -50,8 +50,8 @@
                     {{ form.text }}
                     {% if form.text.errors %}<span class="compose-form-errors">{{ form.text.errors }}</span>{% endif %}
                     <span class="form-row-help form-row-help-wide">
-                        Можно использовать <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a>.
-                        Для загрузки картинок просто перетащите их в редактор.
+                        You can use <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a>.
+                        To upload images, just drag them into the editor.
                     </span>
                 </div>
 

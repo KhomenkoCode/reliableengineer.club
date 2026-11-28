@@ -3,14 +3,14 @@
 {% load godmode_filters %}
 
 {% block title %}
-Новый {{ admin_model.name }} — {{ block.super }}
+New {{ admin_model.name }} — {{ block.super }}
 {% endblock %}
 
 {% block godmode_content %}
     <div class="godmode-edit">
         <div class="godmode-header">
             <span class="godmode-icon">{{ admin_model.icon }}</span>
-            <span class="godmode-title">Новый {{ admin_model.name }}</span>
+            <span class="godmode-title">New {{ admin_model.name }}</span>
         </div>
 
         <form action="." method="post" enctype="multipart/form-data">
@@ -36,9 +36,9 @@
 
                 <div class="godmode-form-actions">
                     <a href="{% url 'godmode_list_model' model_name=admin_model.name %}" class="button button-inverted">
-                        ← Назад к списку
+                        ← Back to the list
                     </a>
-                    <button type="submit" class="button">Создать</button>
+                    <button type="submit" class="button">Create</button>
                 </div>
             </div>
         </form>

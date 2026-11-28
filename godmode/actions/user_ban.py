@@ -8,53 +8,53 @@ from users.models.user import User
 
 class UserBanForm(forms.Form):
     is_temporarily_banned = forms.BooleanField(
-        label="Забанить временно",
+        label="Ban temporarily",
         required=False
     )
 
     temporary_ban_reason = forms.ChoiceField(
-        label="Причина",
-        choices=[(key, f"{reason.name} ({reason.min_duration}+ дней)") for key, reason in TEMPORARY_BAN_REASONS.items()],
+        label="Reason",
+        choices=[(key, f"{reason.name} ({reason.min_duration}+ days)") for key, reason in TEMPORARY_BAN_REASONS.items()],
         required=False,
     )
 
     is_permanently_banned = forms.BooleanField(
-        label="Забанить навечно",
+        label="Ban forever",
         required=False
     )
 
     permanent_ban_reason = forms.ChoiceField(
-        label="Причина",
+        label="Reason",
         choices=[(key, reason.name) for key, reason in PERMANENT_BAN_REASONS.items()],
         required=False,
     )
 
     is_custom_banned = forms.BooleanField(
-        label="Забанить кастомно",
+        label="Custom ban",
         required=False
     )
 
     custom_ban_days = forms.IntegerField(
-        label="Бан истечет через N дней",
+        label="Ban expires in N days",
         initial=5,
         required=False
     )
 
     custom_ban_name = forms.CharField(
-        label="Короткая причина",
+        label="Short reason",
         max_length=80,
         required=False,
     )
 
     custom_ban_reason = forms.CharField(
-        label="Развернутый комментарий и ссылки (опционально)",
+        label="Detailed comment and links (optional)",
         max_length=5000,
         required=False,
         widget=forms.Textarea(attrs={"maxlength": 5000}),
     )
 
     is_unbanned = forms.BooleanField(
-        label="Разбанить",
+        label="Unban",
         required=False
     )
 
@@ -77,8 +77,8 @@ def post_ban_action(request, user: User, **context):
             unban_user(user)
             return render(request, "godmode/message.html", {
                 **context,
-                "title": f"Юзер {user.full_name} разбанен",
-                "message": f"Снова может щитпостить",
+                "title": f"{user.full_name} unbanned",
+                "message": f"Free to shitpost again",
             })
 
         is_banned = False
@@ -110,8 +110,8 @@ def post_ban_action(request, user: User, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Юзер {user.full_name} забанен" if is_banned else "Ошибка",
-            "message": f"Ура 🎉" if is_banned else "😭 Вы забыли поставить галочку или случилась какая-то ошибка",
+            "title": f"{user.full_name} banned" if is_banned else "Error",
+            "message": f"Hooray 🎉" if is_banned else "😭 You forgot to tick the box, or something went wrong",
         })
     else:
         return render(request, "godmode/actions/user_ban.html", {

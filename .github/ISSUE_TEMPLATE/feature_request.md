@@ -1,17 +1,17 @@
 ---
-name: Фича
-title: "Фича: <короткое описание>"
-about: Предложить идею или фичу для Клуба
+name: Feature
+title: "Feature: <short description>"
+about: Suggest an idea or feature for the Club
 labels: "improvement"
 ---
 
-<!-- WARNING: Игнорирование шаблона может привести к тому, что таску закроют -->
+<!-- WARNING: Ignoring the template may get the issue closed -->
 
-## Чеклист
+## Checklist
 
-- [ ] Я считаю, что фича офигенная и принесет пользу Клубу 🎩
-- [ ] Я поискал по трекеру похожие идеи, в том числе в закрытых Issues
+- [ ] I believe this feature is awesome and will benefit the Club 🎩
+- [ ] I searched the tracker for similar ideas, including closed issues
 
-## Описание фичи
+## Feature description
 
-Опишите вашу идею или новую фичу. Нарисуйте картинку как вы себе это представляете и где.
+Describe your idea or new feature. Draw a picture of how and where you imagine it.

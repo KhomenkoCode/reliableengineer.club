@@ -2,7 +2,7 @@
     {% if hat.icon %}
         <span class="hat-icon">
             {% if "http" in hat.icon %}
-                <img src="{{ hat.icon }}" alt="Иконка шляпы {{ hat.title }}" loading="lazy" />
+                <img src="{{ hat.icon }}" alt="Icon of hat {{ hat.title }}" loading="lazy" />
             {% else %}
                 {{ hat.icon }}
             {% endif %}

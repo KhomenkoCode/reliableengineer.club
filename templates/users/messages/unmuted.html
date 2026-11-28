@@ -1,14 +1,14 @@
 {% extends "message.html" %}
 
 {% block message %}
-    <h2>🥰 Вы разбанили {{ user.full_name }}</h2>
+    <h2>🥰 You unmuted {{ user.full_name }}</h2>
 
     <p>
-        Вы снова будете видеть его посты, комменты и прочее.
+        You'll see their posts, comments and everything else again.
     </p>
 
     <p>
-        <br><a href="{% url "index" %}" class="button">Обратно на главную</a>
+        <br><a href="{% url "index" %}" class="button">Back to the main page</a>
     </p>
 
 {% endblock %}

@@ -37,24 +37,24 @@ class ModerationTelegramRenderer(TelegramRenderer):
 
 class PostModerateForm(forms.Form):
     decision = forms.ChoiceField(
-        label="Решение",
+        label="Decision",
         widget=forms.RadioSelect,
         choices=[
-            (Post.MODERATION_REJECTED, "❌ Отклонить"),
-            (Post.MODERATION_FORGIVEN, "😕 Оставить"),
-            (Post.MODERATION_APPROVED, "👍 Одобрить"),
+            (Post.MODERATION_REJECTED, "❌ Reject"),
+            (Post.MODERATION_FORGIVEN, "😕 Keep"),
+            (Post.MODERATION_APPROVED, "👍 Approve"),
         ],
     )
     reason = forms.ChoiceField(
-        label="Что нужно доработать?",
+        label="What needs work?",
         widget=forms.RadioSelect,
         choices=[],
         required=False,
     )
     text = forms.CharField(
-        label="Причина",
-        widget=forms.Textarea(attrs={"rows": 12, "placeholder": "Расскажите, как сделать пост лучше…"}),
-        help_text="Markdown: **жирный**, *курсив*, [ссылка](https://…) и блоки кода в тройных обратных кавычках.",
+        label="Reason",
+        widget=forms.Textarea(attrs={"rows": 12, "placeholder": "Explain how to make the post better…"}),
+        help_text="Markdown: **bold**, *italic*, [link](https://…) and code blocks in triple backticks.",
         max_length=3500,
         required=False,
     )
@@ -65,7 +65,7 @@ class PostModerateForm(forms.Form):
         reasons = REJECT_POST_REASONS.get(post.type) or []
         self.fields["reason"].choices = [
             *reasons,
-            (CUSTOM_REASON, "✍️ Кастомная причина"),
+            (CUSTOM_REASON, "✍️ Custom reason"),
         ]
         data = post.moderation_data or {}
         self.rejection_texts = {
@@ -174,7 +174,7 @@ class PostModerateForm(forms.Form):
         }).strip()
 
         if len(notification) > 4096:
-            raise forms.ValidationError("Сообщение слишком длинное для Telegram, сократите его")
+            raise forms.ValidationError("The message is too long for Telegram, shorten it")
 
         return text
 
@@ -185,12 +185,12 @@ class PostModerateForm(forms.Form):
             reason = cleaned_data.get("reason")
 
             if not reason and "reason" not in self.errors:
-                self.add_error("reason", "Выберите причину")
+                self.add_error("reason", "Choose a reason")
 
             moderation_text = cleaned_data.get("text")
 
             if not moderation_text and "text" not in self.errors:
-                self.add_error("text", "Напишите сообщение автору")
+                self.add_error("text", "Write a message to the author")
 
         return cleaned_data
 
@@ -236,7 +236,7 @@ def post_moderate_action(request, post: Post, **context):
             post.save()
 
         reason_label = dict(form.fields["reason"].choices)[reason]
-        message = f"👎 Пост «{post.title}» перенесен в черновики. Причина: {reason_label}"
+        message = f"👎 Post “{post.title}” moved to drafts. Reason: {reason_label}"
     else:
         if status_changed:
             post.visibility = Post.VISIBILITY_EVERYWHERE
@@ -265,11 +265,11 @@ def post_moderate_action(request, post: Post, **context):
                     async_task(notify_post_room_subscribers, post)
 
             if post.room_id and post.is_room_only:
-                message = f"😎 Пост «{post.title}» одобрен для комнаты «{post.room.title}»: {post_url}"
+                message = f"😎 Post “{post.title}” approved for the room “{post.room.title}”: {post_url}"
             else:
-                message = f"👍 Пост «{post.title}» одобрен: {post_url}"
+                message = f"👍 Post “{post.title}” approved: {post_url}"
         else:
-            message = f"😕 Пост «{post.title}» не одобрен, но оставлен на сайте: {post_url}"
+            message = f"😕 Post “{post.title}” not approved, but left on the site: {post_url}"
 
     SearchIndex.update_post_index(post)
 

@@ -6,7 +6,7 @@
         <div class="feed-post-title">
             {% if post.is_pinned %}<i class="fas fa-thumbtack"></i>{% endif %}
 
-            {% link_icon post %} &rarr; <a href="{% url "show_post" post.type post.slug %}" class="p-name post-title-link">{{ post.title | rutypography }}</a>
+            {% link_icon post %} &rarr; <a href="{% url "show_post" post.type post.slug %}" class="p-name post-title-link">{{ post.title | typography }}</a>
 
             {% if post.label %}
                 {% include "posts/widgets/label.html" with label=post.label %}
@@ -18,7 +18,7 @@
     </div>
 
     <div class="feed-post-author">
-        <a href="{% url "profile" post.author.slug %}" class="avatar"><img src="{{ post.author.get_avatar }}" alt="Аватар {{ post.author.full_name }}" loading="lazy" /></a>
+        <a href="{% url "profile" post.author.slug %}" class="avatar"><img src="{{ post.author.get_avatar }}" alt="Avatar {{ post.author.full_name }}" loading="lazy" /></a>
     </div>
 
     <div class="feed-post-votes">
@@ -50,12 +50,12 @@
         {% endif %}
 
         <a href="{% url "show_post" post.type post.slug %}?comment_order=created_at#comments" class="feed-post-comments">
-            {{ post.comment_count }} {{ post.comment_count | rupluralize:"комментарий,комментария,комментариев" }}
+            {{ post.comment_count }} {{ post.comment_count | pluralize:"comment,comments" }}
         </a>
 
         {% if post.unread_comments %}
             <a href="{% url "show_post" post.type post.slug %}?comment_order=-created_at#comments" class="feed-post-comments-unread">
-                +{{ post.unread_comments }} {{ post.unread_comments | rupluralize:"новый,новых,новых" }}
+                +{{ post.unread_comments }} {{ post.unread_comments | pluralize:"new,new" }}
             </a>
         {% endif %}
 

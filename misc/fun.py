@@ -36,8 +36,8 @@ def mass_note(request):
 
         if not users:
             raise BadRequest(
-                title="Нет таких юзеров :(",
-                message="Пожалуйста, укажите хотя бы одного существующего пользователя, кроме себя",
+                title="No such users :(",
+                message="Please specify at least one existing user other than yourself",
             )
 
         # "note" might be empty, in this case we simply remove it

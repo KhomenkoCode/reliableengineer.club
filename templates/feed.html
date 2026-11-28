@@ -31,32 +31,32 @@
         <a href="{% feed_ordering_url room label_code post_type "activity" %}"
         class="feed-ordering-item {% if ordering == "activity" %}feed-ordering-item-is-active{% endif %}"
         >
-            Фид
+            Feed
         </a>
 
         <a href="{% feed_ordering_url room label_code post_type "new" %}"
         class="feed-ordering-item {% if ordering == "new" %}feed-ordering-item-is-active{% endif %}"
         >
-            Новое
+            New
         </a>
 
         <a href="{% feed_ordering_url room label_code post_type "hot" %}"
         class="feed-ordering-item {% if ordering == "hot" %}feed-ordering-item-is-active{% endif %}"
         >
-            Обсуждаемое
+            Discussed
         </a>
 
         {% if me and me.created_at < date_month_ago %}
             <a href="{% feed_ordering_url room label_code post_type "top_month" %}"
             class="feed-ordering-item {% if ordering == "top" or ordering == "top_week" or ordering == "top_month" or ordering == "top_year" %}feed-ordering-item-is-active{% endif %}"
             >
-                Лучшее
+                Best
             </a>
         {% else %}
             <a href="{% feed_ordering_url room label_code post_type "top_year" %}"
             class="feed-ordering-item {% if ordering == "top" or ordering == "top_week" or ordering == "top_month" or ordering == "top_year" %}feed-ordering-item-is-active{% endif %}"
             >
-                Лучшее
+                Best
             </a>
         {% endif %}
 

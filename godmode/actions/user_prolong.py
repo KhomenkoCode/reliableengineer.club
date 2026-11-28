@@ -8,7 +8,7 @@ from users.models.user import User
 
 class UserProlongForm(forms.Form):
     add_membership_days = forms.IntegerField(
-        label="Добавить дней членства",
+        label="Add membership days",
         required=True
     )
 
@@ -36,13 +36,13 @@ def post_prolong_action(request, user: User, **context):
 
             send_telegram_message(
                 chat=ADMIN_CHAT,
-                text=f"🎁 <b>Юзеру {user.slug} добавили {data['add_membership_days']} дней членства</b>",
+                text=f"🎁 <b>{user.slug} got {data['add_membership_days']} more days of membership</b>",
             )
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Юзеру {user.full_name} добавили {data['add_membership_days']} дней членства",
-            "message": f"Заслужил 👍",
+            "title": f"{user.full_name} got {data['add_membership_days']} more days of membership",
+            "message": f"Well deserved 👍",
         })
     else:
         return render(request, "godmode/action.html", {

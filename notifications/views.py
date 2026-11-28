@@ -16,8 +16,8 @@ def email_confirm(request, user_id, secret):
     user.save(update_fields=["is_email_verified"])
 
     return render(request, "message.html", {
-        "title": "💌 Ваш адрес почты подтвержден",
-        "message": "Теперь туда будет приходить еженедельный журнал Клуба и другие оповещалки."
+        "title": "💌 Your email address is confirmed",
+        "message": "You'll now get the weekly Club journal and other notifications there."
     })
 
 
@@ -31,10 +31,10 @@ def email_unsubscribe(request, user_id, secret):
     user.save(update_fields=["is_email_unsubscribed", "email_digest_type"])
 
     return render(request, "message.html", {
-        "title": "🙅‍♀️ Вы отписались от всех писем Клуба",
-        "message": "Мы ценим ваше время, потому отписали вас от всего и полностью. "
-                   "Вы больше не получите от нас никаких писем. "
-                   "Если захотите подписаться заново — напишите нам в поддержку."
+        "title": "🙅‍♀️ You've unsubscribed from all Club emails",
+        "message": "We value your time, so we've unsubscribed you from everything. "
+                   "You won't get any more emails from us. "
+                   "If you want to subscribe again, contact support."
     })
 
 
@@ -52,26 +52,26 @@ def email_digest_switch(request, digest_type, user_id, secret):
 
     if digest_type == User.EMAIL_DIGEST_TYPE_DAILY:
         return render(request, "message.html", {
-            "title": "🔥 Теперь вы будете получать дейли-дайджест",
-            "message": "Офигенно. "
-                       "Теперь каждое утро вам будет приходить ваша персональная подборка всего нового в Клубе."
+            "title": "🔥 You'll now get the daily digest",
+            "message": "Awesome. "
+                       "Every morning you'll get your personal roundup of everything new in the Club."
         })
     elif digest_type == User.EMAIL_DIGEST_TYPE_WEEKLY:
         return render(request, "message.html", {
-            "title": "📅 Теперь вы получаете только еженедельный журнал",
-            "message": "Раз в неделю вам будет приходить подборка лучшего контента в Клубе за эту неделю, "
-                       "а также важные новости, вроде изменения правил. "
-                       "Это удобно, качественно и не отнимает ваше время."
+            "title": "📅 You'll now get only the weekly journal",
+            "message": "Once a week you'll get a roundup of the week's best Club content, "
+                       "plus important news, like rule changes. "
+                       "It's convenient, high quality and doesn't eat your time."
         })
     elif digest_type == User.EMAIL_DIGEST_TYPE_NOPE:
         return render(request, "message.html", {
-            "title": "🙅‍♀️ Вы отписались от рассылок Клуба",
-            "message": "Мы ценим ваше время, потому отписали вас от наших рассылок контента. "
-                       "Можете следить за новыми постами в телеграме или через бота."
+            "title": "🙅‍♀️ You've unsubscribed from Club newsletters",
+            "message": "We value your time, so we've unsubscribed you from our content newsletters. "
+                       "You can follow new posts on Telegram or through the bot."
         })
     else:
         return render(request, "message.html", {
-            "title": "👍 Данные подписки изменены",
+            "title": "👍 Subscription settings updated",
             "message": ""
         })
 

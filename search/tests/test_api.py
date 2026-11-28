@@ -82,7 +82,7 @@ class TestSearchJson(TestCase):
             type=Post.TYPE_POST,
             slug="search_json_post",
             title="ZXQSEARCHTOKEN post title",
-            text="Текст поста для search json",
+            text="Post text for search json",
             author=self.author,
             moderation_status=Post.MODERATION_APPROVED,
             visibility=Post.VISIBILITY_EVERYWHERE,
@@ -94,7 +94,7 @@ class TestSearchJson(TestCase):
             type=Post.TYPE_INTRO,
             slug="search_json_intro",
             title="ZXQSEARCHTOKEN intro",
-            text="Интро не должно попадать в поиск по постам",
+            text="An intro must not show up in post search",
             author=self.author,
             moderation_status=Post.MODERATION_APPROVED,
             visibility=Post.VISIBILITY_EVERYWHERE,
@@ -125,7 +125,7 @@ class TestSearchJson(TestCase):
     def test_search_json_rejects_empty_query(self):
         response = self.client.get("/search.json")
         self.assertEqual(response.status_code, 400)
-        self.assertEqual(response.json()["error"]["title"], "Пустой запрос")
+        self.assertEqual(response.json()["error"]["title"], "Empty query")
 
     def test_search_json_returns_posts_comments_and_users(self):
         response = self.client.get("/search.json", data={"q": "ZXQSEARCHTOKEN"})

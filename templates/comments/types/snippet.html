@@ -3,7 +3,7 @@
 <div class="comment comment-layout-normal {% if comment.is_pinned %}comment-is-pinned{% endif %}">
     <div class="comment-side">
         <a class="avatar comment-side-avatar" href="{% url "profile" comment.author.slug %}">
-            <img src="{{ comment.author.get_avatar }}" alt="Аватар {{ comment.author.full_name }}" loading="lazy" />
+            <img src="{{ comment.author.get_avatar }}" alt="Avatar {{ comment.author.full_name }}" loading="lazy" />
         </a>
     </div>
     <div class="comment-header">
@@ -17,7 +17,7 @@
                 >
                     {{ comment.author.full_name }}
                 </a>
-                на пост <a href="{% url "show_post" comment.post.type comment.post.slug %}#comment-{{ comment.id }}" class="comment-header-post">{{ comment.post.title }}</a>
+                on the post <a href="{% url "show_post" comment.post.type comment.post.slug %}#comment-{{ comment.id }}" class="comment-header-post">{{ comment.post.title }}</a>
             </span>
 
             <a class="comment-header-date" href="{% url "show_post" comment.post.type comment.post.slug %}#comment-{{ comment.id }}">

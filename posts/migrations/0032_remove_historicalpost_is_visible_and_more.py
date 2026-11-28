@@ -17,12 +17,12 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='post',
             name='moderation_status',
-            field=models.CharField(choices=[('pending', '🕓 Пост на модерации'), ('approved', '👍 Хороший пост'), ('forgiven', '☹️ Пост не одобрен, но оставлен на сайте'), ('rejected', '❌ Пост отклонен модератором')], default='pending', max_length=12),
+            field=models.CharField(choices=[('pending', '🕓 Pending moderation'), ('approved', '👍 Good post'), ('forgiven', '☹️ Not approved, but left on the site'), ('rejected', '❌ Rejected by a moderator')], default='pending', max_length=12),
         ),
         migrations.AddField(
             model_name='post',
             name='visibility',
-            field=models.CharField(choices=[('draft', 'Черновик'), ('link_only', 'Только по ссылке'), ('everywhere', 'Виден везде')], db_index=True, default='draft', max_length=16),
+            field=models.CharField(choices=[('draft', 'Draft'), ('link_only', 'Link only'), ('everywhere', 'Visible everywhere')], db_index=True, default='draft', max_length=16),
         ),
         migrations.AddField(
             model_name='post',

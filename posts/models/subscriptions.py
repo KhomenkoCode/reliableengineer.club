@@ -10,8 +10,8 @@ class PostSubscription(models.Model):
     TYPE_ALL_COMMENTS = "all"
     TYPE_TOP_LEVEL_ONLY = "top"
     TYPES = [
-        (TYPE_ALL_COMMENTS, "Все комментарии"),
-        (TYPE_TOP_LEVEL_ONLY, "Только комментарии первого уровня"),
+        (TYPE_ALL_COMMENTS, "All comments"),
+        (TYPE_TOP_LEVEL_ONLY, "Top-level comments only"),
     ]
 
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False)

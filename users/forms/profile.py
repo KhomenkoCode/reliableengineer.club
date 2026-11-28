@@ -9,57 +9,57 @@ from common.forms import ImageUploadField
 
 class ProfileEditForm(ModelForm):
     avatar = ImageUploadField(
-        label="Аватар",
+        label="Avatar",
         required=False,
         resize=(512, 512),
         convert_to="jpg",
     )
     city = forms.CharField(
-        label="город",
+        label="City",
         required=True,
         max_length=120
     )
     country = forms.ChoiceField(
-        label="Страна",
+        label="Country",
         choices=COUNTRIES,
         required=True
     )
     latitude = forms.FloatField(
-        label="Широта",
+        label="Latitude",
         required=True,
     )
     longitude = forms.FloatField(
-        label="Долгота",
+        label="Longitude",
         required=True,
     )
     geo = forms.JSONField(
         required=False
     )
     bio = forms.CharField(
-        label="Ссылочки на себя и всякое такое",
+        label="Links about you and so on",
         required=True,
         max_length=1024,
         widget=forms.Textarea(attrs={"maxlength": 1024}),
     )
     company = forms.CharField(
-        label="Компания",
+        label="Company",
         required=True,
         max_length=128
     )
     position = forms.CharField(
-        label="Должность или что вы делаете",
+        label="Position or what you do",
         required=True,
         max_length=128
     )
     profile_publicity_level = forms.ChoiceField(
-        label="Уровень публичности профиля",
+        label="Profile visibility level",
         choices=User.PUBLICITY_LEVELS,
         initial=User.PUBLICITY_LEVEL_NORMAL,
         widget=forms.RadioSelect(),
         required=False,
     )
     referer = forms.CharField(
-        label="Кто рассказал вам про Клуб?",
+        label="Who told you about the Club?",
         required=False,
         max_length=128,
     )
@@ -110,7 +110,7 @@ class ProfileEditForm(ModelForm):
 
 class NotificationsEditForm(ModelForm):
     email_digest_type = forms.ChoiceField(
-        label="Тип email-дайджеста",
+        label="Email digest type",
         required=True,
         choices=User.EMAIL_DIGEST_TYPES,
         initial=User.EMAIL_DIGEST_TYPE_WEEKLY,

@@ -45,14 +45,14 @@ def comment_tree(comments):
 def render_comment(context, comment):
     if comment.is_deleted:
         if comment.deleted_by == comment.author_id:
-            by_who = " его автором"
+            by_who = " by its author"
         elif comment.deleted_by == comment.post.author_id:
-            by_who = " автором поста"
+            by_who = " by the post author"
         else:
-            by_who = " модератором"
+            by_who = " by a moderator"
 
         return mark_safe(
-            f"""<p class="comment-text-deleted">😱 Комментарий удален{by_who}...</p>"""
+            f"""<p class="comment-text-deleted">😱 Comment deleted{by_who}...</p>"""
         )
 
     if not comment.html or settings.DEBUG:

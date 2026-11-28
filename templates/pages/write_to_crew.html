@@ -33,7 +33,7 @@
 
                 {% if crew.reasons %}
                     <div class="form-row">
-                        <label for="crew-reason">Причина:</label>
+                        <label for="crew-reason">Reason:</label>
                         <select name="reason" id="crew-reason">
                             {% for reason in crew.reasons %}
                                 <option value="{{ reason.text }}" {% if reason.code == default_reason %}selected{% endif %}>{{ reason.text }}</option>
@@ -43,11 +43,11 @@
                 {% endif %}
 
                 <div class="form-row">
-                    <label for="crew-reason">Ваше сообщение:</label>
+                    <label for="crew-reason">Your message:</label>
                     <textarea name="text"></textarea>
                 </div>
 
-                <button type="submit" class="button button-big">Отправить сообщение</button>
+                <button type="submit" class="button button-big">Send message</button>
             </div>
         </form>
     </div>

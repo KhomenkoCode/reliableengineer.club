@@ -2,17 +2,17 @@
 {% load static %}
 
 {% block title %}
-    Активные сессии — {{ block.super }}
+    Active sessions — {{ block.super }}
 {% endblock %}
 
 {% block content %}
     <div class="content user-edit">
-        <div class="form-title">🧑‍💻<br>Активные сессии</div>
+        <div class="form-title">🧑‍💻<br>Active sessions</div>
 
         <div class="block-description block-description-center">
             <p>
-                Здесь все устройства, с которых вы входили в Клуб.
-                Если видите незнакомый вход — завершите сессию.
+                Here are all the devices you've logged in to the Club from.
+                If you see an unfamiliar login, end that session.
             </p>
         </div>
 
@@ -20,25 +20,25 @@
             {% for session in sessions %}
                 <div class="block sessions-list-item{% if session.is_current %} sessions-list-item-current{% endif %}">
                     <strong class="sessions-list-item-ip">
-                        {{ session.ipaddress|default:"IP неизвестен" }}{% if session.is_current %} (это устройство){% endif %}
+                        {{ session.ipaddress|default:"unknown IP" }}{% if session.is_current %} (this device){% endif %}
                     </strong>
                     <span class="sessions-list-item-browser">
                         <i class="fas fa-globe"></i>
-                        {{ session.browser|default:"браузер неизвестен" }}
+                        {{ session.browser|default:"unknown browser" }}
                     </span>
                     <span class="sessions-list-item-time">
                         {{ session.created_at|date:"j E Y, H:i" }}
                     </span>
                     <form class="sessions-list-item-action" action="{% url "deactivate_session" user.slug session.id %}" method="post">
                         {% csrf_token %}
-                        <button type="submit" class="button button-small button-red" title="Завершить сессию" onclick="return confirm('Завершить эту сессию?')">
+                        <button type="submit" class="button button-small button-red" title="End session" onclick="return confirm('End this session?')">
                             <i class="fas fa-trash"></i>
                         </button>
                     </form>
                 </div>
             {% empty %}
                 <div class="block sessions-list-placeholder">
-                    Нет сохранённых сессий.
+                    No saved sessions.
                 </div>
             {% endfor %}
         </div>
@@ -46,8 +46,8 @@
         {% if sessions|length > 1 %}
             <form class="sessions-list-actions" action="{% url "deactivate_other_sessions" user.slug %}" method="post">
                 {% csrf_token %}
-                <button type="submit" class="button button-red" onclick="return confirm('Завершить все сессии, кроме этой? На остальных девайсах вас разлогинит из Клуба.')">
-                    😵 Завершить все, кроме текущей
+                <button type="submit" class="button button-red" onclick="return confirm('End all sessions except this one? You'll be logged out of the Club on your other devices.')">
+                    😵 End all except the current one
                 </button>
             </form>
         {% endif %}

@@ -56,14 +56,14 @@ async def llm_response(update: Update, context: CallbackContext) -> None:
 
     if not user.is_active_member:
         await update.message.reply_text(
-            "🙈 Я отвечаю только чувакам с активной подпиской в Клубе. Иди продлевай! https://reliableengineer.club/user/me/",
+            "🙈 I only answer folks with an active Club membership. https://reliableengineer.club/user/me/",
             link_preview_options=LinkPreviewOptions(is_disabled=True)
         )
         return None
 
     if await asyncio.to_thread(is_rate_limited, str(user.id)):
         if await asyncio.to_thread(can_notify_ai_limit, str(user.id)):
-            await update.message.reply_text("Чот я устал отвечать на вопросы... давай потом")
+            await update.message.reply_text("I'm tired of answering questions... let's do this later")
         return None
 
     await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="typing")
@@ -77,7 +77,7 @@ async def llm_response(update: Update, context: CallbackContext) -> None:
             user_name=f"{user.full_name} ({user.slug})",
         )
     except Exception:
-        await update.message.reply_text("Что-то сломалось, попробуй ещё раз позже 🤷")
+        await update.message.reply_text("Something broke, try again later 🤷")
         return None
 
     if answer:

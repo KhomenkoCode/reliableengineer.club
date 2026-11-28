@@ -1,27 +1,27 @@
 {% extends "message.html" %}
 
 {% block message %}
-    <h2>😕 Ваш профиль не прошел модерацию</h2>
+    <h2>😕 Your profile didn't pass moderation</h2>
 
     <p>
-        Мы хотели познакомиться, но пока у нас это не получилось.
-        Личные связи — одна из основ нашего коммьюнити.
-        Точная причина упадёт вам на почту, но вот популярные причины почему модераторы оказывают:
+        We wanted to get acquainted, but it hasn't worked out yet.
+        Personal connections are one of the foundations of our community.
+        The exact reason will arrive in your email, but here are the common reasons moderators reject profiles:
     </p>
 
     <ul>
-        <li>📝 Слишком короткое #intro. Допишите еще хотя бы пару абзацев, расскажите побольше о себе. Для примера посмотрите чужие интро, там есть ссылочки. <a href="https://reliableengineer.club/docs/about/#rules">Наши правила</a> запрещают анонимность в Клубе и это работает.</li>
-        <li>🌏 Нет контактов для связи или ссылочек на соцсети. Люди ведь должны знать как вам написать.</li>
-        <li>🤔 Много незаполненных полей. Профиль без фамилии или места работы вряд ли пройдет модерацию.</li>
-        <li>🙅‍♀️ Наличие фраз типа «не скажу», «не люблю писать о себе», «потом заполню». Потом так потом, мы не торопимся :)</li>
-        <li>💨 Душность или желание поскорее проскочить модерацию.</li>
+        <li>📝 The #intro is too short. Add at least a couple more paragraphs and tell us more about yourself. Look at other people's intros for examples, there are links. <a href="https://reliableengineer.club/docs/about/#rules">Our rules</a> forbid anonymity in the Club, and it works.</li>
+        <li>🌏 No contacts or links to social networks. People need to know how to reach you.</li>
+        <li>🤔 Many empty fields. A profile without a last name or workplace is unlikely to pass moderation.</li>
+        <li>🙅‍♀️ Phrases like “won't say”, “I don't like writing about myself”, “I'll fill it in later”. Later it is, we're not in a hurry :)</li>
+        <li>💨 Being a bore or trying to rush through moderation.</li>
     </ul>
 
     <p>
-        <br><a href="{% url "intro" %}" class="button">Хорошо, сейчас всё исправлю</a>
+        <br><a href="{% url "intro" %}" class="button">OK, I'll fix everything now</a>
     </p>
 
     <p>
-        Всё еще не понимаете почему вас не пускают? <a href="{% url "show_post" "docs" "contact" %}">Пишите на почту</a>!
+        Still don't understand why you're not let in? <a href="{% url "show_post" "docs" "contact" %}">Email us</a>!
     </p>
 {% endblock %}

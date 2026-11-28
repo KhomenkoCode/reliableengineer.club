@@ -1,6 +1,6 @@
 HATS = {
     "team": {
-        "title": "Команда Клуба",
+        "title": "Club Team",
         "icon": "✖",
         "color": "#000000"
     }

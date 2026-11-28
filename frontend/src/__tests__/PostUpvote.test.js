@@ -40,15 +40,15 @@ describe("PostUpvote", () => {
     });
     it("renders and updates the checkbox variant", async () => {
         ClubApi.post.mockResolvedValue({ post: { upvotes: 43 }, is_voted: true });
-        view = render(PostUpvote, { initialUpvotes: 42, variant: "checkbox", caption: "Мне тоже интересно!" });
-        expect(view.container.textContent).toContain("Мне тоже интересно!");
+        view = render(PostUpvote, { initialUpvotes: 42, variant: "checkbox", caption: "I'm interested too!" });
+        expect(view.container.textContent).toContain("I'm interested too!");
         expect(view.container.textContent).not.toContain("42");
         expect(view.container.querySelector(".far.fa-square")).not.toBeNull();
         await act(async () => view.container.querySelector("a").click());
         expect(view.container.querySelector(".fas.fa-check-square")).not.toBeNull();
     });
     it("renders a disabled checkbox as checked without a caption", () => {
-        view = render(PostUpvote, { variant: "checkbox", caption: "Мне тоже интересно!", isDisabled: true });
+        view = render(PostUpvote, { variant: "checkbox", caption: "I'm interested too!", isDisabled: true });
         expect(view.container.querySelector(".fas.fa-check-square")).not.toBeNull();
         expect(view.container.querySelector(".upvote-checkbox-caption")).toBeNull();
     });

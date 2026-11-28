@@ -13,6 +13,6 @@ class Migration(migrations.Migration):
         migrations.RunSQL("""
             INSERT INTO "badges"("code","created_at","title","description","price_days","is_visible")
             VALUES
-            ('thanks','2025-02-16 11:37:53.514167+02','Спасибо!','',30,TRUE);
+            ('thanks','2025-02-16 11:37:53.514167+02','Thank you!','',30,TRUE);
         """)
     ]

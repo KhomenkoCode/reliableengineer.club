@@ -2,37 +2,37 @@
 
 {% block title %}
     {% if mode == "create" %}
-        Новый батл — {{ block.super }}
+        New battle — {{ block.super }}
     {% else %}
-        Редактируем батл — {{ block.super }}
+        Editing battle — {{ block.super }}
     {% endif %}
 {% endblock %}
 
 {% block content %}
     <div class="content compose">
         {% if mode == "create" %}
-            <div class="content-header">Новый батл</div>
+            <div class="content-header">New battle</div>
         {% else %}
-            <div class="content-header">Редактируем батл</div>
+            <div class="content-header">Editing battle</div>
         {% endif %}
 
         {% if mode == "create" or form.instance.visibility == "draft" %}
             <div class="content-description content-description-left">
                 <p>
-                    🤜🤛 <strong>Батл — это схватка двух крайностей.</strong> Его цель — собрать аргументы обеих сторон чтобы потом составить свою картину мира.
+                    🤜🤛 <strong>A battle is a clash of two extremes.</strong> Its goal is to collect arguments from both sides so people can form their own view.
                 </p>
 
                 <p>
-                    🤔 <strong>Хорошо продумайте названия сторон.</strong> Четко определите дихотомию и напишите введение от себя, чтобы задать тон дискуссии.
+                    🤔 <strong>Think carefully about the side names.</strong> Define the dichotomy clearly and write an introduction to set the tone of the discussion.
                 </p>
 
                 <p>
-                    🚨 <strong>В батлах ужесточена модерация.</strong>
-                    Мусорных батлов стало слишком много. Модераторы теперь пропускают только действительно интересные батлы с понятными правилами.
+                    🚨 <strong>Battles have stricter moderation.</strong>
+                    There were too many junk battles. Moderators now only approve truly interesting battles with clear rules.
                 </p>
 
                 <p>
-                    ❌ <strong>Батлы с частицей «не» в названии удаляются в 99% случаев</strong>. Для тем «делать или НЕ делать» лучше <a href="{% url "compose_type" "question" %}">задать вопрос</a>.
+                    ❌ <strong>Battles with “not” in a side's name are deleted 99% of the time</strong>. For “do it or DON'T” topics, it's better to <a href="{% url "compose_type" "question" %}">ask a question</a>.
                 </p>
             </div>
         {% endif %}
@@ -42,7 +42,7 @@
                 {% csrf_token %}
 
                 <div class="form-row">
-                    <label for="{{ form.side_a.id_for_label }}" class="form-label">Стороны батла</label>
+                    <label for="{{ form.side_a.id_for_label }}" class="form-label">Battle sides</label>
                     <div class="form-row-center">
                         {{ form.side_a }} <span class="compose-vs">vs</span> {{ form.side_b }}
                     </div>
@@ -54,7 +54,7 @@
                     <label for="{{ form.text.id_for_label }}" class="form-label">{{ form.text.label }}</label>
                     {{ form.text }}
                     {% if form.text.errors %}<span class="compose-form-errors">{{ form.text.errors }}</span>{% endif %}
-                    <span class="form-row-help form-row-help-wide">Можно использовать <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a></span>
+                    <span class="form-row-help form-row-help-wide">You can use <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a></span>
                 </div>
 
                 {% include "posts/compose/elements/post_settings.html" %}

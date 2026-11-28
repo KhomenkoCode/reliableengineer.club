@@ -2,7 +2,7 @@
 <nav class="menu menu-full">
     <div class="menu-logo">
         <button type="button" class="menu-burger show-on-iphone" id="mobile-menu-toggle"
-                title="Меню">
+                title="Menu">
             ≡
         </button>
 
@@ -12,7 +12,7 @@
 
         {% if me and me.is_member %}
             <button type="button" class="menu-button menu-button-search" id="mobile-search-toggle"
-                    title="Поиск">
+                    title="Search">
                 <i class="fas fa-search" aria-hidden="true"></i>
             </button>
         {% endif %}
@@ -20,7 +20,7 @@
 
     {% if me and me.is_member %}
         <form action="{% url "search" %}" class="menu-search" id="menu-search">
-            <input type="text" name="q" minlength="3" maxlength="200" class="menu-search-input" id="menu-search-input" value="{{ query|default:'' }}" placeholder="Поиск" enterkeyhint="search">
+            <input type="text" name="q" minlength="3" maxlength="200" class="menu-search-input" id="menu-search-input" value="{{ query|default:'' }}" placeholder="Search" enterkeyhint="search">
             {% if type %}<input type="hidden" name="type" value="{{ type }}">{% endif %}
             {% if ordering %}<input type="hidden" name="ordering" value="{{ ordering }}">{% endif %}
             <label for="menu-search-input" class="menu-search-label {% if query %}menu-search-label-is-active{% endif %}" id="menu-search-label"><i class="fas fa-search"></i></label>
@@ -33,7 +33,7 @@
             {% if me.is_member %}
                 <a href="{% url "compose" %}" class="button menu-button menu-button-compose">
                     <i class="fas fa-pen"></i>
-                    <span class="menu-button-compose-text">Пиши</span>
+                    <span class="menu-button-compose-text">Write</span>
                 </a>
 
                 <a href="{% url "bookmarks" %}" class="menu-button menu-button-bookmark">
@@ -48,8 +48,8 @@
     {% endif %}
 
     {% if me %}
-        <a href="{% url "profile" me.slug %}" class="avatar menu-avatar"><img src="{{ me.get_avatar }}" alt="Аватар {{ me.full_name }}"></a>
+        <a href="{% url "profile" me.slug %}" class="avatar menu-avatar"><img src="{{ me.get_avatar }}" alt="Avatar {{ me.full_name }}"></a>
     {% else %}
-        <a href="{% url "login" %}?goto={{ settings.APP_HOST }}{{ request.path }}" class="avatar menu-avatar"><img src="{% static "images/test/avatar.png"%}" alt="Аватар"></a>
+        <a href="{% url "login" %}?goto={{ settings.APP_HOST }}{{ request.path }}" class="avatar menu-avatar"><img src="{% static "images/test/avatar.png"%}" alt="Avatar"></a>
     {% endif %}
 </nav>

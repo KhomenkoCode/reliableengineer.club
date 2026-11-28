@@ -8,19 +8,19 @@ from posts.models.post import Post
 
 class PostPinForm(forms.Form):
     add_pin = forms.BooleanField(
-        label="Запинить пост",
+        label="Pin post",
         initial=True,
         required=False
     )
 
     pin_days = forms.IntegerField(
-        label="На сколько дней пин?",
+        label="Pin for how many days?",
         initial=1,
         required=False
     )
 
     remove_pin = forms.BooleanField(
-        label="Отпинить обратно",
+        label="Unpin",
         required=False
     )
 
@@ -50,8 +50,8 @@ def post_pin_action(request, post: Post, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Пост «{post.title}» запинен",
-            "message": f"Он будет висеть наверху главной {data['pin_days']} дней",
+            "title": f"Post “{post.title}” pinned",
+            "message": f"It will stay at the top of the main page for {data['pin_days']} days",
         })
     else:
         return render(request, "godmode/action.html", {

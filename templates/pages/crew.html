@@ -4,11 +4,11 @@
 {% load text_filters %}
 
 {% block title %}
-    Команда Клуба — {{ block.super }}
+    Club Team — {{ block.super }}
 {% endblock %}
 
 {% block og_tags %}
-    <meta property="og:title" content="Команда Клуба — {{ settings.APP_NAME }}">
+    <meta property="og:title" content="Club Team — {{ settings.APP_NAME }}">
     <meta property="og:site_name" content="{{ settings.APP_NAME }}">
     <meta property="og:url" content="{{ settings.APP_HOST }}">
     <meta property="og:type" content="website" />
@@ -16,28 +16,28 @@
     <meta property="og:image" content="{% static "images/share.png" %}">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Команда Клуба — {{ settings.APP_NAME }}">
+    <meta name="twitter:title" content="Club Team — {{ settings.APP_NAME }}">
     <meta name="twitter:description" content="">
     <meta name="twitter:image" content="{% static "images/share.png" %}">
 {% endblock %}
 
 {% block content %}
     <div class="crew">
-        <div class="stats-title">🕹️<br>Команда Клуба</div>
+        <div class="stats-title">🕹️<br>Club Team</div>
 
-        <div class="stats-header" id="moderators"><a href="#moderators" style="text-decoration: none;">🌚 Модераторы</a></div>
+        <div class="stats-header" id="moderators"><a href="#moderators" style="text-decoration: none;">🌚 Moderators</a></div>
 
         <div class="stats-description">
             <p>
-                Модераторы отвечают за качество контента и людей внутри Клуба. Они модерируют интры, посты, комментарии на сайте. Они видят все жалобы и выдают баны тем, кто нарушает правила или неуважительно общается.
+                Moderators look after the quality of content and people in the Club. They moderate intros, posts and comments on the site. They see all reports and ban those who break the rules or are disrespectful.
             </p>
 
             <p>
-                Модераторов можно призвать в комментах под любым постом (даже в черновиках!), пинганув мета-аккаунт <a href="/user/moderator/"><strong>@moderator</strong></a>. Либо им можно написать на почту.
+                You can summon the moderators in the comments of any post (even drafts!) by pinging the meta account <a href="/user/moderator/"><strong>@moderator</strong></a>. Or email them.
             </p>
 
             <p>
-                <a href="mailto:moderator@reliableengineer.club" class="button">Написать модераторам</a>
+                <a href="mailto:moderator@reliableengineer.club" class="button">Write to the moderators</a>
             </p>
         </div>
 
@@ -47,31 +47,31 @@
             {% endfor %}
         </div>
 
-        <div class="stats-header" id="parliament"><a href="#parliament" style="text-decoration: none;">🏛 Парламент</a></div>
+        <div class="stats-header" id="parliament"><a href="#parliament" style="text-decoration: none;">🏛 Parliament</a></div>
 
         <div class="stats-description">
             <p>
-                Парламент организует и поддерживает активности внутри Клуба, выдаёт ачивки, собирает фидбек и новые идеи по развитию Клуба.
+                The Parliament organizes and supports activities in the Club, gives out achievements, and collects feedback and new ideas for developing the Club.
             </p>
 
             <p>
-                В Парламент можно обратиться если вы организуете какой-то движ внутри Клуба и они вам помогут с его продвижением и пушем по всем нужным каналам. Либо просто за советом.
+                Contact the Parliament if you're organizing something in the Club, and they'll help promote it through all the right channels. Or just ask for advice.
             </p>
 
             <p>
-                Также Парламент всегда рад выслушать ваши идеи или пожелания по поводу развития Клуба — они обсудят её на ежемесячном созвоне и примут решение.
+                The Parliament is also always happy to hear your ideas or wishes for the Club; they'll discuss them on their monthly call and decide.
             </p>
 
             <p>
-                В Парламент можно вступить если вы тоже хотите что-то организовывать или помогать внутри Клуба. Напишите нам по кнопочке ниже.
+                You can join the Parliament if you also want to organize things or help out in the Club. Write to us with the button below.
             </p>
 
             <p>
-                <a href="{% url "write_to_crew" "parliament" %}?reason=other" class="button">Написать в Парламент</a>
+                <a href="{% url "write_to_crew" "parliament" %}?reason=other" class="button">Write to the Parliament</a>
 
-                <a href="{% url "write_to_crew" "parliament" %}?reason=achievement" class="button">Хотим ачивку</a>
+                <a href="{% url "write_to_crew" "parliament" %}?reason=achievement" class="button">We want an achievement</a>
 
-                <a href="{% url "write_to_crew" "parliament" %}?reason=idea" class="button">Предложить идею</a>
+                <a href="{% url "write_to_crew" "parliament" %}?reason=idea" class="button">Suggest an idea</a>
             </p>
         </div>
 
@@ -81,27 +81,27 @@
             {% endfor %}
         </div>
 
-        <div class="stats-header" id="vibes"><a href="#vibes" style="text-decoration: none;">✨ Министерство Вайбов ✨</a></div>
+        <div class="stats-header" id="vibes"><a href="#vibes" style="text-decoration: none;">✨ Ministry of Vibes ✨</a></div>
 
         <div class="stats-description">
             <p>
-                Совет активных членов Клуба, ответственных за сохранение и поддержание правильного вайба во всех уголках Клуба.
+                A council of active members responsible for keeping the right vibe in every corner of the Club.
             </p>
 
             <p>
-                Они помогают Парламенту и Модераторам наблюдать что происходит вокруг. Ну и вайбят, конечно!
+                They help the Parliament and Moderators keep an eye on what's going on. And vibe, of course!
             </p>
 
             <p>
-                В Министерство Вайбов можно вступить, если вас пригласит кто-то из активных его членов.
+                You can join the Ministry of Vibes if one of its active members invites you.
             </p>
 
             <p>
-                <a href="{% url "write_to_crew" "vibes" %}?reason=vibe" class="button">Поделиться вайбом</a>
+                <a href="{% url "write_to_crew" "vibes" %}?reason=vibe" class="button">Share a vibe</a>
 
-                <a href="{% url "write_to_crew" "vibes" %}?reason=novibe" class="button">Кто-то не вайбит</a>
+                <a href="{% url "write_to_crew" "vibes" %}?reason=novibe" class="button">Someone's killing the vibe</a>
 
-                <a href="{% url "write_to_crew" "vibes" %}?reason=other" class="button">Передать привет</a>
+                <a href="{% url "write_to_crew" "vibes" %}?reason=other" class="button">Say hi</a>
             </p>
         </div>
 
@@ -111,15 +111,15 @@
             {% endfor %}
         </div>
 
-        <div class="stats-header" id="events"><a href="#events" style="text-decoration: none;">🔥 Орги оффлайн-ивентов</a></div>
+        <div class="stats-header" id="events"><a href="#events" style="text-decoration: none;">🔥 Offline event organizers</a></div>
 
         <div class="stats-description">
             <p>
-                Команда организаторов оффлайновых Вастрик Ивентов. Они отвечают за Кэмпы, Флоты, Бёрны и прочие большие клубные события в оффлайне.
-                Им можно закидывать свои идеи по поводу новых форматов или активностей для следующих мероприятий.
+                The team behind the Club's offline events. They run the Camps, Fleets, Burns and other big offline Club events.
+                Send them your ideas for new formats or activities for upcoming events.
             </p>
             <p>
-                <a href="{% url "write_to_crew" "events" %}" class="button">Написать оргам ивентов</a>
+                <a href="{% url "write_to_crew" "events" %}" class="button">Write to the event organizers</a>
             </p>
         </div>
 

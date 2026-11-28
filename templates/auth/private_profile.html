@@ -3,21 +3,21 @@
 {% load posts %}
 
 {% block title %}
-    Кто тут? — {{ block.super }}
+    Who's there? — {{ block.super }}
 {% endblock %}
 
 
 {% block content %}
     <div class="block access-denied">
-        <h2>🥷 Это приватный профиль</h2>
+        <h2>🥷 This is a private profile</h2>
 
         <p>
-            Его автор не разрешил показывать его в большой интернет. Профиль доступен только пользователям Клуба.
+            Its owner hasn't allowed it to be shown on the open internet. The profile is only available to Club members.
         </p>
 
         <p>
             <br>
-            <a href="{% url "login" %}?goto={{ settings.APP_HOST }}{{ request.path }}" class="button">Войти</a>&nbsp;&nbsp;или&nbsp;&nbsp;<a href="{% url "join" %}" class="button">Вступить в Клуб</a>
+            <a href="{% url "login" %}?goto={{ settings.APP_HOST }}{{ request.path }}" class="button">Log in</a>&nbsp;&nbsp;or&nbsp;&nbsp;<a href="{% url "join" %}" class="button">Join the Club</a>
         </p>
     </div>
 {% endblock %}

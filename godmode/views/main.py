@@ -30,9 +30,9 @@ def godmode_list_model(request, model_name):
     if not admin_model.has_list_access(request.me):
         return render(request, "godmode/message.html", {
             "admin": ADMIN,
-            "title": "🥲 Вам сюда нельзя",
-            "message": f"У вас нет прав для просмотра раздела «{admin_model.title}», "
-                       f"это могут делать только админы с ролями: {', '.join(admin_model.list_roles)}.",
+            "title": "🥲 You're not allowed here",
+            "message": f"You don't have permission to view the “{admin_model.title}” section; "
+                       f"only admins with these roles can: {', '.join(admin_model.list_roles)}.",
         })
 
     # Get pagination parameters
@@ -100,9 +100,9 @@ def godmode_edit_model(request, model_name, item_id):
     if not admin_model.has_edit_access(request.me):
         return render(request, "godmode/message.html", {
             "admin": ADMIN,
-            "title": "🥲 Вам сюда нельзя",
-            "message": f"У вас нет прав для редактирования записей таблицы «{admin_model.title}», "
-                       f"это могут делать только админы с ролями: {', '.join(admin_model.edit_roles)}.",
+            "title": "🥲 You're not allowed here",
+            "message": f"You don't have permission to edit records in the “{admin_model.title}” table; "
+                       f"only admins with these roles can: {', '.join(admin_model.edit_roles)}.",
         })
 
     # Get the model instance
@@ -135,9 +135,9 @@ def godmode_edit_model(request, model_name, item_id):
 def godmode_delete_model(request, model_name, item_id):
     if request.method != "POST":
         return render(request, "godmode/confirm.html", {
-            "title": f"Удалить {model_name}: {item_id}?",
-            "message": "Это действие необратимо",
-            "button": "Да, удаляем"
+            "title": f"Delete {model_name}: {item_id}?",
+            "message": "This can't be undone",
+            "button": "Yes, delete"
         })
 
     if not ADMIN.has_access(request.me):
@@ -150,9 +150,9 @@ def godmode_delete_model(request, model_name, item_id):
     if not admin_model.has_delete_access(request.me):
         return render(request, "godmode/message.html", {
             "admin": ADMIN,
-            "title": "🥲 Вам сюда нельзя",
-            "message": f"У вас нет прав для удаления записей из таблицы «{admin_model.title}», "
-                       f"это могут делать только админы с ролями: {', '.join(admin_model.delete_roles)}.",
+            "title": "🥲 You're not allowed here",
+            "message": f"You don't have permission to delete records from the “{admin_model.title}” table; "
+                       f"only admins with these roles can: {', '.join(admin_model.delete_roles)}.",
         })
 
     # Get the primary key field name dynamically
@@ -180,9 +180,9 @@ def godmode_create_model(request, model_name):
     if not admin_model.has_create_access(request.me):
         return render(request, "godmode/message.html", {
             "admin": ADMIN,
-            "title": "🥲 Вам сюда нельзя",
-            "message": f"У вас нет прав для создания записей в таблице «{admin_model.title}», "
-                       f"это могут делать только админы с ролями: {', '.join(admin_model.create_roles)}.",
+            "title": "🥲 You're not allowed here",
+            "message": f"You don't have permission to create records in the “{admin_model.title}” table; "
+                       f"only admins with these roles can: {', '.join(admin_model.create_roles)}.",
         })
 
     # Create a dynamic form for the model
@@ -215,16 +215,16 @@ def godmode_show_page(request, page_name):
     if not admin_page.has_access(request.me):
         return render(request, "godmode/message.html", {
             "admin": ADMIN,
-            "title": "🥲 Вам сюда нельзя",
-            "message": f"У вас нет прав для просмотра страницы «{admin_page.title}», "
-                       f"это могут делать только админы с ролями: {', '.join(admin_page.access_roles)}.",
+            "title": "🥲 You're not allowed here",
+            "message": f"You don't have permission to view the “{admin_page.title}” page; "
+                       f"only admins with these roles can: {', '.join(admin_page.access_roles)}.",
         })
 
     if not admin_page.view:
         return render(request, "godmode/message.html", {
             "admin": ADMIN,
-            "title": "🥲 Страницу еще не напрограммировали",
-            "message": f"Вам нужно объявить view у страницы и написать функцию её обработки.",
+            "title": "🥲 This page hasn't been built yet",
+            "message": f"You need to declare a view for the page and write its handler.",
         })
 
     return render(request, "godmode/page.html", {
@@ -250,9 +250,9 @@ def godmode_action(request, model_name, item_id, action_code):
     if not admin_action.has_access(request.me):
         return render(request, "godmode/message.html", {
             "admin": ADMIN,
-            "title": "🥲 Вам сюда нельзя",
-            "message": f"У вас нет прав для выполнения действия «{admin_action.title}», "
-                       f"это могут делать только админы с ролями: {', '.join(admin_action.access_roles)}.",
+            "title": "🥲 You're not allowed here",
+            "message": f"You don't have permission to run the “{admin_action.title}” action; "
+                       f"only admins with these roles can: {', '.join(admin_action.access_roles)}.",
         })
 
     # Get the model instance

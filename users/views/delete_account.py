@@ -23,9 +23,9 @@ def request_delete_account(request):
     confirmation_string = request.POST.get("confirm")
     if confirmation_string != settings.GDPR_DELETE_CONFIRMATION:
         raise BadRequest(
-            title="Неправильная строка подтверждения",
-            message=f"Вы должны в точности написать \"{settings.GDPR_DELETE_CONFIRMATION}\" "
-                    f"чтобы запустить процедуру удаления аккаунта"
+            title="Wrong confirmation phrase",
+            message=f"You must type exactly \"{settings.GDPR_DELETE_CONFIRMATION}\" "
+                    f"to start deleting your account"
         )
 
     DataRequests.register_forget_request(request.me)
@@ -52,8 +52,8 @@ def confirm_delete_account(request):
     code = request.POST.get("code")
     if confirmation_hash != request.me.secret_hash or not code:
         raise AccessDenied(
-            title="Что-то не сходится",
-            message="Проверьте правильность кода и попробуйте запросить удаление аккаунта еще раз"
+            title="Something doesn't add up",
+            message="Check the code and try requesting account deletion again"
         )
 
     # verify code (raises an exception)
@@ -77,7 +77,7 @@ def confirm_delete_account(request):
     async_task(
         send_telegram_message,
         chat=ADMIN_CHAT,
-        text=f"💀 Юзер удалился: {settings.APP_HOST}/user/{request.me.slug}/",
+        text=f"💀 User deleted their account: {settings.APP_HOST}/user/{request.me.slug}/",
     )
 
     # kick from chats

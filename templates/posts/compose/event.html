@@ -2,26 +2,26 @@
 
 {% block title %}
     {% if mode == "create" %}
-        Новое событие — {{ block.super }}
+        New event — {{ block.super }}
     {% else %}
-        Событие — {{ block.super }}
+        Event — {{ block.super }}
     {% endif %}
 {% endblock %}
 
 {% block content %}
     <div class="content compose">
         {% if mode == "create" %}
-            <div class="content-header">Новое событие</div>
+            <div class="content-header">New event</div>
         {% else %}
-            <div class="content-header">Редактируем событие</div>
+            <div class="content-header">Editing event</div>
         {% endif %}
 
         {% if mode == "create" or form.instance.visibility == "draft" %}
             <div class="content-description">
                 <p>
-                    🎉 Место для анонса событий внутри Клуба.
-                    По сути это обычный пост, у которого есть дата.
-                    Люди могут подписаться и получать уведомления в указанное время.
+                    🎉 The place to announce events in the Club.
+                    It's basically a regular post with a date.
+                    People can subscribe and get notified at the set time.
                 </p>
             </div>
         {% endif %}
@@ -37,7 +37,7 @@
 
                 <div class="form-row">
                     <div class="compose-form-datetime">
-                        <div>Когда? </div>
+                        <div>When? </div>
 
                         <div class="compose-form-datetime-day">
                             {{ form.event_day }}
@@ -47,7 +47,7 @@
                             {{ form.event_month }}
                         </div>
 
-                        <div>в</div>
+                        <div>at</div>
 
                         <div class="compose-form-datetime-time">
                             {{ form.event_time }}
@@ -68,7 +68,7 @@
 
                 <div class="form-row">
                     <div class="compose-form-location">
-                        <div>Где? </div>
+                        <div>Where? </div>
                         <div class="compose-form-location-field">{{ form.event_location }}</div>
                     </div>
                     {% if form.event_day.errors %}<span class="form-row-errors">{{ form.event_location.errors }}</span>{% endif %}
@@ -78,7 +78,7 @@
                     <label for="{{ form.text.id_for_label }}" class="form-label">{{ form.text.label }}</label>
                     {{ form.text }}
                     {% if form.text.errors %}<span class="compose-form-errors">{{ form.text.errors }}</span>{% endif %}
-                    <span class="form-row-help form-row-help-wide">Можно использовать <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a></span>
+                    <span class="form-row-help form-row-help-wide">You can use <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a></span>
                 </div>
 
                 {% include "posts/compose/elements/post_settings.html" %}

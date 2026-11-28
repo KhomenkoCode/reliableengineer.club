@@ -17,13 +17,13 @@
 
     {% if post.author_id != me.id %}
         <a href="{% url "create_badge_for_post" post.slug %}" class="post-actions-line-item">
-            <i class="fas fa-gift"></i>&nbsp;Наградить
+            <i class="fas fa-gift"></i>&nbsp;Award
         </a>
     {% endif %}
 {% endif %}
 
 {% if post.author == me and me.is_active_membership or me.is_moderator or me.slug in post.coauthors %}
-    <a href="{% url "edit_post" post.slug %}" class="post-actions-line-item"><i class="fas fa-edit"></i>&nbsp;Править</a>
+    <a href="{% url "edit_post" post.slug %}" class="post-actions-line-item"><i class="fas fa-edit"></i>&nbsp;Edit</a>
 {% endif %}
 
 {% if me.is_moderator %}
@@ -32,5 +32,5 @@
 {% endif %}
 
 {% if me.is_curator and not me.is_moderator %}
-    <a href="{% url "godmode_edit_model" "posts" post.id %}" class="post-actions-line-item"><i class="fas fa-tools"></i>&nbsp;Курировать</a>
+    <a href="{% url "godmode_edit_model" "posts" post.id %}" class="post-actions-line-item"><i class="fas fa-tools"></i>&nbsp;Curate</a>
 {% endif %}

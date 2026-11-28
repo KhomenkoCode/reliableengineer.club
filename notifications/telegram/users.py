@@ -26,28 +26,28 @@ def notify_profile_needs_review(user, intro):
         text=render_html_message("moderator_new_member_review.html", user=user, intro=intro),
         reply_markup=InlineKeyboardMarkup([
             [
-                InlineKeyboardButton("👍 Впустить", callback_data=f"approve_user:{user.id}")
+                InlineKeyboardButton("👍 Let in", callback_data=f"approve_user:{user.id}")
             ],
             [
-                InlineKeyboardButton("❌️ Плохое интро", callback_data=f"reject_user_intro:{user.id}"),
+                InlineKeyboardButton("❌️ Bad intro", callback_data=f"reject_user_intro:{user.id}"),
             ],
             [
-                InlineKeyboardButton("❌️ Плохое имя", callback_data=f"reject_user_name:{user.id}"),
+                InlineKeyboardButton("❌️ Bad name", callback_data=f"reject_user_name:{user.id}"),
             ],
             [
-                InlineKeyboardButton("❌️ Слишком общее", callback_data=f"reject_user_general:{user.id}"),
+                InlineKeyboardButton("❌️ Too generic", callback_data=f"reject_user_general:{user.id}"),
             ],
             [
-                InlineKeyboardButton("❌️ Нет контактов", callback_data=f"reject_user_data:{user.id}"),
+                InlineKeyboardButton("❌️ No contacts", callback_data=f"reject_user_data:{user.id}"),
             ],
             [
-                InlineKeyboardButton("❌️ ИИ-слоп", callback_data=f"reject_user_ai:{user.id}"),
+                InlineKeyboardButton("❌️ AI slop", callback_data=f"reject_user_ai:{user.id}"),
             ],
             [
-                InlineKeyboardButton("❌️ Агрессия", callback_data=f"reject_user_aggression:{user.id}"),
+                InlineKeyboardButton("❌️ Aggression", callback_data=f"reject_user_aggression:{user.id}"),
             ],
             [
-                InlineKeyboardButton("✏️ Написать юзеру", url=admin_profile_url),
+                InlineKeyboardButton("✏️ Message the user", url=admin_profile_url),
             ]
         ])
     )
@@ -68,7 +68,7 @@ def notify_profile_needs_review(user, intro):
         log.exception(f"Failed to send AI intro review for user {user.slug}")
         send_telegram_message(
             chat=ADMIN_CHAT,
-            text="⚠️ Не удалось получить оценку от ИИ",
+            text="⚠️ Couldn't get an AI rating",
             reply_to_message_id=message.message_id,
         )
 
@@ -79,9 +79,9 @@ def notify_user_profile_approved(user):
     if user.telegram_id:
         send_telegram_message(
             chat=Chat(id=user.telegram_id),
-            text=f"🚀 Поздравляем, вы прошли модерацию. Добро пожаловать в Клуб!"
-                 f"\n\nТеперь можно пойти заполнять другие смешные поля в своем профиле, "
-                 f"указать хобби, добавить картинок в интро и просто сделать его красивым:"
+            text=f"🚀 Congratulations, you've passed moderation. Welcome to the Club!"
+                 f"\n\nNow you can go fill in the other fun fields in your profile, "
+                 f"list your hobbies, add pictures to your intro and just make it pretty:"
                  f"\n\n{user_profile_url}"
         )
 
@@ -103,21 +103,21 @@ def notify_user_ping(user, message):
     if user.telegram_id:
         send_telegram_message(
             chat=Chat(id=user.telegram_id),
-            text=f"👋 <b>Вам письмо от модераторов Клуба:</b> {message}"
+            text=f"👋 <b>A message from the Club moderators:</b> {message}"
         )
 
 
 def notify_admin_user_ping(user, message):
     send_telegram_message(
         chat=ADMIN_CHAT,
-        text=f"🛎 <b>Юзера {user.slug} пинганули:</b> {message}"
+        text=f"🛎 <b>{user.slug} was pinged:</b> {message}"
     )
 
 
 def notify_admin_user_unmoderate(user):
     send_telegram_message(
         chat=ADMIN_CHAT,
-        text=f"💣 <b>Юзера {user.slug} размодерировали</b>"
+        text=f"💣 <b>{user.slug} was unmoderated</b>"
     )
 
 
@@ -125,5 +125,5 @@ def notify_user_auth(user, code):
     if user.telegram_id:
         send_telegram_message(
             chat=Chat(id=user.telegram_id),
-            text=f"<code>{code.code}</code> — ваш одноразовый код для входа в Клуб",
+            text=f"<code>{code.code}</code> is your one-time Club login code",
         )

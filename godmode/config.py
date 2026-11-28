@@ -46,15 +46,15 @@ from users.models.notes import UserNote
 from users.models.user import User
 
 ADMIN = ClubAdmin(
-    title="Админка Клуба",
+    title="Club Admin",
     groups=[
         ClubAdminGroup(
-            title="Основное",
+            title="General",
             icon="✖︎",
             models=[
                 ClubAdminModel(
                     model=ClubSettings,
-                    title="Настройки Клуба",
+                    title="Club Settings",
                     icon="⚙️",
                     name="settings",
                     list_roles={User.ROLE_GOD},
@@ -63,13 +63,13 @@ ADMIN = ClubAdmin(
                     create_roles={User.ROLE_GOD},
                 ),
                 ClubAdminPage(
-                    title="Модерация",
+                    title="Moderation",
                     icon="👮",
                     view=moderation,
                     name="moderation",
                 ),
                 ClubAdminPage(
-                    title="Пригласить в Клуб",
+                    title="Invite to the Club",
                     icon="🎁",
                     name="invite",
                     view=invite_user_by_email,
@@ -78,18 +78,18 @@ ADMIN = ClubAdmin(
             ],
         ),
         ClubAdminGroup(
-            title="Рассылки",
+            title="Mailings",
             icon="💌",
             models=[
                 ClubAdminPage(
-                    title="Дайджест",
+                    title="Digest",
                     icon="📧",
                     name="digest",
                     view=compose_weekly_digest,
                     access_roles={User.ROLE_GOD},
                 ),
                 ClubAdminPage(
-                    title="Массовые рассылки",
+                    title="Mass mailings",
                     icon="📬",
                     name="mass_email",
                     view=mass_email,
@@ -98,12 +98,12 @@ ADMIN = ClubAdmin(
             ]
         ),
         ClubAdminGroup(
-            title="Юзеры",
+            title="Users",
             icon="🪪",
             models=[
                 ClubAdminModel(
                     model=User,
-                    title="Юзеры",
+                    title="Users",
                     icon="👤",
                     name="users",
                     title_field="full_name",
@@ -136,52 +136,52 @@ ADMIN = ClubAdmin(
                     hide_fields=["secret_hash", "roles"],
                     actions={
                         "profile": ClubAdminAction(
-                            title="🪪 Посмотреть профиль",
+                            title="🪪 View profile",
                             get=view_profile_action
                         ),
                         "unmoderate": ClubAdminAction(
-                            title="💩 Размодерировать",
+                            title="💩 Unmoderate",
                             get=get_unmoderate_action,
                             post=post_unmoderate_action,
                         ),
                         "ban": ClubAdminAction(
-                            title="💣 Забанить",
+                            title="💣 Ban",
                             get=get_ban_action,
                             post=post_ban_action,
                         ),
                         "kick": ClubAdminAction(
-                            title="🥾 Кикнуть из чатов",
+                            title="🥾 Kick from chats",
                             get=get_kick_action,
                             post=post_kick_action,
                             access_roles={User.ROLE_GOD},
                         ),
                         "achievements": ClubAdminAction(
-                            title="🌟 Дать ачивку",
+                            title="🌟 Give achievement",
                             get=get_achievement_action,
                             post=post_achievement_action,
                         ),
                         "hat": ClubAdminAction(
-                            title="🎓 Дать шапку",
+                            title="🎓 Give hat",
                             get=get_hat_action,
                             post=post_hat_action,
                         ),
                         "prolong": ClubAdminAction(
-                            title="⏰ Продлить членство",
+                            title="⏰ Extend membership",
                             get=get_prolong_action,
                             post=post_prolong_action,
                         ),
                         "roles": ClubAdminAction(
-                            title="🛂 Выдать роль",
+                            title="🛂 Assign role",
                             get=get_role_action,
                             post=post_role_action,
                         ),
                         "message": ClubAdminAction(
-                            title="✉️ Написать юзеру",
+                            title="✉️ Message user",
                             get=get_ping_action,
                             post=post_ping_action,
                         ),
                         "delete": ClubAdminAction(
-                            title="⛔ Удалить аккаунт",
+                            title="⛔ Delete account",
                             get=get_delete_action,
                             post=post_delete_action,
                         ),
@@ -189,7 +189,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=Friend,
-                    title="Друзья",
+                    title="Friends",
                     icon="👥",
                     name="friends",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -203,7 +203,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=UserNote,
-                    title="Заметки",
+                    title="Notes",
                     icon="📝",
                     name="notes",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -216,7 +216,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=UserMuted,
-                    title="Мьюты и жалобы",
+                    title="Mutes and reports",
                     icon="🔇",
                     name="mute",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -229,7 +229,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=UserBadge,
-                    title="Награды",
+                    title="Badges",
                     icon="🏅",
                     name="badges",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -245,14 +245,14 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=Geo,
-                    title="География",
+                    title="Geography",
                     icon="🌍",
                     name="geo",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
                 ),
                 ClubAdminModel(
                     model=MapMessages,
-                    title="Сообщения на карте",
+                    title="Map messages",
                     icon="💬",
                     name="map_messages",
                     title_field="text",
@@ -271,7 +271,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=Invite,
-                    title="Инвайты",
+                    title="Invites",
                     icon="🎁",
                     name="invites",
                     list_fields=[
@@ -286,12 +286,12 @@ ADMIN = ClubAdmin(
             ],
         ),
         ClubAdminGroup(
-            title="Посты и комменты",
+            title="Posts and comments",
             icon="✏️",
             models=[
                 PostAdminModel(
                     model=Post,
-                    title="Посты",
+                    title="Posts",
                     icon="📝",
                     name="posts",
                     title_field="title",
@@ -317,45 +317,45 @@ ADMIN = ClubAdmin(
                     hide_fields=["html", "deleted_at", "moderation_data"],
                     actions={
                         "moderate": ClubAdminAction(
-                            title="⚠️️ Модерировать",
+                            title="⚠️️ Moderate",
                             get=get_moderate_action,
                             post=post_moderate_action,
                         ),
                         "post": ClubAdminAction(
-                            title="📝 Посмотреть пост",
+                            title="📝 View post",
                             get=view_post_action
                         ),
                         "pin": ClubAdminAction(
-                            title="📌 Запинить/отпинить",
+                            title="📌 Pin/unpin",
                             get=get_pin_action,
                             post=post_pin_action,
                             access_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
                         ),
                         "announce": ClubAdminAction(
-                            title="📢 Анонсировать",
+                            title="📢 Announce",
                             get=get_announce_action,
                             post=post_announce_action,
                         ),
                         "label": ClubAdminAction(
-                            title="🏷️ Выдать лейбл",
+                            title="🏷️ Assign label",
                             get=get_label_action,
                             post=post_label_action,
                             access_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
                         ),
                         "visibility": ClubAdminAction(
-                            title="👁️ Поведение на главной",
+                            title="👁️ Main page behavior",
                             get=get_feeds_action,
                             post=post_feeds_action,
                             access_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
                         ),
                         "comments": ClubAdminAction(
-                            title="💬 Закрыть комментарии",
+                            title="💬 Close comments",
                             get=get_comments_action,
                             post=post_comments_action,
                             access_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
                         ),
                         "owner": ClubAdminAction(
-                            title="👤 Изменить владельца",
+                            title="👤 Change owner",
                             get=get_owner_action,
                             post=post_owner_action,
                             access_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -364,7 +364,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=Comment,
-                    title="Комментарии",
+                    title="Comments",
                     icon="💭",
                     name="comments",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -383,7 +383,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=LinkedPost,
-                    title="Связанные посты",
+                    title="Linked posts",
                     icon="🔗",
                     name="linked_posts",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -392,7 +392,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=PostBookmark,
-                    title="Закладки",
+                    title="Bookmarks",
                     icon="💙",
                     name="bookmarks",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -402,12 +402,12 @@ ADMIN = ClubAdmin(
             ],
         ),
         ClubAdminGroup(
-            title="Ачивки",
+            title="Achievements",
             icon="🏆",
             models=[
                 ClubAdminModel(
                     model=Achievement,
-                    title="Ачивки",
+                    title="Achievements",
                     icon="🥇",
                     name="achievements",
                     title_field="name",
@@ -428,7 +428,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=UserAchievement,
-                    title="Кому выданы",
+                    title="Awarded to",
                     icon="🌟",
                     name="user_achievements",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -440,7 +440,7 @@ ADMIN = ClubAdmin(
                     ],
                 ),
                 ClubAdminPage(
-                    title="Массовые ачивки",
+                    title="Mass achievements",
                     icon="🏅",
                     name="mass_achievement",
                     access_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -449,12 +449,12 @@ ADMIN = ClubAdmin(
             ],
         ),
         ClubAdminGroup(
-            title="Теги",
+            title="Tags",
             icon="🏷️",
             models=[
                 ClubAdminModel(
                     model=Tag,
-                    title="Теги",
+                    title="Tags",
                     icon="🔖",
                     name="tags",
                     title_field="name",
@@ -468,7 +468,7 @@ ADMIN = ClubAdmin(
                     ],
                     actions={
                         "join": ClubAdminAction(
-                            title="🔗 Объединить с другим тегом",
+                            title="🔗 Merge with another tag",
                             get=get_join_tag_action,
                             post=post_join_tag_action,
                         ),
@@ -476,7 +476,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=UserTag,
-                    title="Теги юзеров",
+                    title="User tags",
                     icon="🏷️",
                     name="user_tags",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -489,12 +489,12 @@ ADMIN = ClubAdmin(
             ]
         ),
         ClubAdminGroup(
-            title="Нетворк",
+            title="Network",
             icon="🌐",
             models=[
                 ClubAdminModel(
                     model=Room,
-                    title="Комнаты",
+                    title="Rooms",
                     icon="📁",
                     name="rooms",
                     title_field="title",
@@ -519,7 +519,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=RoomSubscription,
-                    title="Членство в чатах и комнатах",
+                    title="Chat and room memberships",
                     icon="👥",
                     name="room_subscriptions",
                     list_fields=[
@@ -533,7 +533,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=NetworkGroup,
-                    title="Нетворк-группы",
+                    title="Network groups",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
                     icon="🌍",
                     name="network_groups",
@@ -541,12 +541,12 @@ ADMIN = ClubAdmin(
             ],
         ),
         ClubAdminGroup(
-            title="Билеты",
+            title="Tickets",
             icon="🎟️",
             models=[
                 ClubAdminModel(
                     model=Ticket,
-                    title="Билеты",
+                    title="Tickets",
                     icon="🎫",
                     name="tickets",
                     list_fields=[
@@ -559,19 +559,19 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=TicketSale,
-                    title="Проданные билеты",
+                    title="Sold tickets",
                     icon="📈",
                     name="ticket_sales",
                 ),
             ],
         ),
         ClubAdminGroup(
-            title="Разное",
+            title="Misc",
             icon="😉",
             models=[
                 ClubAdminModel(
                     model=ProTip,
-                    title="Про-типсы",
+                    title="Pro tips",
                     icon="💡",
                     name="pro_tips",
                     list_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
@@ -587,7 +587,7 @@ ADMIN = ClubAdmin(
                 ),
                 ClubAdminModel(
                     model=DataRequests,
-                    title="Запросы данных",
+                    title="Data requests",
                     icon="🗃️",
                     name="data_requests",
                     list_roles={User.ROLE_GOD},
@@ -596,14 +596,14 @@ ADMIN = ClubAdmin(
                     create_roles={User.ROLE_GOD},
                 ),
                 ClubAdminPage(
-                    title="Генератор бейджиков",
+                    title="Badge generator",
                     icon="🪪",
                     name="badge_generator",
                     view=badge_generator,
                     access_roles={User.ROLE_MODERATOR, User.ROLE_GOD, User.ROLE_CURATOR},
                 ),
                 ClubAdminPage(
-                    title="Нетленки",
+                    title="Timeless posts",
                     icon="💎",
                     name="sunday_posts",
                     view=sunday_posts,

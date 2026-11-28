@@ -77,7 +77,7 @@ class Comment(models.Model):
 
     def save(self, *args, **kwargs):
         if self.reply_to and self.reply_to.reply_to and self.reply_to.reply_to.reply_to_id:
-            raise BadRequest(message="3 уровня комментариев это максимум")
+            raise BadRequest(message="3 levels of comments is the maximum")
 
         self.updated_at = datetime.utcnow()
         return super().save(*args, **kwargs)
@@ -177,7 +177,7 @@ class Comment(models.Model):
             if not parent.reply_to:
                 return parent
 
-        raise NotFound(title="Родительский коммент не найден")
+        raise NotFound(title="Parent comment not found")
 
 
 class CommentVote(models.Model):

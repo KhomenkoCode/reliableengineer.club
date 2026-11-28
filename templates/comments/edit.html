@@ -11,15 +11,15 @@
 
             <div class="comment-form">
                 <div class="comment-form-body">
-                    {% include form|edit_form with post=post form=form comment=comment save_message="Сохранить" %}
+                    {% include form|edit_form with post=post form=form comment=comment save_message="Save" %}
                 </div>
             </div>
         </form>
 
         {% if request.me.is_moderator %}
             <div class="comment-moderation">
-                <div class="comment-title">Модерация</div>
-                <a href="{% url "delete_comment_thread" comment.id %}" class="button js-post-action" data-confirm="Удалить весь тред?">Удалить весь тред</a>
+                <div class="comment-title">Moderation</div>
+                <a href="{% url "delete_comment_thread" comment.id %}" class="button js-post-action" data-confirm="Delete the whole thread?">Delete the whole thread</a>
             </div>
         {% endif %}
     </div>

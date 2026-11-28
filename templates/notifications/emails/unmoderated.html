@@ -25,32 +25,32 @@ ul {
 {% endblock %}
 
 {% block title %}
-    😱 Вас размодерировали
+    😱 You've been unmoderated
 {% endblock %}
 
 {% block body %}
     <p>
-        👋 Привет, это модератор Клуба.
+        👋 Hi, this is a Club moderator.
     </p>
 
     <p>
-        Мы тут обнаружили, что ваш профиль не удовлетворяет нашим правилам об отсутствии анонимности. Может быть вы отредактировали его или проскочили из-за нашей ошибки.
+        We noticed your profile doesn't meet our no-anonymity rules. Maybe you edited it, or it slipped through by our mistake.
     </p>
 
     <p>
-        Ничего страшного не случилось! Мы просто просим дополнить недостающую информацию перед тем, как вы продолжите использовать Клуб.
+        Nothing terrible happened! We just ask you to fill in the missing information before you continue using the Club.
     </p>
 
     <p>
-        Скорее всего вы знакомы с нашими традициями и сделаете это без проблем. А то будет как-то стыдно перед людьми с большими intro :)
+        You probably know our traditions and will do it without trouble. Otherwise it'd be a bit awkward in front of people with big intros :)
     </p>
 
     <p>
-        Вот кнопочка чтобы нажимать 👇
+        Here's a button to press 👇
     </p>
 
     <p>
-        <a href="{{ settings.APP_HOST }}{% url "intro" %}" class="button">Починить профиль</a>
+        <a href="{{ settings.APP_HOST }}{% url "intro" %}" class="button">Fix profile</a>
     </p>
 
     <br><br><br>

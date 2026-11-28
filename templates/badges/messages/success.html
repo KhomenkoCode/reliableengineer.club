@@ -4,18 +4,18 @@
 
 {% block content %}
     <div class="message message-center">
-        <h1>🥇 УРА!</h1>
+        <h1>🥇 HOORAY!</h1>
 
         <p style="font-size: 120%;">
-            Вы подарили награду <strong>«{{ user_badge.badge.title }}»</strong>
-            юзеру <strong><a href="{% url "profile" user_badge.to_user.slug %}">{{ user_badge.to_user.full_name }}</a></strong>
+            You gave the badge <strong>“{{ user_badge.badge.title }}”</strong>
+            to <strong><a href="{% url "profile" user_badge.to_user.slug %}">{{ user_badge.to_user.full_name }}</a></strong>
             {% if user_badge.comment %}
-                за комментарий к посту <strong><a href="{% url "show_post" user_badge.comment.post.type user_badge.comment.post.slug %}#comment-{{ user_badge.comment.id }}">{{ user_badge.comment.post.title }}</a></strong>.
+                for a comment on the post <strong><a href="{% url "show_post" user_badge.comment.post.type user_badge.comment.post.slug %}#comment-{{ user_badge.comment.id }}">{{ user_badge.comment.post.title }}</a></strong>.
             {% elif user_badge.post.type != "intro" %}
-                за пост <strong><a href="{% url "show_post" user_badge.post.type user_badge.post.slug %}">{{ user_badge.post.title }}</a></strong>.
+                for the post <strong><a href="{% url "show_post" user_badge.post.type user_badge.post.slug %}">{{ user_badge.post.title }}</a></strong>.
             {% endif %}
 
-            Отныне она будет украшать {% if user_badge.comment %}его комментарий{% else %}сам пост{% endif %} и профиль.
+            From now on it will decorate the {% if user_badge.comment %}comment{% else %}post{% endif %} and their profile.
         </p>
 
         <p>&nbsp;</p>

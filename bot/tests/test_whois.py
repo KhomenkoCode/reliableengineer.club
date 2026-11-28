@@ -128,7 +128,7 @@ class TestWhois(SimpleTestCase):
         user_filter.assert_called_once_with(
             telegram_id__isnull=False, telegram_data__username__iexact="missing",
         )
-        self.assertIn("не найден", update.message.reply_text.await_args.args[0])
+        self.assertIn("No Club member", update.message.reply_text.await_args.args[0])
 
     def test_private_forward_looks_up_original_sender_without_arguments(self):
         sender = SimpleNamespace(id=99, is_bot=False)
@@ -178,7 +178,7 @@ class TestWhois(SimpleTestCase):
         self._run(update, found_user=None)
 
         text = update.message.reply_text.await_args.args[0]
-        self.assertIn("не найден", text)
+        self.assertIn("No Club member", text)
 
     def test_outsider_is_asked_to_link_the_bot(self):
         update = _update(_message(text="/whois @Bob"))
@@ -187,7 +187,7 @@ class TestWhois(SimpleTestCase):
 
         user_filter.assert_not_called()
         text = update.message.reply_text.await_args.args[0]
-        self.assertIn("Привяжи", text)
+        self.assertIn("Link the", text)
 
     def test_reply_chain_root_is_a_person_not_a_forum_topic(self):
         update = _update(_message(

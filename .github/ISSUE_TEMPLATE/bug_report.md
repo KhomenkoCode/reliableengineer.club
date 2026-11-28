@@ -1,28 +1,28 @@
 ---
-name: Баг
-title: "Баг: <короткое описание>"
-about: Что-то работает не так, как надо
+name: Bug
+title: "Bug: <short description>"
+about: Something doesn't work as it should
 labels: "bug"
 ---
 
-<!-- WARNING: Игнорирование шаблона может привести к тому, что таску закроют -->
+<!-- WARNING: Ignoring the template may get the issue closed -->
 
-## Чеклист
+## Checklist
 
-- [ ] Я поискал поиском по трекеру похожие проблемы, в том числе в закрытых Issues
-- [ ] Баг стабильно воспроизводится и я знаю как это сделать
+- [ ] I searched the tracker for similar problems, including closed issues
+- [ ] The bug reproduces reliably and I know how to trigger it
 
-## Описание бага
+## Bug description
 
-Скриншот или описание бага.
+A screenshot or description of the bug.
 
-## Ожидаемый результат
+## Expected result
 
-Как оно по идее должно выглядеть.
+How it should look.
 
-## Шаги к воспроизведению
+## Steps to reproduce
 
-1. Нажать сюда
-2. Перейти туда
-3. Сделать то-то
-4. Получить ошибку
+1. Click here
+2. Go there
+3. Do this
+4. Get the error

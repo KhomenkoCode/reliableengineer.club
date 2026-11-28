@@ -11,22 +11,22 @@ from posts.models.post import Post
 
 class PostFeedsForm(forms.Form):
     move_up = forms.BooleanField(
-        label="Подбросить на главной",
+        label="Bump on the main page",
         required=False
     )
 
     move_down = forms.BooleanField(
-        label="Опустить на главной",
+        label="Lower on the main page",
         required=False
     )
 
     re_ping_collectible_tag_owners = forms.BooleanField(
-        label="Перепингануть подписчиков коллективного тега",
+        label="Re-notify the collective tag's subscribers",
         required=False,
     )
 
     refresh_linked = forms.BooleanField(
-        label="Обновить связанные посты",
+        label="Update linked posts",
         required=False,
     )
 
@@ -69,8 +69,8 @@ def post_feeds_action(request, post: Post, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Настройки поста «{post.title}» сохранены",
-            "message": f"Ура 🎉",
+            "title": f"Settings for post “{post.title}” saved",
+            "message": f"Hooray 🎉",
         })
     else:
         return render(request, "godmode/action.html", {

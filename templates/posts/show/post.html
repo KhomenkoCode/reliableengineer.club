@@ -15,7 +15,7 @@
                 </div>
 
                 <h1 class="post-title">
-                    {% if post.prefix %}{{ post.prefix }} {% endif %}{{ post.title | rutypography }}
+                    {% if post.prefix %}{{ post.prefix }} {% endif %}{{ post.title | typography }}
                 </h1>
 
                 <div class="clearfix10"></div>
@@ -28,7 +28,7 @@
                     {% if post.deleted_at %}
                         <div class="post-label">
                             <span class="label label-type-deleted">
-                                <span class="label-title">Удалённый пост</span>
+                                <span class="label-title">Deleted post</span>
                             </span>
                         </div>
                     {% elif post.visibility == "draft" %}

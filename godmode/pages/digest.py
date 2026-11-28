@@ -6,13 +6,13 @@ from godmode.models import ClubSettings
 
 class WeeklyDigestComposeForm(forms.Form):
     digest_title = forms.CharField(
-        label="Заголовок следующего дайджеста",
+        label="Next digest title",
         required=False,
         max_length=200,
     )
 
     digest_intro = forms.CharField(
-        label="Интро к следующему дайджесту",
+        label="Next digest intro",
         required=False,
         max_length=10000,
         widget=forms.Textarea(
@@ -32,9 +32,9 @@ def compose_weekly_digest(request, admin_page):
             ClubSettings.set("digest_intro", form.cleaned_data["digest_intro"])
 
             return render_to_string("godmode/pages/message.html", {
-                "title": "💌 Дайджест сохранен",
-                "message": "Он будет отправлен в понедельник утром по расписанию. "
-                           "До этого момента вы всегда можете его отредактировать.",
+                "title": "💌 Digest saved",
+                "message": "It will go out on Monday morning as scheduled. "
+                           "Until then you can always edit it.",
             }, request=request)
     else:
         form = WeeklyDigestComposeForm(initial={

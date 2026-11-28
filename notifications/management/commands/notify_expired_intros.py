@@ -93,7 +93,7 @@ class Command(BaseCommand):
 
                         send_mass_email(
                             recipient=user.email,
-                            subject=f"Время обновлять интро 👴",
+                            subject=f"Time to update your intro 👴",
                             html=email,
                             unsubscribe_link=f"{settings.APP_HOST}/notifications/unsubscribe/{user.id}/{secret_code}/"
                         )

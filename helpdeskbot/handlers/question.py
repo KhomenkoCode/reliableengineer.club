@@ -26,9 +26,9 @@ class State(Enum):
 
 
 class ReviewKeyboard(Enum):
-    CREATE = "✅ Опубликовать"
-    EDIT = "⏮️ Отредактировать"
-    CANCEL = "❌ Отменить"
+    CREATE = "✅ Publish"
+    EDIT = "⏮️ Edit"
+    CANCEL = "❌ Cancel"
 
 
 start_markup = ReplyKeyboardMarkup(
@@ -42,11 +42,11 @@ review_markup = ReplyKeyboardMarkup([
 
 
 class QuestionKeyboard(Enum):
-    TITLE = "👉 Заголовок"
-    BODY = "📝 Текст вопроса"
-    ROOM = "💬 Выбрать комнату"
-    CANCEL = "❌ Отменить"
-    REVIEW = "✅ Запостить"
+    TITLE = "👉 Title"
+    BODY = "📝 Question text"
+    ROOM = "💬 Choose a room"
+    CANCEL = "❌ Cancel"
+    REVIEW = "✅ Post"
 
 
 question_markup = ReplyKeyboardMarkup([
@@ -58,7 +58,7 @@ question_markup = ReplyKeyboardMarkup([
 
 # It can be either a keyboard key, or the input text from the user
 CUR_FIELD_KEY = "cur_field"
-DO_NOT_SEND_ROOM = "❌ Без комнаты"
+DO_NOT_SEND_ROOM = "❌ No room"
 
 rooms = {f"{strip_tags(r.icon)} {r.title}": r for r in get_rooms()}
 
@@ -107,7 +107,7 @@ async def start(update: Update, context: CallbackContext) -> State:
 
     help_desk_user_ban = HelpDeskUser.objects.filter(user=user).first()
     if help_desk_user_ban and help_desk_user_ban.is_banned:
-        await send_reply(update, "🙈 Вас забанили от пользования Вастрик Справочной")
+        await send_reply(update, "🙈 You've been banned from using the Help Desk")
         return ConversationHandler.END
 
     if not user.is_moderator:
@@ -116,7 +116,7 @@ async def start(update: Update, context: CallbackContext) -> State:
             .count()
 
         if question_count_24h >= config.DAILY_QUESTION_LIMIT:
-            await send_reply(update, "🙅‍♂️ Упс, кажется вы превысили свой лимит вопросов в день. Приходите завтра!")
+            await send_reply(update, "🙅‍♂️ Oops, looks like you've hit your daily question limit. Come back tomorrow!")
             return ConversationHandler.END
 
     context.user_data.clear()
@@ -139,7 +139,7 @@ async def input_response(update: Update, context: CallbackContext) -> State:
 
     await send_reply(
         update,
-        "Принято 👌 Что дальше?",
+        "Got it 👌 What's next?",
         reply_markup=question_markup,
     )
 
@@ -150,8 +150,8 @@ async def request_title_value(update: Update, context: CallbackContext) -> State
     context.user_data[CUR_FIELD_KEY] = QuestionKeyboard.TITLE.value
     await send_reply(
         update,
-        f"Введите заголовок вашего вопроса. Постарайтесь сделать его кратким и понятным. "
-        f"Максимум {config.QUESTION_TITLE_MAX_LEN} символов.",
+        f"Enter your question's title. Try to keep it short and clear. "
+        f"Maximum {config.QUESTION_TITLE_MAX_LEN} characters.",
         reply_markup=ReplyKeyboardRemove()
     )
 
@@ -162,8 +162,8 @@ async def request_body_value(update: Update, context: CallbackContext) -> State:
     context.user_data[CUR_FIELD_KEY] = QuestionKeyboard.BODY.value
     await send_reply(
         update,
-        f"Введите текст вопроса. Опишите побольше деталей и контекста. "
-        f"Например, ваш город/страну и уже опробованные варианты решений.",
+        f"Enter your question. Give as much detail and context as you can. "
+        f"For example, your city/country and the solutions you've already tried.",
         reply_markup=ReplyKeyboardRemove()
     )
 
@@ -174,8 +174,8 @@ async def request_room_choose(update: Update, context: CallbackContext) -> State
     context.user_data[CUR_FIELD_KEY] = QuestionKeyboard.ROOM.value
     await send_reply(
         update,
-        "Выберите один из чатов, в который бот перепостит ваш вопрос. "
-        "Это не обязательно, но может увеличить вероятность того, что там найдётся кто-то, кто знает ответ.",
+        "Choose a chat where the bot will repost your question. "
+        "It's optional, but it increases the chance someone there knows the answer.",
         reply_markup=room_choose_markup,
     )
     return State.INPUT_RESPONSE
@@ -184,7 +184,7 @@ async def request_room_choose(update: Update, context: CallbackContext) -> State
 async def cancel_question(update: Update, context: CallbackContext) -> State:
     await send_reply(
         update,
-        "🫡 Создание вопроса отменено. Можно начать заново — /start",
+        "🫡 Question cancelled. You can start over: /start",
         reply_markup=start_markup,
     )
     return ConversationHandler.END
@@ -195,28 +195,28 @@ async def review_question(update: Update, context: CallbackContext) -> State:
     data = QuestionDto.from_user_data(context.user_data)
 
     if not data.title or not data.body:
-        await send_reply(update, "☝️ Заголовок и текст вопроса обязательны для заполнения")
+        await send_reply(update, "☝️ The title and question text are required")
         return await edit_question(update, context)
 
     if len(data.title) > config.QUESTION_TITLE_MAX_LEN:
         await send_reply(
             update,
-            f"😬 Заголовок не должен быть длиннее {config.QUESTION_TITLE_MAX_LEN} символов "
-            f"(у вас {len(data.title)})"
+            f"😬 The title can't be longer than {config.QUESTION_TITLE_MAX_LEN} characters "
+            f"(yours is {len(data.title)})"
         )
         return await edit_question(update, context)
 
     if len(data.body) > config.QUESTION_BODY_MAX_LEN:
         await send_reply(
             update,
-            f"😬 Текст вопроса не может быть длиннее {config.QUESTION_BODY_MAX_LEN} символов "
-            f"(у вас {len(data.body)})"
+            f"😬 The question text can't be longer than {config.QUESTION_BODY_MAX_LEN} characters "
+            f"(yours is {len(data.body)})"
         )
         return await edit_question(update, context)
 
     await send_reply(
         update,
-        "<b>Создание вопроса завершено, давайте проверим, что все верно ⬇️</b>\n\n" + render_html_message(
+        "<b>Your question is ready, let's check that everything is right ⬇️</b>\n\n" + render_html_message(
             "helpdeskbot_question_in_channel.html",
             question=data,
             user=await get_club_user(update),
@@ -284,7 +284,7 @@ async def publish_question(update: Update, user_data: Dict[str, str]) -> str | N
 async def edit_question(update: Update, context: CallbackContext) -> State:
     await send_reply(
         update,
-        "Окей, что редактируем?",
+        "Okay, what are we editing?",
         reply_markup=question_markup,
     )
     return State.REQUEST_FOR_INPUT
@@ -301,7 +301,7 @@ async def finish_review(update: Update, context: CallbackContext) -> State:
             return ConversationHandler.END
         await send_reply(
             update,
-            f"🎉 Вопрос опубликован: <a href=\"{link}\">ссылка и ответы в канале</a>",
+            f"🎉 Question published: <a href=\"{link}\">link and answers in the channel</a>",
             reply_markup=start_markup,
         )
         return ConversationHandler.END
@@ -312,7 +312,7 @@ async def finish_review(update: Update, context: CallbackContext) -> State:
     else:
         await send_reply(
             update,
-            f"😱 Неожиданная команда. Можем начать заново - /start",
+            f"😱 Unexpected command. We can start over: /start",
             reply_markup=start_markup
         )
         return ConversationHandler.END
@@ -321,7 +321,7 @@ async def finish_review(update: Update, context: CallbackContext) -> State:
 async def fallback(update: Update, context: CallbackContext) -> State:
     await send_reply(
         update,
-        "Вы не выбрали действие. Пожалуйста, кликните на один из пунктов меню 👇",
+        "You didn't choose an action. Please tap one of the menu items 👇",
         reply_markup=question_markup,
     )
     return State.REQUEST_FOR_INPUT
@@ -330,7 +330,7 @@ async def fallback(update: Update, context: CallbackContext) -> State:
 async def error_fallback(update: Update, context: CallbackContext) -> int:
     await send_reply(
         update,
-        "Что-то пошло не так. Придётся начать всё заново — /start"
+        "Something went wrong. You'll have to start over: /start"
     )
     return ConversationHandler.END
 

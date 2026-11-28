@@ -2,11 +2,11 @@
 {% load static %}
 
 {% block title %}
-    Замьюченные юзеры
+    Muted users
 {% endblock %}
 
 {% block og_tags %}
-    <meta property="og:title" content="Замьюченные — {{ settings.APP_NAME }}">
+    <meta property="og:title" content="Muted — {{ settings.APP_NAME }}">
     <meta property="og:site_name" content="{{ settings.APP_NAME }}">
     <meta property="og:url" content="{{ settings.APP_HOST }}">
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:image" content="⛔️">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Замьюченные — {{ settings.APP_NAME }}">
+    <meta name="twitter:title" content="Muted — {{ settings.APP_NAME }}">
     <meta name="twitter:description" content="">
     <meta name="twitter:image" content="⛔️">
 
@@ -25,7 +25,7 @@
 
 {% block content %}
     <div class="friends">
-        <div class="friends-title">⛔️<br>Замьюченные юзеры</div>
+        <div class="friends-title">⛔️<br>Muted users</div>
 
         {% if muted %}
             <div class="">
@@ -34,7 +34,7 @@
                 {% endfor %}
             </div>
         {% else %}
-            <div class="friends-results-placeholder">🥰 Пока никого...</div>
+            <div class="friends-results-placeholder">🥰 Nobody yet...</div>
         {% endif %}
     </div>
 {% endblock %}

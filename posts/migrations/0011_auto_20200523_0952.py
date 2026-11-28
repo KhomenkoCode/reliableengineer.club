@@ -13,11 +13,11 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='historicalpost',
             name='type',
-            field=models.CharField(choices=[('post', 'Текст'), ('intro', '#intro'), ('link', 'Ссылка'), ('question', 'Вопрос'), ('pain', 'Боль'), ('idea', 'Идея'), ('project', 'Проект'), ('referral', 'Рефералка'), ('battle', 'Батл'), ('weekly_digest', 'Журнал Клуба')], db_index=True, default='post', max_length=32),
+            field=models.CharField(choices=[('post', 'Text'), ('intro', '#intro'), ('link', 'Link'), ('question', 'Question'), ('pain', 'Pain'), ('idea', 'Idea'), ('project', 'Project'), ('referral', 'Referral'), ('battle', 'Battle'), ('weekly_digest', 'Club Journal')], db_index=True, default='post', max_length=32),
         ),
         migrations.AlterField(
             model_name='post',
             name='type',
-            field=models.CharField(choices=[('post', 'Текст'), ('intro', '#intro'), ('link', 'Ссылка'), ('question', 'Вопрос'), ('pain', 'Боль'), ('idea', 'Идея'), ('project', 'Проект'), ('referral', 'Рефералка'), ('battle', 'Батл'), ('weekly_digest', 'Журнал Клуба')], db_index=True, default='post', max_length=32),
+            field=models.CharField(choices=[('post', 'Text'), ('intro', '#intro'), ('link', 'Link'), ('question', 'Question'), ('pain', 'Pain'), ('idea', 'Idea'), ('project', 'Project'), ('referral', 'Referral'), ('battle', 'Battle'), ('weekly_digest', 'Club Journal')], db_index=True, default='post', max_length=32),
         ),
     ]

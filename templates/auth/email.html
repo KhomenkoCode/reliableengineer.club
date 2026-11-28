@@ -4,15 +4,15 @@
     <div class="login">
         {% if restore %}
             <div class="block block-description block-description-center">
-                ⚠️ <strong>Аккаунт будет восстановлен.</strong>
-                Вы недавно запросили удаление всех своих данных, но если вы войдёте сейчас в аккаунт — всё вернётся как было.
+                ⚠️ <strong>Your account will be restored.</strong>
+                You recently requested deletion of all your data, but if you log in now, everything goes back to how it was.
             </div>
         {% endif %}
 
         <div class="block login-code">
-            <div class="login-code-title">🤘 Вам отправлен код!</div>
+            <div class="login-code-title">🤘 We've sent you a code!</div>
 
-            <div class="login-code-description">Введите секретный код доступа к Клубу, который упал вам на почту или в бота</div>
+            <div class="login-code-description">Enter the secret Club access code we sent to your email or the bot</div>
 
             <div class="login-code-form">
                 <form action="{% url "email_login_code" %}" method="get">
@@ -20,7 +20,7 @@
                     <input type="hidden" name="email" value="{{ email }}">
                     {% if goto %}<input type="hidden" name="goto" value="{{ goto }}">{% endif %}
 
-                    <button type="submit" class="button login-code-button">Войти</button>
+                    <button type="submit" class="button login-code-button">Log in</button>
                 </form>
             </div>
         </div>

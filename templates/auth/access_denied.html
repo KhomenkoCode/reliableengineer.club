@@ -28,16 +28,16 @@
 
 {% block content %}
     <div class="block access-denied">
-        <h2>Эта страница доступна только участникам Клуба 🎩</h2>
+        <h2>This page is only available to Club members 🎩</h2>
 
         <p>
-            Иногда надо закрыть дверь, чтобы поговорить открыто.
-            Вот <a href="{% url "show_post" "docs" "about" %}">чуть подробнее</a> о том, что здесь происходит.
+            Sometimes you need to close the door to talk openly.
+            Here's <a href="{% url "show_post" "docs" "about" %}">a bit more</a> about what goes on here.
         </p>
 
         <p>
             <br>
-            <a href="{% url "login" %}?goto={{ settings.APP_HOST }}{{ request.path }}" class="button">Войти</a>&nbsp;&nbsp;или&nbsp;&nbsp;<a href="{% url "join" %}" class="button">Вступить в Клуб</a>
+            <a href="{% url "login" %}?goto={{ settings.APP_HOST }}{{ request.path }}" class="button">Log in</a>&nbsp;&nbsp;or&nbsp;&nbsp;<a href="{% url "join" %}" class="button">Join the Club</a>
         </p>
     </div>
 {% endblock %}

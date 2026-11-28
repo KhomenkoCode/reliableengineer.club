@@ -25,32 +25,32 @@ ul {
 {% endblock %}
 
 {% block title %}
-    💩 Вас забанили
+    💩 You've been banned
 {% endblock %}
 
 {% block body %}
     <p>
-        Вы что-то натворили и модераторам пришлось выписать вам бан <strong>на {{ days }} {{ days | rupluralize:"день,дня,дней" }}</strong>.
+        You did something and the moderators had to ban you <strong>for {{ days }} {{ days | pluralize:"day,days" }}</strong>.
     </p>
 
     {% if reason %}
         <p style="font-size: 22px;">
-            <strong>Причина:</strong> {{ reason }}
+            <strong>Reason:</strong> {{ reason }}
         </p>
     {% endif %}
 
     <p>
-        Бан истечёт <strong>{{ user.is_banned_until | date:"j E Y" }}</strong>. Используйте это время для раздумий.
+        The ban ends on <strong>{{ user.is_banned_until | date:"j E Y" }}</strong>. Use this time to reflect.
     </p>
 
     <p>
-        Напоминаем вам, что баны в Клубе прогрессивные. За каждое следующее нарушение, даже маленькое,
-        система будет начислять прогрессивно больше дней бана, пока не дойдёт до вечного.
+        A reminder that Club bans are progressive. For each subsequent violation, even a small one,
+        the system will add progressively more days, until it reaches a permanent ban.
     </p>
 
     <p>
-        Перед тем, как писать в ответ гневное письмо о том, какие мы все тут мрази, рекомендуем передохнуть от Клуба хотя бы сутки,
-        отрефлексировать, что произошло, и насколько это соответствует ценностям нашего Клуба. Ну и бахните винца, это помогает.
+        Before writing an angry reply about what jerks we all are, we suggest taking at least a day off from the Club
+        to reflect on what happened and how it fits the Club's values. And have a glass of wine, it helps.
     </p>
 
     <br><br><br>

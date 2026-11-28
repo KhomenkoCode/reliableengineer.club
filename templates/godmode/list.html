@@ -18,7 +18,7 @@
             {% if show_create_button %}
                 <span class="godmode-create-button-spacer"></span>
                 <a href="{% url 'godmode_create_model' model_name=admin_model.name %}" class="button godmode-create-button">
-                    + Создать
+                    + Create
                 </a>
             {% endif %}
         </div>
@@ -48,10 +48,10 @@
 
                 <input type="text" name="filter_value" value="{{ current_filters.value }}" class="godmode-filters-value">
 
-                <button type="submit" class="button button-inverted godmode-filters-button">🔍 Найти</button>
+                <button type="submit" class="button button-inverted godmode-filters-button">🔍 Search</button>
 
                 {% if current_filters.value %}
-                    <a href="?page=1{% if current_sort.field %}&sort_field={{ current_sort.field }}&sort_direction={{ current_sort.direction }}{% endif %}" class="button button-inverted godmode-filters-button">❌ Очистить</a>
+                    <a href="?page=1{% if current_sort.field %}&sort_field={{ current_sort.field }}&sort_direction={{ current_sort.direction }}{% endif %}" class="button button-inverted godmode-filters-button">❌ Clear</a>
                 {% endif %}
             </div>
         </form>
@@ -87,7 +87,7 @@
 
             {% else %}
                 <div class="godmode-empty">
-                    <p>Ничего не нашлось :(</p>
+                    <p>Nothing found :(</p>
                 </div>
             {% endif %}
         </div>

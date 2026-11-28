@@ -25,11 +25,11 @@ log = logging.getLogger(__name__)
 
 async def on_help_command(update: Update, context: CallbackContext) -> None:
     await update.effective_chat.send_message(
-        "🤔 <b>Я бот Вастрик Справочной.</b>\n\n"
-        "Через меня задать вопрос и получить ответы от других членов коммьюнити.\n\n\n"
-        "Список команд:\n\n"
-        "/start - Создание и отправка вопроса\n"
-        "/help - Справка",
+        "🤔 <b>I'm the Help Desk bot.</b>\n\n"
+        "Through me you can ask a question and get answers from other community members.\n\n\n"
+        "Commands:\n\n"
+        "/start - Create and send a question\n"
+        "/help - Help",
         parse_mode=ParseMode.HTML
     )
 

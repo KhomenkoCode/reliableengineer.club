@@ -24,18 +24,18 @@ def openid_authorize(request):
             grant = server.get_consent_grant(request, end_user=request.me)
         except InvalidClientError:
             return render(request, "error.html", {
-                "title": f"Приложение '{request.GET.get('client_id')}' не найдено",
-                "message": "Убедитесь, что правильно указали client_id или обратитесь к автору приложения"
+                "title": f"App '{request.GET.get('client_id')}' not found",
+                "message": "Make sure the client_id is correct or contact the app's author"
             })
         except (UnsupportedResponseTypeError, UnsupportedGrantTypeError, InvalidScopeError):
             return render(request, "error.html", {
-                "title": f"Неправильные параметры запроса OAuth",
-                "message": "Параметры response_type, grant, scope где-то потерялись. "
-                           "Попробуйте вернуться назад и авторизоваться еще раз, обычно помогает."
+                "title": f"Invalid OAuth request parameters",
+                "message": "The response_type, grant or scope parameters got lost somewhere. "
+                           "Try going back and authorizing again, that usually helps."
             })
         except OAuth2Error as ex:
             return render(request, "error.html", {
-                "title": "Ошибка OAuth",
+                "title": "OAuth error",
                 "message": str(ex)
             })
 

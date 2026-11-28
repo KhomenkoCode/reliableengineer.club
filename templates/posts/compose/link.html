@@ -2,36 +2,36 @@
 
 {% block title %}
     {% if mode == "create" %}
-        Новая ссылка — {{ block.super }}
+        New link — {{ block.super }}
     {% else %}
-        Редактируем ссылку — {{ block.super }}
+        Editing link — {{ block.super }}
     {% endif %}
 {% endblock %}
 
 {% block content %}
     <div class="content compose">
         {% if mode == "create" %}
-            <div class="content-header">Новая ссылка</div>
+            <div class="content-header">New link</div>
         {% else %}
-            <div class="content-header">Редактируем ссылку</div>
+            <div class="content-header">Editing link</div>
         {% endif %}
 
         {% if mode == "create" or form.instance.visibility == "draft" %}
             <div class="content-description content-description-left">
                 <p>
-                    🌟 Приносите сюда всё интересное из интернета, чем вам хочется <strong>поделиться или обсудить</strong> с коммьюнити!
+                    🌟 Bring anything interesting from the internet that you want to <strong>share or discuss</strong> with the community!
                 </p>
 
                 <p>
-                    ❌ <strong>Ссылки на собственные статьи и блоги больше нельзя.</strong> Лучше напишите полноценный пост, у нас разрешены репосты!
+                    ❌ <strong>Links to your own articles and blogs are no longer allowed.</strong> Write a full post instead, reposts are allowed!
                 </p>
 
                 <p>
-                    😎 <strong>У ссылки должно быть понятное описание</strong>, чтобы другим было понятно что там. Ссылки с коротким описанием будут удаляться. Можно использовать ИИ саммари.
+                    😎 <strong>A link needs a clear description</strong> so others know what's there. Links with short descriptions will be deleted. AI summaries are fine.
                 </p>
 
                 <p>
-                    🌎 Ссылки на новостные ресурсы, статьи за пейволлом, политические срачи не приветствуются.
+                    🌎 Links to news sites, paywalled articles and political flame wars aren't welcome.
                 </p>
             </div>
         {% endif %}
@@ -54,7 +54,7 @@
                     <label for="{{ form.text.id_for_label }}" class="form-label">{{ form.text.label }}</label>
                     {{ form.text }}
                     {% if form.text.errors %}<span class="compose-form-errors">{{ form.text.errors }}</span>{% endif %}
-                    <span class="form-row-help form-row-help-wide">Можно использовать <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a></span>
+                    <span class="form-row-help form-row-help-wide">You can use <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a></span>
                 </div>
 
                 {% include "posts/compose/elements/post_settings.html" %}

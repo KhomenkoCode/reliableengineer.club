@@ -9,7 +9,7 @@ def send_new_achievement_email(user_achievement: UserAchievement):
         email_template = loader.get_template("notifications/emails/achievement.html")
         send_transactional_email(
             recipient=user_achievement.user.email,
-            subject=f"🏆 Вы получили ачивку «{user_achievement.achievement.name}»",
+            subject=f"🏆 You got the achievement “{user_achievement.achievement.name}”",
             html=email_template.render({"user": user_achievement.user, "achievement": user_achievement.achievement}),
             tags=["achievement"]
         )

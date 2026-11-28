@@ -27,7 +27,7 @@ def create_initial_settings(apps, schema_editor):
 
     ClubSettings.objects.update_or_create(
         code='app_description',
-        defaults={'value': "Всё интересное происходит за закрытыми дверями"}
+        defaults={'value': "Everything interesting happens behind closed doors"}
     )
 
 

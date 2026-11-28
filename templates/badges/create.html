@@ -6,7 +6,7 @@
     <div class="content">
         <div class="block">
             {% if comment %}
-                <div class="block-header">🏆 Наградить комментарий</div>
+                <div class="block-header">🏆 Award a comment</div>
 
                 <div class="clearfix20"></div>
 
@@ -14,7 +14,7 @@
                     {% include "comments/types/snippet.html" with comment=comment %}
                 </div>
             {% elif post and post.type == "intro" %}
-                <div class="block-header">🙏 Сказать спасибо {{ post.author.full_name }}</div>
+                <div class="block-header">🙏 Say thanks to {{ post.author.full_name }}</div>
 
                 <div class="clearfix20"></div>
 
@@ -22,7 +22,7 @@
                     {% include "users/widgets/card.html" with user=post.author %}
                 </div>
             {% elif post %}
-                <div class="block-header">🏆 Наградить пост</div>
+                <div class="block-header">🏆 Award a post</div>
 
                 <div class="clearfix20"></div>
 
@@ -34,19 +34,19 @@
             <div class="block-description block-description-center">
                 {% if not post or post.type != "intro" %}
                     <p>
-                        Когда плюсиков недостаточно, используйте награды, чтобы выразить особую благодарность автору.
-                        Ваша награда будет висеть рядом с {% if comment %}комментарием{% else %}постом{% endif %} и в его профиле.
-                        Это почётно.
+                        When upvotes aren't enough, use badges to show special gratitude to the author.
+                        Your badge will appear next to the {% if comment %}comment{% else %}post{% endif %} and in the author's profile.
+                        It's an honor.
                     </p>
                 {% endif %}
 
                 <p>
-                    Награды стоят денег, что придаёт им ценность.
-                    Для простоты расчётов мы используем дни оставшегося членства в Клубе.
+                    Badges cost something, which gives them value.
+                    To keep it simple, we use your remaining days of Club membership.
                 </p>
 
                 <p>
-                    <strong>Ваш баланс:</strong> <span class="badge-price">💎 {{ me.membership_days_left|floor }} {{ me.membership_days_left|rupluralize:"день,дня,дней" }}</span>
+                    <strong>Your balance:</strong> <span class="badge-price">💎 {{ me.membership_days_left|floor }} {{ me.membership_days_left|pluralize:"day,days" }}</span>
                 </p>
             </div>
 
@@ -73,14 +73,14 @@
                     <textarea
                         name="note"
                         maxlength="1000"
-                        placeholder="Здесь можно написать сообщение пользователю или слова благодарности..."
+                        placeholder="You can write a message or a thank-you to the user here..."
                         class="create-badge-note"
                         {% if post and post.type == "intro" %}required{% endif %}>
                     </textarea>
                 </div>
 
                 <div class="create-badge-button">
-                    <button type="submit" class="button button-big">Выдать награду</button>
+                    <button type="submit" class="button button-big">Give badge</button>
                 </div>
             </form>
         </div>

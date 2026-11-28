@@ -1,14 +1,14 @@
 {% extends "message.html" %}
 
 {% block message %}
-    <h2>☠️ Ваш аккаунт будет удалён через 5 дней</h2>
+    <h2>☠️ Your account will be deleted in 5 days</h2>
 
     <p>
-        Всего хорошего, и спасибо за рыбу!
+        So long, and thanks for all the fish!
     </p>
 
     <form method="POST" action="{% url "logout" %}">
         {% csrf_token %}
-        <button type="submit" class="button button-big">Выйти из Клуба&nbsp;<i class="fas fa-sign-out-alt"></i></button>
+        <button type="submit" class="button button-big">Leave the Club&nbsp;<i class="fas fa-sign-out-alt"></i></button>
     </form>
 {% endblock %}

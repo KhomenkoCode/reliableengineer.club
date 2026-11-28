@@ -56,9 +56,9 @@ export const imageUploadOptions = {
     uploadMethod: "POST",
     uploadFieldName: "media",
     jsonFieldName: "uploaded",
-    progressText: "![Загружаю файл...]()",
+    progressText: "![Uploading file...]()",
     urlText: "![]({filename})",
-    errorText: "Ошибка при загрузке файла :(",
+    errorText: "File upload failed :(",
     allowedTypes: [
         "image/jpeg",
         "image/png",

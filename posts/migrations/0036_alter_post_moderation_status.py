@@ -13,7 +13,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='post',
             name='moderation_status',
-            field=models.CharField(choices=[('none', '✍️ Еще не был на модерации'), ('pending', '🕓 Пост на модерации'), ('approved', '👍 Хороший пост'), ('forgiven', '☹️ Пост не одобрен, но оставлен на сайте'), ('rejected', '❌ Пост отклонен модератором')], default='none', max_length=12),
+            field=models.CharField(choices=[('none', '✍️ Not moderated yet'), ('pending', '🕓 Pending moderation'), ('approved', '👍 Good post'), ('forgiven', '☹️ Not approved, but left on the site'), ('rejected', '❌ Rejected by a moderator')], default='none', max_length=12),
         ),
         migrations.RunSQL("update posts set moderation_status='none' where moderation_status = 'pending' and visibility = 'draft'"),
     ]

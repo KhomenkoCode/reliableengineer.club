@@ -24,8 +24,8 @@ def people(request):
     query = request.GET.get("query")
     if query:
         simple = SearchQuery(query, config="simple", search_type="websearch")
-        russian = SearchQuery(query, config="russian", search_type="websearch")
-        users = users.filter(index__index=(simple | russian))
+        stemmed = SearchQuery(query, config="english", search_type="websearch")
+        users = users.filter(index__index=(simple | stemmed))
 
     tags = request.GET.getlist("tags")
     if tags:

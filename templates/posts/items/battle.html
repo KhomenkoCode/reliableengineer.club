@@ -5,10 +5,10 @@
         <div class="feed-post-title">
             {% if post.is_pinned %}<i class="fas fa-thumbtack"></i>{% endif %}
             <span class="p-name">
-                Батл: <a href="{% url "show_post" post.type post.slug %}" class="post-title-link">
-                    <span class="battle-side-a-color">{{ post.metadata.battle.sides.a.name | rutypography }}</span>
-                    или
-                    <span class="battle-side-b-color">{{ post.metadata.battle.sides.b.name | rutypography }}?</span>
+                Battle: <a href="{% url "show_post" post.type post.slug %}" class="post-title-link">
+                    <span class="battle-side-a-color">{{ post.metadata.battle.sides.a.name | typography }}</span>
+                    or
+                    <span class="battle-side-b-color">{{ post.metadata.battle.sides.b.name | typography }}?</span>
                 </a>
             </span>
 
@@ -21,7 +21,7 @@
         </div>
     </div>
     <div class="feed-post-author">
-        <a href="{% url "profile" post.author.slug %}" class="avatar"><img src="{{ post.author.get_avatar }}" alt="Аватар {{ post.author.full_name }}" loading="lazy" /></a>
+        <a href="{% url "profile" post.author.slug %}" class="avatar"><img src="{{ post.author.get_avatar }}" alt="Avatar {{ post.author.full_name }}" loading="lazy" /></a>
     </div>
     <div class="feed-post-votes">
         <span data-island="PostUpvote" data-json-initial-upvotes="{{ post.upvotes }}"
@@ -42,12 +42,12 @@
         {% endif %}
 
         <a href="{% url "show_post" post.type post.slug %}#comments" class="feed-post-comments">
-            {{ post.comment_count }} {{ post.comment_count | rupluralize:"комментарий,комментария,комментариев" }}
+            {{ post.comment_count }} {{ post.comment_count | pluralize:"comment,comments" }}
         </a>
 
         {% if post.unread_comments %}
             <a href="{% url "show_post" post.type post.slug %}#comments" class="feed-post-comments-unread">
-                +{{ post.unread_comments }} {{ post.unread_comments | rupluralize:"новый,новых,новых" }}
+                +{{ post.unread_comments }} {{ post.unread_comments | pluralize:"new,new" }}
             </a>
         {% endif %}
 

@@ -30,7 +30,7 @@ def create_comment(request, post_slug):
     post = get_object_or_404(Post, slug=post_slug)
     if not post.is_commentable and not request.me.is_moderator:
         raise AccessDenied(
-            title="Комментарии к этому посту закрыты",
+            title="Comments on this post are closed",
             data={"saved_text": request.POST.get("text")},
         )
 
@@ -45,13 +45,13 @@ def create_comment(request, post_slug):
         form = ProperCommentForm(request.POST)
         if form.is_valid():
             if form.instance.reply_to and form.instance.reply_to.post_id != post.id:
-                raise AccessDenied(title="Нельзя ответить на комментарий из другого поста")
+                raise AccessDenied(title="You can't reply to a comment from another post")
 
             if is_comment_rate_limit_exceeded(post, request.me):
                 raise RateLimitException(
-                    title="🙅‍♂️ Вы комментируете слишком часто",
-                    message="Кажется, вы достигли своего лимита на количество комментариев в день. "
-                            "Пора притормозить и подумать действительно ли они того стоят...",
+                    title="🙅‍♂️ You're commenting too often",
+                    message="Looks like you've hit your daily comment limit. "
+                            "Time to slow down and think whether they're really worth it...",
                     data={"saved_text": request.POST.get("text")},
                 )
 
@@ -92,9 +92,9 @@ def create_comment(request, post_slug):
         else:
             log.error(f"Comment form error: {form.errors}")
             return render(request, "error.html", {
-                "title": "Какая-то ошибка при публикации комментария 🤷‍♂️",
-                "message": f"Мы уже получили оповещение и скоро пофиксим. "
-                           f"Ваш коммент мы сохранили чтобы вы могли скопировать его и запостить еще раз:",
+                "title": "Something went wrong while posting your comment 🤷‍♂️",
+                "message": f"We've been notified and will fix it soon. "
+                           f"We saved your comment so you can copy it and post it again:",
                 "data": {"saved_text": request.POST.get("text")}
             }, status=500)
 
@@ -118,19 +118,19 @@ def edit_comment(request, comment_id):
 
         if comment.is_deleted:
             raise AccessDenied(
-                title="Нельзя редактировать удаленный комментарий",
-                message="Сначала тот, кто его удалил, должен его восстановить"
+                title="You can't edit a deleted comment",
+                message="Whoever deleted it has to restore it first"
             )
 
         if not comment.is_editable:
             hours = int(settings.COMMENT_EDITABLE_TIMEDELTA.total_seconds() // 3600)
             raise AccessDenied(
-                title="Время вышло",
-                message=f"Комментарий можно редактировать только в течение {hours} часов после создания"
+                title="Time's up",
+                message=f"A comment can only be edited within {hours} hours of posting"
             )
 
         if comment.post.is_draft or not comment.post.is_commentable:
-            raise AccessDenied(title="Комментарии к этому посту закрыты")
+            raise AccessDenied(title="Comments on this post are closed")
 
     post = comment.post
     FormClass = edit_form_class_for_comment(comment)
@@ -167,21 +167,21 @@ def delete_comment(request, comment_id):
     if not request.me.is_moderator:
         if comment.author != request.me and request.me != comment.post.author:
             raise AccessDenied(
-                title="Нельзя!",
-                message="Только автор комментария, поста или модератор может удалить комментарий"
+                title="Not allowed!",
+                message="Only the comment's author, the post's author or a moderator can delete a comment"
             )
 
         if not comment.is_deletable_by(request.me):
             raise AccessDenied(
-                title="Время вышло",
-                message="Комментарий можно удалять только в первые дни после создания. "
-                        "Потом только автор или модератор может это сделать."
+                title="Time's up",
+                message="A comment can only be deleted in the first days after posting. "
+                        "After that, only the author or a moderator can do it."
             )
 
         if comment.post.visibility == Post.VISIBILITY_DRAFT:
             raise AccessDenied(
-                title="Пост скрыт!",
-                message="Нельзя удалять комментарии к скрытому посту"
+                title="Post hidden!",
+                message="You can't delete comments on a hidden post"
             )
 
     with transaction.atomic():
@@ -196,8 +196,8 @@ def delete_comment(request, comment_id):
                 was_deleted = False
             else:
                 raise AccessDenied(
-                    title="Нельзя!",
-                    message="Только тот, кто удалил комментарий, может его восстановить"
+                    title="Not allowed!",
+                    message="Only whoever deleted the comment can restore it"
                 )
 
     if was_deleted:
@@ -221,8 +221,8 @@ def delete_comment_thread(request, comment_id):
     if not request.me.is_moderator:
         # only moderator can delete whole threads
         raise AccessDenied(
-            title="Нельзя!",
-            message="Только модератор может удалять треды"
+            title="Not allowed!",
+            message="Only a moderator can delete threads"
         )
 
     # delete child comments completely
@@ -240,14 +240,14 @@ def pin_comment(request, comment_id):
 
     if not request.me.is_moderator and comment.post.author != request.me:
         raise AccessDenied(
-            title="Нельзя!",
-            message="Только автор поста или модератор может пинить посты"
+            title="Not allowed!",
+            message="Only the post author or a moderator can pin comments"
         )
 
     if comment.reply_to:
         raise AccessDenied(
-            title="Нельзя!",
-            message="Можно пинить только комменты первого уровня"
+            title="Not allowed!",
+            message="Only top-level comments can be pinned"
         )
 
     comment.is_pinned = not comment.is_pinned  # toggle pin/unpin

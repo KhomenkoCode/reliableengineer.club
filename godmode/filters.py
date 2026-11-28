@@ -3,9 +3,9 @@ from django.db import models
 
 
 FILTER_OPERATORS = [
-    {"value": "contains", "label": "содержит", "lookup": "icontains"},
-    {"value": "starts_with", "label": "начинается с", "lookup": "istartswith"},
-    {"value": "ends_with", "label": "заканчивается на", "lookup": "iendswith"},
+    {"value": "contains", "label": "contains", "lookup": "icontains"},
+    {"value": "starts_with", "label": "starts with", "lookup": "istartswith"},
+    {"value": "ends_with", "label": "ends with", "lookup": "iendswith"},
     {"value": "=", "label": "=", "lookup": "icontains"},
     {"value": ">", "label": ">", "lookup": "gt"},
     {"value": "<", "label": "<", "lookup": "lt"},
@@ -90,7 +90,7 @@ def get_filterable_fields(model):
     """
     Get list of fields that can be used for filtering.
     """
-    filter_fields = [{"value": "", "label": "Любое поле"}]
+    filter_fields = [{"value": "", "label": "Any field"}]
 
     for field in model._meta.fields:
         filter_fields.append({

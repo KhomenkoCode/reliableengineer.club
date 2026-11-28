@@ -13,7 +13,7 @@
                                  data-json-hours-to-retract-vote="{{settings.RETRACT_VOTE_IN_HOURS}}"
                                  data-prop-vote-url="{% url "toggle_post_vote" post.slug %}"
                                  data-prop-variant="checkbox"
-                                 data-prop-caption="Мне тоже интересно!"
+                                 data-prop-caption="I'm interested too!"
                                  {% if upvoted_at %}
                                     data-json-initial-is-voted="true"
                                     data-prop-initial-upvote-timestamp={{upvoted_at}}
@@ -28,7 +28,7 @@
             <header class="post-header">
                 <div class="post-title">
                     {% block post_title %}
-                        <h1 class="post-inline-title p-name">{{ post.emoji }} {{ post.prefix }} {{ post.title | rutypography }}</h1>
+                        <h1 class="post-inline-title p-name">{{ post.emoji }} {{ post.prefix }} {{ post.title | typography }}</h1>
                     {% endblock %}
 
                     {% if post.label %}
@@ -41,7 +41,7 @@
                     {% if post.deleted_at %}
                         <div class="post-label">
                             <span class="label label-type-deleted">
-                                <span class="label-title">Удалённый пост</span>
+                                <span class="label-title">Deleted post</span>
                             </span>
                         </div>
                     {% elif post.visibility == "draft" %}
@@ -68,7 +68,7 @@
 
                 {% if upvoted_users %}
                     <div class="post-upvoters">
-                        <div class="post-upvoters-text">{{ post.upvotes }} {{ post.upvotes | rupluralize:"человек,человека,человек" }} тоже {{ post.upvotes | rupluralize:"ждёт,ждут,ждут" }} такой пост 👉</div>
+                        <div class="post-upvoters-text">{{ post.upvotes }} {{ post.upvotes | pluralize:"person is,people are" }} also waiting for this post 👉</div>
                         {% for user in upvoted_users %}
                             {% include "users/widgets/round.html" with user=user show_name=False %}
                         {% endfor %}
@@ -94,12 +94,12 @@
 
     <div class="post-underpost-disclaimer">
         <p>
-            ☝️ Это запрос на новый пост в Клубе. Если у вас есть личный опыт по теме — напишите об этом отдельный пост
-            или скооперируйтесь с кем-то в комментариях, а потом прилинкуйте его сюда. Постов может быть много, любой опыт полезен!
+            ☝️ This is a request for a new post in the Club. If you have personal experience on the topic, write a separate post about it
+            or team up with someone in the comments, then link it here. There can be many posts; any experience is useful!
         </p>
 
         <p>
-            🚨 <strong>Не нужно отвечать на запрос прям в комментах — мы хотим полноценный пост!</strong>
+            🚨 <strong>Don't answer the request in the comments, we want a full post!</strong>
         </p>
     </div>
 </section>
@@ -109,11 +109,11 @@
 {% block comments_rules %}
     <div class="post-comments-rules">
         <ul>
-            <li>🙅‍♂️ <strong>Не начинайте отвечать на запрос прямо в комментах.</strong> Это именно просьба написать длинный пост, для <a href="/question/">вопросов и ответов</a> у нас есть другой раздел.</li>
-            <li>🔗 В комментарии можно линковать похожие посты из Клуба, хотя это и не отменяет оригинального запроса.</li>
-            <li>💬 Обсуждать и уточнять детали запроса в комментах тоже можно.</li>
-            <li>🤔 Ссылки на посты не из Клуба не приветствуются. Нагуглить мы и сами можем!</li>
-            <li>🏆 Написанные по теме посты хорошо бы запинить в комментах и обдарить наградами их авторов!</li>
+            <li>🙅‍♂️ <strong>Don't start answering the request in the comments.</strong> It's a request for a long post; for <a href="/question/">questions and answers</a> we have another section.</li>
+            <li>🔗 You can link similar Club posts in the comments, though that doesn't cancel the original request.</li>
+            <li>💬 You can also discuss and clarify the request in the comments.</li>
+            <li>🤔 Links to posts outside the Club aren't welcome. We can google too!</li>
+            <li>🏆 Posts written on the topic should be pinned in the comments and their authors showered with badges!</li>
         </ul>
     </div>
 {% endblock %}

@@ -5,12 +5,12 @@ from authn.models.openid import OAuth2App
 
 class AppForm(forms.ModelForm):
     name = forms.CharField(
-        label="Название приложения",
+        label="App name",
         required=True,
     )
 
     description = forms.CharField(
-        label="Описание для пользователя",
+        label="Description for users",
         required=True,
         widget=forms.Textarea(
             attrs={
@@ -20,12 +20,12 @@ class AppForm(forms.ModelForm):
     )
 
     website = forms.URLField(
-        label="URL вашего сайта или бота",
+        label="Your website or bot URL",
         required=False,
     )
 
     redirect_uris = forms.CharField(
-        label="Разрешенные Callback URL для OAuth (можно несколько через запятую)",
+        label="Allowed OAuth callback URLs (comma-separated)",
         required=False,
         widget=forms.Textarea(
             attrs={

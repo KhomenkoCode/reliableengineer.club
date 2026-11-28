@@ -18,13 +18,13 @@ def is_moderator(callback):
     @wraps(callback)
     async def wrapper(update: Update, context: CallbackContext, *args, **kwargs):
         if update.effective_chat.id != int(settings.TELEGRAM_ADMIN_CHAT_ID):
-            await update.effective_chat.send_message("❌ Для этого действия нужно быть в чате модераторов")
+            await update.effective_chat.send_message("❌ You need to be in the moderators' chat for this")
             return None
 
         moderator = User.objects.filter(telegram_id=update.effective_user.id).first()
         if not moderator or not moderator.is_moderator:
             await update.effective_chat.send_message(
-                f"⚠️ '{update.effective_user.full_name}' не модератор или не привязал бота к аккаунту"
+                f"⚠️ '{update.effective_user.full_name}' isn't a moderator or hasn't linked the bot to their account"
             )
             return None
 
@@ -40,10 +40,10 @@ def is_club_member(callback):
 
         if str(update.effective_user.id) not in set(club_users):
             if update.callback_query:
-                await update.callback_query.answer(text=f"☝️ Привяжи бота к профилю, братишка")
+                await update.callback_query.answer(text=f"☝️ Link the bot to your profile, buddy")
             else:
                 await update.message.reply_text(
-                    f"☝️ Привяжи <a href=\"https://reliableengineer.club/user/me/edit/bot/\">бота</a> к профилю, братишка",
+                    f"☝️ Link the <a href=\"https://reliableengineer.club/user/me/edit/bot/\">bot</a> to your profile, buddy",
                     parse_mode=ParseMode.HTML
                 )
             return None

@@ -5,7 +5,7 @@
         <div class="godmode-section">
             <div class="godmode-header">
                 <span>👥</span>
-                <span>Пользователи на модерации</span>
+                <span>Users awaiting moderation</span>
                 <span>({{ users.count }})</span>
             </div>
 
@@ -13,11 +13,11 @@
                 <table class="godmode-table">
                     <thead>
                         <tr>
-                            <th class="godmode-table-header">Имя</th>
-                            <th class="godmode-table-header">Компания</th>
-                            <th class="godmode-table-header">Гео</th>
-                            <th class="godmode-table-header">Дата регистрации</th>
-                            <th class="godmode-table-header">Действия</th>
+                            <th class="godmode-table-header">Name</th>
+                            <th class="godmode-table-header">Company</th>
+                            <th class="godmode-table-header">Location</th>
+                            <th class="godmode-table-header">Registered</th>
+                            <th class="godmode-table-header">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -49,10 +49,10 @@
                                 <td>
                                     <div class="godmode-actions">
                                         <button class="button button-small button-green" onclick="approveUser('{{ user.id }}')">
-                                            ✅ Одобрить
+                                            ✅ Approve
                                         </button>
                                         <button class="button button-small button-red" onclick="rejectUser('{{ user.id }}')">
-                                            ❌ Отклонить
+                                            ❌ Reject
                                         </button>
                                     </div>
                                 </td>
@@ -70,7 +70,7 @@
         <div class="godmode-section">
             <div class="godmode-header">
                 <span>📝</span>
-                <span>Посты на модерации</span>
+                <span>Posts awaiting moderation</span>
                 <span>({{ posts.count }})</span>
             </div>
 
@@ -78,10 +78,10 @@
                 <table class="godmode-table">
                     <thead>
                         <tr>
-                            <th class="godmode-table-header">Заголовок</th>
-                            <th class="godmode-table-header">Автор</th>
-                            <th class="godmode-table-header">Дата создания</th>
-                            <th class="godmode-table-header">Действия</th>
+                            <th class="godmode-table-header">Title</th>
+                            <th class="godmode-table-header">Author</th>
+                            <th class="godmode-table-header">Created</th>
+                            <th class="godmode-table-header">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -99,10 +99,10 @@
                                 <td>
                                     <div class="godmode-actions">
                                         <button class="button button-small button-green" onclick="approvePost('{{ post.id }}')">
-                                            ✅ Одобрить
+                                            ✅ Approve
                                         </button>
                                         <button class="button button-small button-red" onclick="rejectPost('{{ post.id }}')">
-                                            ❌ Отклонить
+                                            ❌ Reject
                                         </button>
                                     </div>
                                 </td>
@@ -117,7 +117,7 @@
     <!-- Empty State -->
     {% if not users and not posts %}
         <div class="godmode-empty">
-            <p>🎉 Нет ничего для модерации!</p>
+            <p>🎉 Nothing to moderate!</p>
         </div>
     {% endif %}
 </div>

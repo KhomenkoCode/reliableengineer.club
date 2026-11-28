@@ -13,7 +13,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='postsubscription',
             name='type',
-            field=models.CharField(choices=[('all', 'Все комментарии'), ('top', 'Только комментарии первого уровня')], default='top', max_length=32),
+            field=models.CharField(choices=[('all', 'All comments'), ('top', 'Top-level comments only')], default='top', max_length=32),
         ),
         # for all post authors set type = all
         migrations.RunSQL(

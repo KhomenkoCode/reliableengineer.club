@@ -3,11 +3,11 @@
 {% load paginator %}
 
 {% block title %}
-    Мои чуваки — {{ block.super }}
+    My dudes — {{ block.super }}
 {% endblock %}
 
 {% block og_tags %}
-    <meta property="og:title" content="Мои чуваки — {{ settings.APP_NAME }}">
+    <meta property="og:title" content="My dudes — {{ settings.APP_NAME }}">
     <meta property="og:site_name" content="{{ settings.APP_NAME }}">
     <meta property="og:url" content="{{ settings.APP_HOST }}">
     <meta property="og:type" content="website" />
@@ -15,7 +15,7 @@
     <meta property="og:image" content="🤝">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Мои чуваки — {{ settings.APP_NAME }}">
+    <meta name="twitter:title" content="My dudes — {{ settings.APP_NAME }}">
     <meta name="twitter:description" content="">
     <meta name="twitter:image" content="🤝">
 
@@ -26,10 +26,10 @@
 
 {% block content %}
     <div class="friends">
-        <div class="friends-title">🤝<br>Мои чуваки</div>
+        <div class="friends-title">🤝<br>My dudes</div>
 
         <div class="friends-description">
-            Это твои чуваки. Их новые посты и комментарии будут приходить тебе уведомлениями в боте.
+            These are your dudes. Their new posts and comments will reach you as bot notifications.
         </div>
 
         {% if friends_paginated %}
@@ -41,7 +41,7 @@
                 {% paginator friends_paginated %}
             </div>
         {% else %}
-            <div class="friends-results-placeholder">😖 Никого не найдено...</div>
+            <div class="friends-results-placeholder">😖 Nobody found...</div>
         {% endif %}
     </div>
 {% endblock %}

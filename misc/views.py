@@ -85,8 +85,8 @@ def write_to_crew(request, crew):
         text = request.POST.get("text")
         if not text:
             return render(request, "error.html", {
-                "title": f"Надо написать какой-то текст",
-                "message": "А то что мы будем читать-то?"
+                "title": f"You need to write some text",
+                "message": "Otherwise what are we going to read?"
             })
 
         send_telegram_message(
@@ -101,8 +101,8 @@ def write_to_crew(request, crew):
         )
 
         return render(request, "message.html", {
-            "title": "✅ Ваше письмо отправлено",
-            "message": "Мы его прочитаем и обсудим."
+            "title": "✅ Your message was sent",
+            "message": "We'll read it and discuss it."
         })
 
 

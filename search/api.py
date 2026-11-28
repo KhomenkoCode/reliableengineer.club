@@ -20,7 +20,7 @@ MAX_RESULTS = 25
 def api_search(request, content_type=None):
     query = (request.GET.get("q") or "").strip()
     if not query:
-        raise ApiBadRequest(title="Пустой запрос", message="Передайте параметр q")
+        raise ApiBadRequest(title="Empty query", message="Pass the q parameter")
 
     results = SearchIndex.search(query).select_related(
         "post__author", "comment__author", "comment__post", "user"

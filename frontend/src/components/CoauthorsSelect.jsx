@@ -48,8 +48,8 @@ export default function CoauthorsSelect({ id, searchUrl, initialUsers = [], init
         <SearchSelect
             id={`id_${id}`}
             name={id}
-            label="Соавторы"
-            placeholder="Найти по имени или нику"
+            label="Co-authors"
+            placeholder="Find by name or nickname"
             multiple
             selected={selected.map((user) => ({ value: user.slug, label: user.full_name, image: user.avatar }))}
             onChange={(users) =>
@@ -60,9 +60,9 @@ export default function CoauthorsSelect({ id, searchUrl, initialUsers = [], init
             onQueryChange={setQuery}
             hint={
                 selected.length >= 10
-                    ? "Можно добавить не больше 10 соавторов"
+                    ? "You can add up to 10 co-authors"
                     : query.length < 3
-                      ? "Введите минимум 3 символа для поиска"
+                      ? "Type at least 3 characters to search"
                       : ""
             }
             error={error}

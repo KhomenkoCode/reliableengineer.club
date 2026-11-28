@@ -1,31 +1,31 @@
 import { pluralize, isCommunicationForm, findParentForm, throttle, isMobile } from "../lib/utils";
 
 describe("pluralize", () => {
-    const words = ["пост", "поста", "постов"];
+    const words = ["post", "posts"];
 
     test.each([
-        [0, "постов"],
-        [1, "пост"],
-        [2, "поста"],
-        [3, "поста"],
-        [4, "поста"],
-        [5, "постов"],
-        [10, "постов"],
-        [11, "постов"],
-        [12, "постов"],
-        [13, "постов"],
-        [14, "постов"],
-        [19, "постов"],
-        [20, "постов"],
-        [21, "пост"],
-        [22, "поста"],
-        [24, "поста"],
-        [25, "постов"],
-        [30, "постов"],
-        [101, "пост"],
-        [102, "поста"],
-        [111, "постов"],
-        [112, "постов"],
+        [0, "posts"],
+        [1, "post"],
+        [2, "posts"],
+        [3, "posts"],
+        [4, "posts"],
+        [5, "posts"],
+        [10, "posts"],
+        [11, "posts"],
+        [12, "posts"],
+        [13, "posts"],
+        [14, "posts"],
+        [19, "posts"],
+        [20, "posts"],
+        [21, "posts"],
+        [22, "posts"],
+        [24, "posts"],
+        [25, "posts"],
+        [30, "posts"],
+        [101, "posts"],
+        [102, "posts"],
+        [111, "posts"],
+        [112, "posts"],
     ])("pluralize(%i) => %s", (count, expected) => {
         expect(pluralize(count, words)).toBe(expected);
     });

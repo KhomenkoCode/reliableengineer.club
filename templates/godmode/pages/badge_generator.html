@@ -9,23 +9,23 @@
             </span>
 
             <span class="form-row">
-                <label><input type="checkbox" name="hide_bio" value="1" {% if hide_bio %}checked{% endif %}> Спрятать био</label>
+                <label><input type="checkbox" name="hide_bio" value="1" {% if hide_bio %}checked{% endif %}> Hide bio</label>
             </span>
 
             <span class="form-row">
-                <label><input type="checkbox" name="hide_badges" value="1" {% if hide_badges %}checked{% endif %}> Спрятать бейджики</label>
+                <label><input type="checkbox" name="hide_badges" value="1" {% if hide_badges %}checked{% endif %}> Hide badges</label>
             </span>
 
             <span class="form-row">
-                <label><input type="checkbox" name="hide_stats" value="1" {% if hide_stats %}checked{% endif %}> Спрятать стаж</label>
+                <label><input type="checkbox" name="hide_stats" value="1" {% if hide_stats %}checked{% endif %}> Hide tenure</label>
             </span>
 
             <span class="form-row">
-                <label>Повторить каждый бейджик N раз <input type="label" name="repeat" value="{{ repeat|default:1 }}"></label>
+                <label>Repeat each badge N times <input type="label" name="repeat" value="{{ repeat|default:1 }}"></label>
             </span>
 
             <span class="form-row">
-                <input type="submit" value="Генерировать">
+                <input type="submit" value="Generate">
             </span>
         </form>
     </div>

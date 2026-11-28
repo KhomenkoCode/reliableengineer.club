@@ -3,7 +3,7 @@
 {% load godmode_filters %}
 
 {% block title %}
-    Редактировать {{ admin_model.title }} — {{ block.super }}
+    Edit {{ admin_model.title }} — {{ block.super }}
 {% endblock %}
 
 {% block godmode_content %}
@@ -58,11 +58,11 @@
                         <a
                             href="{% url 'godmode_delete_model' model_name=admin_model.name item_id=item|get_attr:primary_key_field %}"
                             class="button button-inverted"
-                        >Удалить</a>
+                        >Delete</a>
                     {% else %}
                         <span>&nbsp;</span>
                     {% endif %}
-                    <button type="submit" class="button">Сохранить</button>
+                    <button type="submit" class="button">Save</button>
                 </div>
             </div>
         </form>

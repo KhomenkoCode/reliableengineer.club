@@ -2,7 +2,7 @@
 {% load static react %}
 
 {% block title %}
-    Редактирование профиля — {{ block.super }}
+    Edit profile — {{ block.super }}
 {% endblock %}
 
 {% block css %}
@@ -11,7 +11,7 @@
 
 {% block content %}
     <div class="content user-edit">
-        <div class="form-title">😎<br>Редактирование профиля</div>
+        <div class="form-title">😎<br>Edit profile</div>
 
         {% if form.non_field_errors %}
             <div class="form-row form-row-center">
@@ -24,18 +24,18 @@
         <div class="block">
             <div class="block-description block-description-center">
                 <p>
-                    E-mail для входа и уведомлений: <strong>{{ user.email }}</strong>
+                    Email for login and notifications: <strong>{{ user.email }}</strong>
                 </p>
 
                 <p>
-                    Ваш юзернейм в Клубе: <strong>{{ user.slug }}</strong>
+                    Your Club username: <strong>{{ user.slug }}</strong>
                 </p>
             </div>
 
             <div class="block-description">
-                Сменить их можно, только <a href="mailto:club@reliableengineer.club">написав нам</a> на почту.
-                От смены этих настроек могут поломаться комментарии и всякие уведомления,
-                потому мы предпочитаем делать это руками.
+                You can only change them by <a href="mailto:club@reliableengineer.club">emailing us</a>.
+                Changing these settings can break comments and various notifications,
+                so we prefer to do it by hand.
             </div>
         </div>
 
@@ -54,7 +54,7 @@
 
                 <div class="form-row">
                     <label for="{{ form.company.id_for_label }}" class="form-label">
-                        Компания
+                        Company
                     </label>
                     {{ form.company }}
                     {% if form.company.errors %}<span class="form-row-errors">{{ form.company.errors }}</span>{% endif %}
@@ -62,7 +62,7 @@
 
                 <div class="form-row">
                     <label for="{{ form.position.id_for_label }}" class="form-label">
-                        Должность
+                        Position
                     </label>
                     {{ form.position }}
                     {% if form.position.errors %}<span class="form-row-errors">{{ form.position.errors }}</span>{% endif %}
@@ -70,18 +70,18 @@
 
                 <div class="form-row">
                     <label for="{{ form.bio.id_for_label }}" class="form-label">
-                        Ссылочки на себя и всякое такое
+                        Links to yourself and the like
                     </label>
                     {{ form.bio }}
                     {% if form.bio.errors %}<span class="form-row-errors">{{ form.bio.errors }}</span>{% endif %}
                     <span class="form-row-help">
-                        Используйте Markdown и Эмодзи чтобы сделать красиво. Всё зависит от вашего воображения
+                        Use Markdown and emoji to make it pretty. It's all up to your imagination
                     </span>
                 </div>
 
                 <div class="form-row">
                     <label for="{{ form.country.id_for_label }}" class="form-label">
-                        Страна и город
+                        Country and city
                     </label>
                     {{ form.country }} {{ form.city }}
                     {% if form.country.errors %}<span class="form-row-errors">{{ form.country.errors }}</span>{% endif %}
@@ -90,7 +90,7 @@
 
                 <div class="form-row" id="map-location">
                     <label class="form-label">
-                        Где отображать вас на общей <strong><a href="{% url "people" %}">карте</a></strong>?
+                        Where should we show you on the shared <strong><a href="{% url "people" %}">map</a></strong>?
                     </label>
                     <div>{% react "LocationSelect" default_latitude=user.latitude|default:0 default_longitude=user.longitude|default:0 %}</div>
                     {% if form.latitude.errors %}<span class="form-row-errors">Latitude: {{ form.latitude.errors }}</span>{% endif %}
@@ -107,31 +107,31 @@
                     {% if form.referer.errors %}<span class="form-row-errors">{{ form.referer.errors }}</span>{% endif %}
 
                     <span class="form-row-help">
-                        Имя или профиль человека, который рассказал вам про Клуб. Если нашли сами — оставьте пустым.
+                        Name or profile of the person who told you about the Club. If you found it yourself, leave it empty.
                     </span>
                 </div>
 
-                <button type="submit" class="button button-big" name="profile_publicity_level" value="{{ user.profile_publicity_level }}">Сохранить изменения</button>
+                <button type="submit" class="button button-big" name="profile_publicity_level" value="{{ user.profile_publicity_level }}">Save changes</button>
 
                 <div class="clearfix50"></div>
             </div>
 
             <div class="block">
-                <div class="block-header">🥷 Публичность профиля</div>
+                <div class="block-header">🥷 Profile visibility</div>
 
                 <div class="block-description">
                     <p>
-                        Эта настройка влияет только на то, как видят вас люди, не зарегистрированные в Клубе. Для членов Клуба ваш профиль, интро и контакты всегда доступны.
+                        This setting only affects how people who aren't registered in the Club see you. Club members can always see your profile, intro and contacts.
                     </p>
 
                     <p>
                         {% if user.profile_publicity_level == 'public' %}
-                            Сейчас ваш профиль <strong>ОТКРЫТ</strong> для большого интернета по ссылке: <a href="{{ settings.APP_HOST }}{% url "profile" user.slug %}" target="_blank">{{ settings.APP_HOST }}{% url "profile" user.slug %}</a>
+                            Your profile is currently <strong>OPEN</strong> to the whole internet at: <a href="{{ settings.APP_HOST }}{% url "profile" user.slug %}" target="_blank">{{ settings.APP_HOST }}{% url "profile" user.slug %}</a>
                         {% else %}
-                            Сейчас ваш профиль <strong>СКРЫТ</strong> от большого интернета.
+                            Your profile is currently <strong>HIDDEN</strong> from the whole internet.
                         {% endif %}
 
-                        Ваши комментарии в публичных постах {% if user.profile_publicity_level == 'private' %}<strong>НЕ ВИДНЫ</strong>{% else %}<strong>ВИДНЫ</strong>{% endif %}.
+                        Your comments in public posts are {% if user.profile_publicity_level == 'private' %}<strong>NOT VISIBLE</strong>{% else %}<strong>VISIBLE</strong>{% endif %}.
                     </p>
                 </div>
 
@@ -147,7 +147,7 @@
                                 <label for="{{ form.profile_publicity_level.0.id_for_label }}" class="big-radio-label">
                                     <i class="fas fa-ambulance"></i>
                                     <span class="big-radio-title">{{ form.profile_publicity_level.0.choice_label }}</span>
-                                    <span class="big-radio-description">Скрывает ваши комменты и био в публичных постах. Не дает находить вас через бота.</span>
+                                    <span class="big-radio-description">Hides your comments and bio in public posts. Prevents finding you through the bot.</span>
                                 </label>
                             </div>
                             <div class="big-radio-item">
@@ -155,7 +155,7 @@
                                 <label for="{{ form.profile_publicity_level.1.id_for_label }}" class="big-radio-label">
                                     <i class="fas fa-smile"></i>
                                     <span class="big-radio-title">{{ form.profile_publicity_level.1.choice_label }}</span>
-                                    <span class="big-radio-description">Профиль скрыт от интернета, но ваши комментарии в публичных постах видны</span>
+                                    <span class="big-radio-description">Your profile is hidden from the internet, but your comments in public posts are visible</span>
                                 </label>
                             </div>
                             <div class="big-radio-item">
@@ -163,18 +163,18 @@
                                 <label for="{{ form.profile_publicity_level.2.id_for_label }}" class="big-radio-label">
                                     <i class="fas fa-star"></i>
                                     <span class="big-radio-title">{{ form.profile_publicity_level.2.choice_label }}</span>
-                                    <span class="big-radio-description">Профиль и интро видны даже из большого интернета, прям как соцсетка!</span>
+                                    <span class="big-radio-description">Your profile and intro are visible even to the whole internet, just like a social network!</span>
                                 </label>
                             </div>
                         </div>
                     </div>
 
                     <p>
-                        ⚠️ Приватность профиля не означает, что ваши данные не смогут украсть злые люди. Эта опция лишь усложняет жизнь ботам, но вас всё так же могут спалить другие люди.
+                        ⚠️ A private profile doesn't mean bad people can't steal your data. This option only makes life harder for bots; other people can still expose you.
                     </p>
                 </div>
 
-                <button type="submit" class="button button-big">Сохранить настройки публичности</button>
+                <button type="submit" class="button button-big">Save visibility settings</button>
 
                 <div class="clearfix50"></div>
             </div>

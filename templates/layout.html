@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {% load static react %}
-<html lang="ru">
+<html lang="en">
 <head>
     <title>{% block title %}{{ settings.APP_TITLE }}{% endblock %}</title>
 
@@ -24,7 +24,7 @@
 
     {% block feeds %}
         <link rel="alternate" type="application/rss+xml"
-              title="reliableengineer.club: Новые посты"
+              title="reliableengineer.club: new posts"
               href="{{ settings.APP_HOST }}{% url "rss" %}" />
 
         <link rel="alternate" title="reliableengineer.club: JSON Feed"
@@ -66,22 +66,16 @@
 {% block footer %}
     <footer class="footer" id="footer">
         <div class="footer-left">
-            <a href="{% url "show_post" "docs" "about" %}">О Клубе</a> &nbsp;&middot;&nbsp;
+            <a href="{% url "show_post" "docs" "about" %}">About club</a> &nbsp;&middot;&nbsp;
 
-            <a href="{{ settings.VALUES_GUIDE_URL }}">Наши ценности</a> &nbsp;&middot;&nbsp;
+            <a href="{{ settings.VALUES_GUIDE_URL }}">Our values</a> &nbsp;&middot;&nbsp;
 
-            <a href="{% url "crew" %}">Команда</a> &nbsp;&middot;&nbsp;
+            <a href="{% url "show_post" "docs" "privacy_policy" %}">Privacy Policy</a> &nbsp;&middot;&nbsp;
 
-            <a href="{% url "show_post" "docs" "privacy_policy" %}">Политика приватности</a> &nbsp;&middot;&nbsp;
-
-            <a href="{% url "show_post" "docs" "contact" %}">Связаться с нами</a>
-
-            <br><br>
-
-            <a href="https://github.com/KhomenkoCode/reliableengineer.club">Опенсорс</a>
+            <a href="{% url "show_post" "docs" "contact" %}">contact us</a> &nbsp;&middot;&nbsp;
+            <a href="https://github.com/KhomenkoCode/reliableengineer.club">opensourced from vas3k club</a>
 
             <br><br>
-
             CC BY-SA
         </div>
         <div class="footer-right">
@@ -90,7 +84,7 @@
             {% if me %}
                 <form method="POST" action="{% url "logout" %}" class="footer-logout">
                     {% csrf_token %}
-                    <button type="submit" class="footer-logout-button">Выйти&nbsp;<i class="fas fa-sign-out-alt"></i></button>
+                    <button type="submit" class="footer-logout-button">Exit&nbsp;<i class="fas fa-sign-out-alt"></i></button>
                 </form>
             {% endif %}
         </div>

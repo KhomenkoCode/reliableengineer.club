@@ -7,35 +7,35 @@ from users.models.user import User
 
 
 class UserHatForm(forms.Form):
-    add_hat = forms.BooleanField(label="Выдать новую шапку", required=False)
+    add_hat = forms.BooleanField(label="Give a new hat", required=False)
 
     new_hat = forms.ChoiceField(
-        label="Выбрать из имеющихся",
+        label="Pick an existing one",
         choices=[(None, "---")] + [(key, value.get("title")) for key, value in HATS.items()],
         required=False,
     )
 
     new_hat_name = forms.CharField(
-        label="Создать новый титул",
+        label="Create a new title",
         max_length=48,
         required=False
     )
 
     new_hat_icon = ImageUploadField(
-        label="Иконка",
+        label="Icon",
         required=False,
         resize=(256, 256),
     )
 
     new_hat_color = forms.CharField(
-        label="Цвет",
+        label="Color",
         initial="#000000",
         max_length=16,
         required=False
     )
 
     remove_hat = forms.BooleanField(
-        label="Удалить текущую шапку",
+        label="Remove the current hat",
         required=False
     )
 
@@ -60,8 +60,8 @@ def post_hat_action(request, user: User, **context):
 
             return render(request, "godmode/message.html", {
                 **context,
-                "title": f"У юзера {user.full_name} отобрали шапку",
-                "message": f"Штош...",
+                "title": f"{user.full_name}'s hat was taken away",
+                "message": f"Oh well...",
             })
 
         if data["add_hat"]:
@@ -81,8 +81,8 @@ def post_hat_action(request, user: User, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Юзеру {user.full_name} выдали шапку {user.hat.get('title', 'без названия')}",
-            "message": f"Ура 🎉",
+            "title": f"{user.full_name} got the hat {user.hat.get('title', 'untitled')}",
+            "message": f"Hooray 🎉",
         })
     else:
         return render(request, "godmode/action.html", {

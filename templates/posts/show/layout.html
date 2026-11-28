@@ -15,12 +15,12 @@
     <meta property="og:site_name" content="{{ settings.APP_NAME }}">
     <meta property="og:url" content="{{ settings.APP_HOST }}{% url "show_post" post.type post.slug %}">
     <meta property="og:type" content="article" />
-    <meta property="og:description" content="{% if post.is_public %}{{ post.description | truncatechars:150 }}{% else %}🔒 Это закрытый пост, доступный только членам Клуба{% endif %}">
+    <meta property="og:description" content="{% if post.is_public %}{{ post.description | truncatechars:150 }}{% else %}🔒 This is a private post, available only to Club members{% endif %}">
     <meta property="og:image" content="{{ post_og_image }}">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{% if post.prefix %}{{ post.prefix }} {% endif %}{{ post.title }} — {{ settings.APP_NAME }}">
-    <meta name="twitter:description" content="{% if post.is_public %}{{ post.description | truncatechars:150 }}{% else %}🔒 Это закрытый пост, доступный только членам Клуба{% endif %}">
+    <meta name="twitter:description" content="{% if post.is_public %}{{ post.description | truncatechars:150 }}{% else %}🔒 This is a private post, available only to Club members{% endif %}">
     <meta name="twitter:image" content="{{ post_og_image }}">
 {% endblock %}
 
@@ -48,19 +48,19 @@
                     <div class="post-comments-title-left">
                         {% if post.comment_count > 0 %}
                             <a href="#comments" class="post-comments-count">
-                                {{ post.comment_count }}  {{ post.comment_count | rupluralize:"комментарий,комментария,комментариев" }} 👇
+                                {{ post.comment_count }}  {{ post.comment_count | pluralize:"comment,comments" }} 👇
                             </a>
 
                             <form action=".#comments" method="get" class="post-comments-order">
                                 <select name="comment_order" onchange="this.form.submit()">
-                                    <option value="-upvotes" {% if comment_order == "-upvotes" %}selected{% endif %}>по крутости</option>
-                                    <option value="-created_at" {% if comment_order == "-created_at" %}selected{% endif %}>по свежести</option>
-                                    <option value="created_at" {% if comment_order == "created_at" %}selected{% endif %}>по порядку</option>
+                                    <option value="-upvotes" {% if comment_order == "-upvotes" %}selected{% endif %}>by coolness</option>
+                                    <option value="-created_at" {% if comment_order == "-created_at" %}selected{% endif %}>newest first</option>
+                                    <option value="created_at" {% if comment_order == "created_at" %}selected{% endif %}>in order</option>
                                 </select>
                             </form>
                         {% elif post.is_commentable %}
                             <a href="#comments" class="post-comments-count">
-                                Откомментируйте первым 👇
+                                Be the first to comment 👇
                             </a>
                         {% endif %}
                     </div>
@@ -72,7 +72,7 @@
                                 {% if subscription %}data-json-is-active-by-default="true"{% endif %}
                                 data-prop-class-name="post-comments-subscription"
                             >
-                                подписка на комментарии
+                                subscribe to comments
                             </span>
                         {% endif %}
                     </div>
@@ -91,17 +91,17 @@
 
                 {% if me and me.is_active_membership and post.is_commentable or me.is_moderator %}
                     <div class="post-comments-form" id="post-comments-form">
-                        {% include "comments/forms/comment.html" with post=post form=comment_form save_message="Отправить"%}
+                        {% include "comments/forms/comment.html" with post=post form=comment_form save_message="Send"%}
                     </div>
 
                     {% block comments_rules %}
                         <div class="post-comments-rules">
                             <ul>
-                                <li>🤬 Помните, что за оскорбление других участников, пассивную агрессию, недружелюбность и прочие нарушения <a href="{% url "show_post" "docs" "about" %}">правил этикета</a> — будет бан</li>
-                                <li>☝️ Если кто-то ведёт себя плохо — скажите ему. Если он продолжает, позовите <a href="/user/moderator/">@moderator</a></li>
-                                <li>👀 Автор поста может и должен модерировать срачи в комментариях</li>
-                                <li>🥰 Не душните, расслабьтесь и будьте сладкими пирожочками</li>
-                                <li>✍️ Можно использовать <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a></li>
+                                <li>🤬 Remember that insulting other members, passive aggression, unfriendliness and other violations of the <a href="{% url "show_post" "docs" "about" %}">etiquette rules</a> will get you banned</li>
+                                <li>☝️ If someone behaves badly, tell them. If they keep going, call <a href="/user/moderator/">@moderator</a></li>
+                                <li>👀 The post author can and should moderate flame wars in the comments</li>
+                                <li>🥰 Don't be a bore, relax and be sweeties</li>
+                                <li>✍️ You can use <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a></li>
                             </ul>
                         </div>
                     {% endblock %}

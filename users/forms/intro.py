@@ -11,7 +11,7 @@ from common.forms import ImageUploadField
 
 class UserInitialIntroForm(ModelForm):
     slug = forms.CharField(
-        label="Никнейм",
+        label="Nickname",
         required=True,
         max_length=32,
         min_length=3,
@@ -21,7 +21,7 @@ class UserInitialIntroForm(ModelForm):
         }),
     )
     full_name = forms.CharField(
-        label="Как вас зовут",
+        label="Your name",
         required=True,
         max_length=128
     )
@@ -30,39 +30,39 @@ class UserInitialIntroForm(ModelForm):
         required=True
     )
     avatar = ImageUploadField(
-        label="Аватар или фото",
+        label="Avatar or photo",
         required=False,
         resize=(512, 512),
         convert_to="jpg",
     )
     city = forms.CharField(
-        label="город",
+        label="City",
         required=True,
         max_length=120
     )
     country = forms.ChoiceField(
-        label="Страна",
+        label="Country",
         choices=COUNTRIES,
         required=True
     )
     bio = forms.CharField(
-        label="Контакты, соцсети и краткое био",
+        label="Contacts, social links and a short bio",
         required=True,
         max_length=1024,
         widget=forms.Textarea(attrs={"maxlength": 1024}),
     )
     company = forms.CharField(
-        label="Компания",
+        label="Company",
         required=True,
         max_length=128
     )
     position = forms.CharField(
-        label="Должность или что вы делаете",
+        label="Position or what you do",
         required=True,
         max_length=128
     )
     referer = forms.CharField(
-        label="Кто рассказал вам про Клуб?",
+        label="Who told you about the Club?",
         required=False,
         max_length=128,
     )
@@ -73,19 +73,19 @@ class UserInitialIntroForm(ModelForm):
             attrs={
                 "maxlength": 10000,
                 "minlength": 600,
-                "placeholder": "Расскажите Клубу о себе...",
+                "placeholder": "Tell the Club about yourself...",
             }
         ),
     )
     email_digest_type = forms.ChoiceField(
-        label="Подписка на дайджест",
+        label="Digest subscription",
         required=True,
         choices=User.EMAIL_DIGEST_TYPES,
         initial=User.EMAIL_DIGEST_TYPE_DAILY,
         widget=forms.RadioSelect(),
     )
     privacy_policy_accepted = forms.BooleanField(
-        label="Даю согласие на обработку своих персональных данных", required=True
+        label="I consent to the processing of my personal data", required=True
     )
 
 
@@ -111,7 +111,7 @@ class UserInitialIntroForm(ModelForm):
 
         if slug:
             if not re.match(r"^[a-zA-Z0-9-_]+$", slug):
-                raise ValidationError("В нике использованы недопустимые знаки")
+                raise ValidationError("The nickname contains invalid characters")
 
             is_exists = (
                 User.objects.filter(slug__iexact=slug)
@@ -122,4 +122,4 @@ class UserInitialIntroForm(ModelForm):
             if not is_exists:
                 return slug
 
-        raise ValidationError("Пользователь с таким ником уже существует. Выберите другой")
+        raise ValidationError("A user with this nickname already exists. Choose another one")

@@ -43,7 +43,7 @@ export default function LocationSelect({
         <div className="location-select">
             <div ref={container} className="location-select-map" />
             <div className="location-select-target">📍</div>
-            {error && <div role="alert">Не удалось загрузить карту: {error}</div>}
+            {error && <div role="alert">Couldn't load the map: {error}</div>}
             <input type="hidden" name={latitudeFieldName} value={coordinates[1]} />
             <input type="hidden" name={longitudeFieldName} value={coordinates[0]} />
         </div>

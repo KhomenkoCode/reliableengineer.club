@@ -12,7 +12,7 @@
 
 {% block feeds %}
     <link rel="alternate" type="application/rss+xml"
-          title="reliableengineer.club: Посты {{ user.slug }}"
+          title="reliableengineer.club: Posts by {{ user.slug }}"
           href="{{ settings.APP_HOST }}{% url "user_rss" user.slug %}" />
 {% endblock %}
 
@@ -37,7 +37,7 @@
     <div class="content profile">
         {% if me.is_moderator %}
             <div class="profile-user-edit">
-                <i class="fas fa-tools"></i>&nbsp;<a href="{% url "godmode_edit_model" "users" user.id %}">Админка</a>&nbsp;&nbsp;&nbsp;
+                <i class="fas fa-tools"></i>&nbsp;<a href="{% url "godmode_edit_model" "users" user.id %}">Admin</a>&nbsp;&nbsp;&nbsp;
             </div>
         {% endif %}
 
@@ -46,11 +46,11 @@
         {% if me.id == user.id %}
             <div class="profile-settings">
                 <a href="{% url "profile_settings" user.slug %}" class="button">
-                    ⚙️&nbsp;Настройки профиля
+                    ⚙️&nbsp;Profile settings
                 </a>
 
                 <a href="{% url "friends" user.slug %}" class="button">
-                    🤝&nbsp;Мои чуваки
+                    🤝&nbsp;My dudes
                 </a>
             </div>
         {% endif %}
@@ -60,9 +60,9 @@
                 <span class="profile-status-number">+{{ user.upvotes | cool_number }}</span>
                 <span class="profile-status-text">
                     {% if user.upvotes > 1000 %}
-                        плюсиков
+                        upvotes
                     {% else %}
-                        {{ user.upvotes | rupluralize:"плюсик,плюсика,плюсиков" }}
+                        {{ user.upvotes | pluralize:"upvote,upvotes" }}
                     {% endif %}
                 </span>
             </div>
@@ -70,14 +70,14 @@
             <div class="profile-status">
                 {% if user.is_banned %}
                     <span class="profile-status-icon">👮‍♀️</span>
-                    <span class="profile-status-text">забанен</span>
+                    <span class="profile-status-text">banned</span>
                     {% if user.metadata.last_ban %}
                         <span class="profile-status-text-small">
                             {% if user.metadata.last_ban.days %}
                                 {% if user.metadata.last_ban.days > 999 %}
-                                    навечно
+                                    forever
                                 {% else %}
-                                    на {{ user.metadata.last_ban.days }} {{ user.metadata.last_ban.days|rupluralize:"день,дня,дней" }}
+                                    for {{ user.metadata.last_ban.days }} {{ user.metadata.last_ban.days|pluralize:"day,days" }}
                                 {% endif %}
                             {% endif %}
                             {% if user.metadata.last_ban.reason %}
@@ -87,26 +87,26 @@
                     {% endif %}
                 {% elif user.deleted_at %}
                     <span class="profile-status-icon">🏃‍♀️</span>
-                    <span class="profile-status-text">удалился из Клуба</span>
+                    <span class="profile-status-text">left the Club</span>
                 {% elif not user.is_moderation_approved %}
                     <span class="profile-status-icon">⚖️</span>
-                    <span class="profile-status-text">на модерации</span>
+                    <span class="profile-status-text">on review</span>
                     <span class="profile-status-text-small">
-                        интро ещё не прошло модерацию
+                        intro hasn't passed moderation yet
                     </span>
                 {% elif not user.is_active_member %}
                     <span class="profile-status-icon">️😴</span>
-                    <span class="profile-status-text">аккаунт неактивен</span>
+                    <span class="profile-status-text">account inactive</span>
                 {% else %}
                     {% if user.membership_created_days < 150 %}
                         <span class="profile-status-number">⏳ {{ user.membership_created_days | ceil | cool_number }}</span>
-                        <span class="profile-status-text">{{ user.membership_created_days | ceil | rupluralize:"день,дня,дней" }} в Клубе</span>
+                        <span class="profile-status-text">{{ user.membership_created_days | ceil | pluralize:"day,days" }} in the Club</span>
                     {% elif user.membership_created_days <= 730 %}
                         <span class="profile-status-number">⏳ {{ user.membership_created_days | days_to_months | cool_number  }}</span>
-                        <span class="profile-status-text">{{ user.membership_created_days | days_to_months | rupluralize:"месяц,месяца,месяцев" }} в Клубе</span>
+                        <span class="profile-status-text">{{ user.membership_created_days | days_to_months | pluralize:"month,months" }} in the Club</span>
                     {% else %}
                         <span class="profile-status-number">⏳ {{ user.membership_created_days | days_to_years | cool_number }}</span>
-                        <span class="profile-status-text">{{ user.membership_created_days | days_to_years | rupluralize:"год,года,лет" }} в Клубе</span>
+                        <span class="profile-status-text">{{ user.membership_created_days | days_to_years | pluralize:"year,years" }} in the Club</span>
                     {% endif %}
                 {% endif %}
             </div>
@@ -116,16 +116,16 @@
                     <span class="profile-status-icon">🔔</span>
                     <span class="profile-status-status">
                         {% if user.is_email_unsubscribed %}
-                            Здоровья погибшим ☠️
+                            Rest in peace ☠️
                         {% elif not user.is_email_verified %}
-                            Вы не подтвердили e-mail 🚨
+                            You haven't confirmed your email 🚨
                         {% else %}
                             {% if user.email_digest_type == "daily" %}
-                                Ежедневный дайджест 🔥
+                                Daily digest 🔥
                             {% elif user.email_digest_type == "weekly" %}
-                                Еженедельный журнал 💌
+                                Weekly journal 💌
                             {% else %}
-                                Дайджест и журнал отключёны ❌
+                                Digest and journal are off ❌
                             {% endif %}
                         {% endif %}
                     </span>
@@ -134,9 +134,9 @@
                     <span class="profile-status-icon">🤖</span>
                     <span class="profile-status-status">
                         {% if user.telegram_id %}
-                            ✅ Бот активен
+                            ✅ Bot active
                         {% else %}
-                            ❌ Бот не подключен
+                            ❌ Bot not connected
                         {% endif %}
                     </span>
                 </a>
@@ -144,7 +144,7 @@
                 {% if me %}
                     <a href="{% url "create_badge_for_post" user.slug %}" class="profile-status clickable">
                         <span class="profile-status-icon">🙏</span>
-                        <span class="profile-status-status">Сказать спасибо</span>
+                        <span class="profile-status-status">Say thanks</span>
                     </a>
                {% endif %}
 
@@ -152,12 +152,12 @@
                     {% if muted %}
                         <a href="{% url "toggle_mute" user.slug %}" class="profile-status clickable">
                             <span class="profile-status-icon">❌</span>
-                            <span class="profile-status-status">Снять бан</span>
+                            <span class="profile-status-status">Unmute</span>
                         </a>
                     {% else %}
                         <a href="{% url "toggle_mute" user.slug %}" class="profile-status clickable">
                             <span class="profile-status-icon">⛔️</span>
-                            <span class="profile-status-status">Я не хочу видеть этого юзера в Клубе</span>
+                            <span class="profile-status-status">I don't want to see this user in the Club</span>
                         </a>
                     {% endif %}
                 {% endif %}
@@ -174,9 +174,9 @@
             <div class="profile-note {% if note.text or moderator_notes %}profile-note-extended{% endif %}" id="profile-note">
                 <label for="profile-note-form-text" class="profile-note-title" onclick="document.getElementById('profile-note').classList.toggle('profile-note-extended');">
                     {% if not note.text %}
-                        ✏️ Оставить заметку об этом юзере
+                        ✏️ Leave a note about this user
                     {% else %}
-                        📝 Ваша заметка об этом юзере
+                        📝 Your note about this user
                     {% endif %}
                 </label>
 
@@ -184,7 +184,7 @@
                     <textarea name="text" class="profile-note-form-text" id="profile-note-form-text">{{ note.text | default:"" }}</textarea>
 
                     <button type="submit" class="button button-small profile-note-form-button">
-                        Сохранить
+                        Save
                     </button>
 
                     {% if moderator_notes %}
@@ -197,7 +197,7 @@
 
                     {% if not note.text and not moderator_notes %}
                         <div class="profile-note-footer">
-                            Заметка видна только вам, сам пользователь ничего не узнает 😈
+                            Only you can see the note; the user won't know a thing 😈
                         </div>
                     {% endif %}
                 </form>
@@ -207,7 +207,7 @@
         {% if intro and user.is_moderation_approved or intro and me.is_moderator %}
             <div class="block profile-intro">
                 <div class="profile-header">
-                    <a href="{% url "show_post" "intro" intro.slug %}">Интро &rarr;</a>
+                    <a href="{% url "show_post" "intro" intro.slug %}">Intro &rarr;</a>
                     {% if me.id == user.id %}
                         <a href="{% url "edit_post" intro.slug  %}" class="button post-edit-button profile-intro-edit">
                             <i class="fas fa-edit"></i>
@@ -217,7 +217,7 @@
                 <div class="text-body profile-intro-text">
                     {% if user.referer %}
                         <div class="profile-user-referer">
-                            ↔️ <strong>Про Клуб мне рассказал:</strong> {{user.referer }}
+                            ↔️ <strong>Told me about the Club:</strong> {{user.referer }}
                         </div>
                     {% endif %}
 
@@ -225,14 +225,14 @@
                 </div>
                 <div class="profile-intro-footer">
                     <a href="{% url "show_post" intro.type intro.slug %}#comments">
-                        {{ intro.comment_count }} {{ intro.comment_count | rupluralize:"комментарий,комментария,комментариев" }}
+                        {{ intro.comment_count }} {{ intro.comment_count | pluralize:"comment,comments" }}
                     </a>
                 </div>
             </div>
         {% endif %}
 
         {% if projects %}
-            <div class="profile-header">Проекты</div>
+            <div class="profile-header">Projects</div>
 
             <div class="user-projects">
                 {% for project in projects %}
@@ -247,19 +247,19 @@
         {% endif %}
 
         {% if room_subscriptions %}
-            <div class="profile-header">Членство в чатах и комнатах</div>
+            <div class="profile-header">Chats and rooms</div>
             <div class="block profile-rooms">
                 {% for subscription in room_subscriptions|slice:":15" %}
                     {% include "rooms/widgets/membership.html" with room=subscription.room is_chat_member=subscription.is_chat_member %}
                 {% endfor %}
                 {% if room_subscriptions|length > 15 %}
-                    <span class="profile-rooms-more">и еще {{ room_subscriptions|length|add:"-15" }}...</span>
+                    <span class="profile-rooms-more">and {{ room_subscriptions|length|add:"-15" }} more...</span>
                 {% endif %}
             </div>
         {% endif %}
 
         {% if collectible_tags %}
-            <div class="profile-header" id="tags_collectible">Коллекционные теги</div>
+            <div class="profile-header" id="tags_collectible">Collectible tags</div>
             <div class="block profile-tags">
                 <div class="profile-tags-group collectible-tags-group">
                     <div class="user-tags">
@@ -282,8 +282,8 @@
 
                 <div class="profile-tags-footer">
                     <small>
-                        Коллекционные теги можно найти только в специальных тематических постах и утащить к себе в профиль.
-                        Их наличие показывает особую увлечённость темой.
+                        Collectible tags can only be found in special topical posts and taken to your profile.
+                        Having them shows a special passion for the topic.
                     </small>
                 </div>
             </div>
@@ -316,11 +316,11 @@
                     {% if similarity %}
                         {% if tag_group.list.0.group == "personal" %}
                         <div class="profile-tags-footer">
-                            Вы похожи с этим членом клуба на {{ similarity.personal|floatformat }}%
+                            You're {{ similarity.personal|floatformat }}% similar to this Club member
                         </div>
                         {% elif tag_group.list.0.group == "hobbies" %}
                         <div class="profile-tags-footer">
-                            Ваши увлечения совпадают на {{ similarity.hobbies|floatformat }}%
+                            Your interests match by {{ similarity.hobbies|floatformat }}%
                         </div>
                         {% endif %}
                     {% endif %}
@@ -328,7 +328,7 @@
                     {% if tag_group.list.0.group == "club" %}
                         <div class="profile-tags-footer">
                             {% if user.id == me.id %}
-                                <small><br>Для абстрактных тегов типа «ищу работу» или «могу научить» не забудьте рассказать подробности в интро. Это поможет другим вас найти!</small>
+                                <small><br>For abstract tags like “looking for a job” or “can teach”, don't forget to give details in your intro. It'll help others find you!</small>
                             {% endif %}
                         </div>
                     {% endif %}
@@ -337,7 +337,7 @@
         {% endif %}
 
         {% if achievements %}
-            <div class="profile-header">Ачивки от Клуба</div>
+            <div class="profile-header">Club achievements</div>
 
             <div class="profile-achievements">
                 <div class="user-achievements">
@@ -350,7 +350,7 @@
 
         {% if me and comments %}
             <div class="profile-header">
-                <a href="{% url "profile_comments" user.slug  %}">Комментарии ({{ comments_total }}) &rarr;</a>
+                <a href="{% url "profile_comments" user.slug  %}">Comments ({{ comments_total }}) &rarr;</a>
             </div>
 
             <div class="profile-comments">
@@ -361,14 +361,14 @@
 
             {% if comments_total > comments|length %}
                 <div class="profile-more">
-                    <a href="{% url "profile_comments" user.slug  %}" class="button button-inverted">Все {{ comments_total }} {{ comments_total|rupluralize:"комментарий,комментария,комментариев" }}...</a>
+                    <a href="{% url "profile_comments" user.slug  %}" class="button button-inverted">All {{ comments_total }} {{ comments_total|pluralize:"comment,comments" }}...</a>
                 </div>
             {% endif %}
         {% endif %}
 
         {% if posts %}
             <div class="profile-header">
-                <a href="{% url "profile_posts" user.slug  %}">Посты ({{ posts_total }}) &rarr;</a>
+                <a href="{% url "profile_posts" user.slug  %}">Posts ({{ posts_total }}) &rarr;</a>
             </div>
 
             <div class="profile-posts">
@@ -379,13 +379,13 @@
 
             {% if posts_total > posts|length %}
                 <div class="profile-more">
-                    <a href="{% url "profile_posts" user.slug  %}" class="button button-inverted">Все {{ posts_total }} {{ posts_total|rupluralize:"пост,поста,постов" }}...</a>
+                    <a href="{% url "profile_posts" user.slug  %}" class="button button-inverted">All {{ posts_total }} {{ posts_total|pluralize:"post,posts" }}...</a>
                 </div>
             {% endif %}
         {% endif %}
 
         {% if drafts %}
-            <div class="profile-header">Черновики</div>
+            <div class="profile-header">Drafts</div>
             <div class="profile-list">
                 {% for post in drafts %}
                     {% include "posts/items/items.html" with post=post upvote_disabled=True %}

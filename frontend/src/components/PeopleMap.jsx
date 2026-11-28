@@ -68,11 +68,11 @@ export default class PeopleMap extends Component {
         return (
             <div className="people-map-root people-map-container">
                 <div ref={this.mapContainer} className="people-map-gl" />
-                {mapError && <div role="alert">Не удалось загрузить карту: {mapError}</div>}
+                {mapError && <div role="alert">Couldn't load the map: {mapError}</div>}
                 <div className="people-map-buttons">
                     {editProfileUrl && (
                         <a href={editProfileUrl} className="button">
-                            📍 Передвинуть себя
+                            📍 Move myself
                         </a>
                     )}
                     {createMessageUrl && (
@@ -85,10 +85,10 @@ export default class PeopleMap extends Component {
                             onClick={this.toggleComposeMode}
                         >
                             {!postingAllowed
-                                ? "⏳ Подождите 24 часа"
+                                ? "⏳ Wait 24 hours"
                                 : composeMode
-                                ? "✖️ Отменить"
-                                : "💬 Оставить сообщение"}
+                                ? "✖️ Cancel"
+                                : "💬 Leave a message"}
                         </button>
                     )}
                 </div>
@@ -99,7 +99,7 @@ export default class PeopleMap extends Component {
                                 ref={this.composeInput}
                                 className="people-map-message-input"
                                 maxLength={maxMessageLength}
-                                placeholder="Что здесь интересного?"
+                                placeholder="What's interesting here?"
                                 value={draftText}
                                 onChange={(event) => this.setState({ draftText: event.target.value })}
                             />
@@ -115,7 +115,7 @@ export default class PeopleMap extends Component {
                                     disabled={!draftText.trim() || isSaving}
                                     onClick={this.saveDraft}
                                 >
-                                    {isSaving ? "..." : "Написать тут"}
+                                    {isSaving ? "..." : "Post here"}
                                 </button>
                             </div>
                         </>,
@@ -320,8 +320,8 @@ export default class PeopleMap extends Component {
         const count = parseInt(props.member_count, 10) || 0;
         label.innerText =
             count > 0
-                ? "Чат " + name + " ・ " + count + " " + pluralize(count, ["человек", "человека", "человек"])
-                : "Чат " + name;
+                ? "Chat " + name + " ・ " + count + " " + pluralize(count, ["person", "people"])
+                : "Chat " + name;
         element.appendChild(label);
 
         return element;
@@ -470,12 +470,12 @@ export default class PeopleMap extends Component {
         const isVoted = props.is_voted === true || props.is_voted === "true";
         if (isMine) {
             button.disabled = true;
-            button.title = "За свои сообщения голосовать нельзя";
+            button.title = "You can't vote for your own messages";
         } else if (isVoted) {
             button.disabled = true;
-            button.title = "Вы уже проголосовали";
+            button.title = "You've already voted";
         } else {
-            button.title = "Хорошее сообщение!";
+            button.title = "Good message!";
             button.addEventListener("click", () => this.upvoteMessage(props, button, counter));
         }
 
@@ -490,7 +490,7 @@ export default class PeopleMap extends Component {
             if (this.disposed) return;
             counter.innerText = data.upvotes;
             button.classList.add("people-map-message-upvote-counted");
-            button.title = "Вы уже проголосовали";
+            button.title = "You've already voted";
             this.rememberUpvote(props.id, data.upvotes);
         } catch (error) {
             if (this.disposed) return;

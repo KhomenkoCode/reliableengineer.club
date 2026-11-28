@@ -73,17 +73,17 @@ class UserBadge(models.Model):
     def create_user_badge(cls, badge, from_user, to_user, post=None, comment=None, note=None):
         if from_user == to_user:
             raise BadRequest(
-                title="🛑 Нельзя дарить награды самому себе",
-                message="Это что такое-то вообще!"
+                title="🛑 You can't give badges to yourself",
+                message="What is this, even!"
             )
 
         if badge.price_days >= from_user.membership_days_left():
             raise InsufficientFunds(
-                title="💸 Недостаточно средств :(",
-                message=f"Вы не можете подарить юзеру эту награду, "
-                        f"так как у вас осталось {math.floor(from_user.membership_days_left())} дней членства, "
-                        f"а награда стоит {badge.price_days}. "
-                        f"Продлите членство в настройках своего профиля."
+                title="💸 Insufficient funds :(",
+                message=f"You can't give this user this badge "
+                        f"because you have {math.floor(from_user.membership_days_left())} days of membership left "
+                        f"and the badge costs {badge.price_days}. "
+                        f"Ask the moderators to extend your membership."
             )
 
         with transaction.atomic():
@@ -99,8 +99,8 @@ class UserBadge(models.Model):
                 )
             except IntegrityError:
                 raise ContentDuplicated(
-                    title="🛑 Вы уже дарили награду за этот пост или комментарий",
-                    message="Повторно ту же самую награду дарить нельзя. Но вы можете выбрать другую!"
+                    title="🛑 You've already given a badge for this post or comment",
+                    message="You can't give the same badge twice. But you can pick another one!"
                 )
 
             # deduct days balance from profile

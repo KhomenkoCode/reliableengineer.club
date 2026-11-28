@@ -15,57 +15,57 @@ from utils.strings import random_string
 
 headers = {'User-Agent': 'posts-to-dev'}
 
-# отключаем foreign keys, т.к. некоторые ответы на комменты имеют более ранний created_at, что приводит
-# к ошибке. по сути коммент ссылается на тот, которого ещё нет в базе.
+# disable foreign keys: some comment replies have an earlier created_at, which leads
+# to an error, because the comment references one that isn't in the database yet.
 connection = connections['default']
 with connection.cursor() as cursor:
     cursor.execute('SET session_replication_role TO \'replica\';')
 
 
 class Command(BaseCommand):
-    help = "Импорт постов с оригинального reliableengineer.club на dev/local сборки"
+    help = "Import posts from the original reliableengineer.club into dev/local builds"
 
     def add_arguments(self, parser):
         parser.add_argument(
             "--pages",
             type=int,
             default=1,
-            help="Количество страниц, забираемых из фида",
+            help="Number of feed pages to fetch",
         )
 
         parser.add_argument(
             "--skip",
             type=int,
             default=0,
-            help="Количество страниц, которые надо пропустить",
+            help="Number of pages to skip",
         )
 
         parser.add_argument(
             "--force",
             action="store_true",
-            help="Заменять посты, если они уже существуют",
+            help="Replace posts if they already exist",
         )
 
         parser.add_argument(
             "--with-comments",
             action="store_true",
-            help="В том числе парсить комменты (требуется service_token)",
+            help="Also parse comments (requires service_token)",
         )
 
         parser.add_argument(
             "--with-private",
             action="store_true",
-            help="В том числе парсить приватные посты (требуется service_token)",
+            help="Also parse private posts (requires service_token)",
         )
 
         parser.add_argument(
             "--service-token",
-            help="service_token приложения, требуется для приватных постов и парсинга комментариев. Получить можно тут: https://reliableengineer.club/apps/create/",
+            help="App service_token, required for private posts and comment parsing. Get one here: https://reliableengineer.club/apps/create/",
         )
 
     def handle(self, *args, **options):
         if not settings.DEBUG:
-            return self.stdout.write("☢️  Только для запуска в DEBUG режиме")
+            return self.stdout.write("☢️  Only runs in DEBUG mode")
 
         if options["service_token"]:
             headers.update({'X-Service-Token': options["service_token"]})
@@ -73,11 +73,11 @@ class Command(BaseCommand):
             try:
                 urllib.request.urlopen(req)
             except urllib.error.HTTPError:
-                return self.stdout.write(" ⛔ Неверный service_token")
+                return self.stdout.write(" ⛔ Invalid service_token")
 
         if (options["with_comments"] or options["with_private"]) and not options["service_token"]:
             return self.stdout.write(
-                " ⛔ Флаги --with-comments и --with-private доступны только если указать --service-token")
+                " ⛔ The --with-comments and --with-private flags require --service-token")
 
         result = {
             'post_exists': 0,
@@ -94,14 +94,14 @@ class Command(BaseCommand):
             response = urllib.request.urlopen(req)
             data = json.load(response)
             for item in data['items']:
-                # приватные нафиг
+                # skip private ones
                 if not item['_club']['is_public'] and not options['with_private']:
                     continue
 
                 author, created = create_user(item['authors'][0])
                 if created:
                     result['user_created'] += 1
-                    self.stdout.write(f" 👤 \"{author.full_name}\" пользователь создан")
+                    self.stdout.write(f" 👤 \"{author.full_name}\" user created")
 
                 *_, slug, _ = item['url'].split('/')
 
@@ -126,39 +126,39 @@ class Command(BaseCommand):
                 )
 
                 if item['_club']['type'] == "project":
-                    defaults['image'] = author.avatar,  # хак для постов типа "проект", чтобы не лазить по вастрику лишний раз
+                    defaults['image'] = author.avatar,  # hack for posts of type "project", so we don't hit vas3k unnecessarily
 
                 try:
                     post = Post.objects.get(id=item['id'])
                     if not options['force']:
                         result['post_exists'] += 1
-                        self.stdout.write(f" 📌 \"{item['title']}\" уже существует")
+                        self.stdout.write(f" 📌 \"{item['title']}\" already exists")
                         continue
                     else:
                         post.__dict__.update(**defaults)
                         post.save()
                         result['post_updated'] += 1
-                        self.stdout.write(f" 📝 \"{item['title']}\" запись отредактирована")
+                        self.stdout.write(f" 📝 \"{item['title']}\" updated")
 
                 except Post.DoesNotExist:
                     post = Post.objects.create(**defaults)
                     post.last_activity_at=item['date_modified']
                     post.save()
                     result['post_created'] += 1
-                    self.stdout.write(f" 📄 \"{item['title']}\" запись создана")
+                    self.stdout.write(f" 📄 \"{item['title']}\" created")
 
                 if options['with_comments']:
                     comments = parse_comments(item['id'], item['url'])
                     result['comment_created'] += comments
-                    self.stdout.write(f"  💬 к посту \"{item['title']}\" спаршено {comments} комментов")
+                    self.stdout.write(f"  💬 for post \"{item['title']}\" parsed {comments} comments")
 
         self.stdout.write("")
-        self.stdout.write("Готово 🌮")
-        self.stdout.write(f"📄 Новых постов: {result['post_created']}")
-        self.stdout.write(f"📌 Уже существовало: {result['post_exists']}")
-        self.stdout.write(f"📝 Отредактировано: {result['post_updated']}")
-        self.stdout.write(f"👤 Новых пользователей: {result['user_created']}")
-        self.stdout.write(f"💬 Новых комментов: {result['comment_created']}")
+        self.stdout.write("Done 🌮")
+        self.stdout.write(f"📄 New posts: {result['post_created']}")
+        self.stdout.write(f"📌 Already existed: {result['post_exists']}")
+        self.stdout.write(f"📝 Updated: {result['post_updated']}")
+        self.stdout.write(f"👤 New users: {result['user_created']}")
+        self.stdout.write(f"💬 New comments: {result['comment_created']}")
 
 
 def create_user(author):
@@ -173,7 +173,7 @@ def create_user(author):
         email=random_string(30),
         full_name=name,
         company="FAANG",
-        position="Team Lead конечно",
+        position="Team Lead, of course",
         balance=10000,
         created_at=datetime.utcnow(),
         updated_at=datetime.utcnow(),

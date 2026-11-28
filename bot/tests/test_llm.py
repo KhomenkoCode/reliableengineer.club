@@ -222,7 +222,7 @@ class LLMResponseTest(BaseTelegramTest, TransactionTestCase):
                         self.SEND_MESSAGE_PATH,
                         {
                             "chat_id": "12345",
-                            "text": "🙈 Я отвечаю только чувакам с активной подпиской в Клубе. Иди продлевай! https://reliableengineer.club/user/me/",
+                            "text": "🙈 I only answer folks with an active Club membership. https://reliableengineer.club/user/me/",
                             "link_preview_options": '{"is_disabled": true}',
                         },
                     ),
@@ -254,7 +254,7 @@ class LLMResponseTest(BaseTelegramTest, TransactionTestCase):
                         self.SEND_MESSAGE_PATH,
                         {
                             "chat_id": "12345",
-                            "text": "Чот я устал отвечать на вопросы... давай потом",
+                            "text": "I'm tired of answering questions... let's do this later",
                         },
                     ),
                     self.RESPONSE,
@@ -414,7 +414,7 @@ class LLMResponseTest(BaseTelegramTest, TransactionTestCase):
                         self.SEND_MESSAGE_PATH,
                         {
                             "chat_id": "12345",
-                            "text": "Что-то сломалось, попробуй ещё раз позже 🤷",
+                            "text": "Something broke, try again later 🤷",
                         },
                     ),
                     self.RESPONSE,

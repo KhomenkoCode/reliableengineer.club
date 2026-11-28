@@ -8,7 +8,7 @@ from users.models.user import User
 
 class UserPingForm(forms.Form):
     ping = forms.CharField(
-        label="Отправить сообщение",
+        label="Send a message",
         max_length=5000,
         widget=forms.Textarea(),
         required=False,
@@ -36,8 +36,8 @@ def post_ping_action(request, user: User, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Юзера {user.full_name} пинганули",
-            "message": f"Он получит сообщение на почту и в телеграм",
+            "title": f"{user.full_name} was pinged",
+            "message": f"They'll get the message by email and Telegram",
         })
     else:
         return render(request, "godmode/action.html", {

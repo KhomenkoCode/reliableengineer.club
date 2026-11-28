@@ -11,7 +11,7 @@ export default function FriendButton({ isFriendByDefault = false, url }) {
             onClick={toggle}
         >
             <span className={active ? "friend-button-icon" : "friend-button-icon-big"}>{active ? "✅" : "+"}</span>
-            <span className="friend-button-status">{busy ? "..." : active ? "Мой чувак" : "Подписаться"}</span>
+            <span className="friend-button-status">{busy ? "..." : active ? "Following" : "Follow"}</span>
             {error && <span role="alert"> — {error}</span>}
         </button>
     );

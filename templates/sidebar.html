@@ -1,30 +1,30 @@
 {% load text_filters %}
-<aside id="site-navigation" class="feed-sidebar{% if mobile_only %} feed-sidebar-mobile-only{% endif %}" aria-label="Навигация по Клубу">
+<aside id="site-navigation" class="feed-sidebar{% if mobile_only %} feed-sidebar-mobile-only{% endif %}" aria-label="Club navigation">
     <div class="feed-sidebar-block">
         <ul class="feed-sidebar-list feed-sidebar-menu">
             <li>
                 <a href="{% url "index" %}">
-                    🏠 Главная
+                    🏠 Home
                 </a>
             </li>
             <li>
                 <a href="{% url "people" %}">
-                    🌍 Люди
+                    🌍 People
                 </a>
             </li>
             <li>
                 <a href="{% url "network" %}">
-                    💬 Чаты и сервисы
+                    💬 Chats and services
                 </a>
             </li>
             <li>
                 <a href="{% url "stats" %}">
-                    🏆 Ачивки
+                    🏆 Achievements
                 </a>
             </li>
             <li>
                 <a href="https://events.reliableengineer.club" target="_blank">
-                    🔥 Ивенты
+                    🔥 Events
                 </a>
             </li>
         </ul>
@@ -32,52 +32,52 @@
         <ul class="feed-sidebar-list feed-sidebar-menu feed-sidebar-menu-small">
             <li>
                 <a href="{% url "feed_type" "post" %}" class="{% if post_type == "post" %}feed-sidebar-menu-selected{% endif %}">
-                    <i class="fas fa-pen-square"></i> Посты
+                    <i class="fas fa-pen-square"></i> Posts
                 </a>
             </li>
             <li>
                 <a href="{% url "event_calendar" %}" class="{% if post_type == "calendar" %}feed-sidebar-menu-selected{% endif %}">
-                    <i class="fas fa-calendar-times"></i> Календарь
+                    <i class="fas fa-calendar-times"></i> Calendar
                 </a>
             </li>
             <li>
                 <a href="{% url "feed_type" "guide" %}" class="{% if post_type == "guide" %}feed-sidebar-menu-selected{% endif %}">
-                    <i class="fas fa-globe"></i> Путеводители
+                    <i class="fas fa-globe"></i> Guides
                 </a>
             </li>
             <li>
                 <a href="{% url "feed_type" "question" %}" class="{% if post_type == "question" %}feed-sidebar-menu-selected{% endif %}">
-                    <i class="fas fa-question-circle"></i> Вопросы
+                    <i class="fas fa-question-circle"></i> Questions
                 </a>
             </li>
             <li>
                 <a href="{% url "feed_type" "thread" %}" class="{% if post_type == "thread" %}feed-sidebar-menu-selected{% endif %}">
-                    <i class="fas fa-stream"></i> Треды
+                    <i class="fas fa-stream"></i> Threads
                 </a>
             </li>
             <li>
                 <a href="{% url "feed_type" "project" %}" class="{% if post_type == "project" %}feed-sidebar-menu-selected{% endif %}">
-                    <i class="fas fa-pencil-ruler"></i> Проекты
+                    <i class="fas fa-pencil-ruler"></i> Projects
                 </a>
             </li>
             <li>
                 <a href="{% url "feed_label" "approved" %}" class="{% if label_code == "approved" %}feed-sidebar-menu-selected{% endif %}">
-                    <i class="fas fa-thumbs-up"></i> Офигенно
+                    <i class="fas fa-thumbs-up"></i> Awesome
                 </a>
             </li>
             <li>
                 <a href="{% url "feed_label" "inside" %}" class="{% if label_code == "inside" %}feed-sidebar-menu-selected{% endif %}">
-                    <i class="fas fa-gem"></i>️ Инсайды
+                    <i class="fas fa-gem"></i>️ Insights
                 </a>
             </li>
             <li>
                 <a href="{% url "feed_label" "post_of_month" %}" class="{% if label_code == "post_of_month" %}feed-sidebar-menu-selected{% endif %}">
-                    <i class="fas fa-trophy"></i> Посты месяца
+                    <i class="fas fa-trophy"></i> Posts of the month
                 </a>
             </li>
             <li>
                 <a href="{% url "feed_type" "request" %}" class="{% if post_type == "request" %}feed-sidebar-menu-selected{% endif %}">
-                    <i class="fas fa-lightbulb" style="padding-left: 5px;"></i> Запросы на посты
+                    <i class="fas fa-lightbulb" style="padding-left: 5px;"></i> Post requests
                 </a>
             </li>
         </ul>
@@ -86,7 +86,7 @@
     <div class="feed-sidebar-block">
         <div class="feed-sidebar-header">
             <a href="{% url "list_rooms" %}">
-                Комнаты&nbsp;&rarr;
+                Rooms&nbsp;&rarr;
             </a>
         </div>
 
@@ -97,7 +97,7 @@
         </div>
 
         <div class="feed-sidebar-rooms-more">
-            <a class="button button-small button-inverted" href="{% url "list_rooms" %}">Все {{ sidebar_rooms|length }} {{ sidebar_rooms|length|rupluralize:"комната,комнаты,комнат" }}...</a>
+            <a class="button button-small button-inverted" href="{% url "list_rooms" %}">All {{ sidebar_rooms|length }} {{ sidebar_rooms|length|pluralize:"room,rooms" }}...</a>
         </div>
     </div>
 </aside>

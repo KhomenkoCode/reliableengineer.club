@@ -2,34 +2,34 @@
 
 {% block title %}
     {% if mode == "create" %}
-        Новый проект — {{ block.super }}
+        New project — {{ block.super }}
     {% else %}
-        Редактируем проект — {{ block.super }}
+        Editing project — {{ block.super }}
     {% endif %}
 {% endblock %}
 
 {% block content %}
     <div class="content compose">
         {% if mode == "create" %}
-            <div class="content-header">Новый проект</div>
+            <div class="content-header">New project</div>
         {% else %}
-            <div class="content-header">Редактируем проект</div>
+            <div class="content-header">Editing project</div>
         {% endif %}
 
         {% if mode == "create" or form.instance.visibility == "draft" %}
             <div class="content-description content-description-left">
                 <p>
-                    Неважно, что вы делаете, приложения или деревянные табуретки, расскажите об этом! Мы обожаем чужой опыт и инсайды.
+                    Whatever you make, apps or wooden stools, tell us about it! We love other people's experience and insights.
                 </p>
 
                 <p>
-                    🚨 Правила создания постов-проектов:
+                    🚨 Rules for project posts:
                 </p>
 
                 <ol>
-                    <li><strong>Пишите не только о том, ЧТО вы делаете, но и КАК.</strong> Обычно там самое интересное.</li>
-                    <li>Проекты с описанием из одного абзаца или краткими ответами на вопросы мы здесь считаем рекламными и модераторы сразу их удаляют.</li>
-                    <li>Если описание содержит только маркетинг-питч без инсайдов, картинок «с кухни» и откровенных историй — такое тоже удалят.</li>
+                    <li><strong>Write not only about WHAT you make, but also HOW.</strong> That's usually the most interesting part.</li>
+                    <li>We consider projects with a one-paragraph description or short answers to the questions to be ads, and moderators delete them right away.</li>
+                    <li>If the description is just a marketing pitch without insights, behind-the-scenes images and candid stories, it will be deleted too.</li>
                 </ol>
             </div>
         {% endif %}

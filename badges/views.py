@@ -18,8 +18,8 @@ def create_badge_for_post(request, post_slug):
     post = get_object_or_404(Post, slug=post_slug)
     if post.deleted_at:
         raise BadRequest(
-            title="😵 Пост удалён",
-            message="Нельзя давать награды за удалённые посты"
+            title="😵 Post deleted",
+            message="You can't give badges for deleted posts"
         )
 
     if request.method != "POST":
@@ -40,8 +40,8 @@ def create_badge_for_post(request, post_slug):
     badge = Badge.objects.filter(code=badge_code).first()
     if not badge or not badge.is_visible:
         raise BadRequest(
-            title="🙅‍♀️ Бейджик недоступен",
-            message="Данную награду пока нельзя выдавать"
+            title="🙅‍♀️ Badge unavailable",
+            message="This badge can't be given yet"
         )
 
     note = (request.POST.get("note") or "")[:1000]
@@ -70,18 +70,18 @@ def create_badge_for_comment(request, comment_id):
     comment = get_object_or_404(Comment, id=comment_id)
     if comment.is_deleted:
         raise BadRequest(
-            title="😵 Комментарий удалён",
-            message="Нельзя выдавать награды за удалённые комменты"
+            title="😵 Comment deleted",
+            message="You can't give badges for deleted comments"
         )
     if comment.author.deleted_at:
         raise BadRequest(
-            title="😵 Пользователь удалился",
-            message="Нельзя выдавать награды удалённым юзерам"
+            title="😵 User deleted their account",
+            message="You can't give badges to deleted users"
         )
     if comment.author == request.me:
         raise BadRequest(
-            title="😵 Это же ты",
-            message="Нельзя выдавать награды самому себе"
+            title="😵 That's you",
+            message="You can't give badges to yourself"
         )
     if request.method != "POST":
         if request.me.membership_days_left() < settings.MIN_DAYS_TO_GIVE_BADGES:
@@ -98,8 +98,8 @@ def create_badge_for_comment(request, comment_id):
     badge = Badge.objects.filter(code=badge_code).first()
     if not badge or not badge.is_visible:
         raise BadRequest(
-            title="🙅‍♀️ Бейджик недоступен",
-            message="Данную награду пока нельзя выдавать"
+            title="🙅‍♀️ Badge unavailable",
+            message="This badge can't be given yet"
         )
 
     note = (request.POST.get("note") or "")[:1000]

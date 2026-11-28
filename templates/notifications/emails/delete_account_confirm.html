@@ -11,27 +11,27 @@ p {
 {% endblock %}
 
 {% block title %}
-    ✌️ Ваш аккаунт будет удалён
+    ✌️ Your account will be deleted
 {% endblock %}
 
 {% block body %}
     <p>
-        Спасибо, что были с нами.
+        Thanks for being with us.
     </p>
 
     <p>
-        Аккаунт <strong>{{ user.slug }}</strong> будет полностью удален <strong>через 3 дня</strong>.
-        Все ваши личные данные будут физически удалены без возможности восстановления.
-        Мы вводим такую задержку, чтобы вы могли отменить удаление если вдруг вас взломали или решение было эмоциональным.
+        The account <strong>{{ user.slug }}</strong> will be fully deleted <strong>in 3 days</strong>.
+        All your personal data will be permanently deleted with no way to restore it.
+        We add this delay so you can cancel the deletion if you were hacked or the decision was emotional.
     </p>
 
     <p>
-        В течение этих 3 дней вы ешё можете восстановить аккаунт, просто заново <a href="{{ settings.APP_HOST }}{% url "login" %}">войдя в Клуб</a> по почте.
-        Тогда удаление будет отменено.
+        During these 3 days you can still restore your account by simply <a href="{{ settings.APP_HOST }}{% url "login" %}">logging in to the Club</a> by email again.
+        Then the deletion will be cancelled.
     </p>
 
     <p>
-        Пака! 👋
+        Bye! 👋
     </p>
 
     <br><br><br>

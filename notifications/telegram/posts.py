@@ -43,14 +43,14 @@ def send_published_post_to_moderators(post):
                 for reason, title in REJECT_POST_REASONS.get(post.type) or []
             ],
             [
-                InlineKeyboardButton("🚫 Кастомная причина", url=admin_moderate_url),
+                InlineKeyboardButton("🚫 Custom reason", url=admin_moderate_url),
             ],
             [
-                InlineKeyboardButton("😕 Так себе", callback_data=f"forgive_post:{post.id}"),
-                InlineKeyboardButton("✏️ Написать автору", url=admin_profile_url),
+                InlineKeyboardButton("😕 So-so", callback_data=f"forgive_post:{post.id}"),
+                InlineKeyboardButton("✏️ Message the author", url=admin_profile_url),
             ],
             [
-                InlineKeyboardButton("👍 Одобрить", callback_data=f"approve_post:{post.id}"),
+                InlineKeyboardButton("👍 Approve", callback_data=f"approve_post:{post.id}"),
             ],
         ])
     )
@@ -77,7 +77,7 @@ def send_published_post_to_moderators(post):
         log.exception(f"Failed to send AI review for post {post.id}")
         send_telegram_message(
             chat=ADMIN_CHAT,
-            text="⚠️ Не удалось получить оценку от ИИ",
+            text="⚠️ Couldn't get an AI rating",
             reply_to_message_id=message.message_id,
         )
 
@@ -286,7 +286,7 @@ def notify_admins_on_post_label_changed(post):
     for chat in [ADMIN_CHAT, VIBES_CHAT]:
         send_telegram_message(
             chat=chat,
-            text=f"🏷️ Посту «{post.title}» выдан лейбл «{post.label_code}»"
+            text=f"🏷️ Post “{post.title}” got the label “{post.label_code}”"
         )
 
 

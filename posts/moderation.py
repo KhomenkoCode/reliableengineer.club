@@ -22,52 +22,52 @@ class PostRejectReason(Enum):
 
 REJECT_POST_REASONS = {
     "post": [
-        ("title", "Плохой заголовок"),
-        ("inside", "Мало личного опыта"),
-        ("value", "Не ясна польза Клубу"),
-        ("design", "Плохо оформлен"),
-        # TODO: ИИ слоп
+        ("title", "Bad title"),
+        ("inside", "Too little personal experience"),
+        ("value", "Unclear value to the Club"),
+        ("design", "Poorly formatted"),
+        # TODO: AI slop
     ],
     "event": [
-        ("title", "Плохой заголовок"),
-        ("design", "Ивент недооформлен"),
+        ("title", "Bad title"),
+        ("design", "Event description incomplete"),
     ],
     "guide": [
-        ("title", "Плохой заголовок"),
-        ("design", "Гайд недооформлен"),
+        ("title", "Bad title"),
+        ("design", "Guide incomplete"),
     ],
     "thread": [
-        ("title", "Плохой заголовок"),
-        ("design", "Тред недооформлен"),
-        ("duplicate", "Дубликат"),
+        ("title", "Bad title"),
+        ("design", "Thread incomplete"),
+        ("duplicate", "Duplicate"),
     ],
     "question": [
-        ("title", "Плохой заголовок"),
-        ("chat", "Лучше в чат"),
-        ("dyor", "Нет рисёрча, коротко"),
-        ("hot", "Провокация/срач"),
-        ("duplicate", "Дубликат"),
+        ("title", "Bad title"),
+        ("chat", "Better suited for a chat"),
+        ("dyor", "No research, too short"),
+        ("hot", "Provocation/flame war"),
+        ("duplicate", "Duplicate"),
     ],
     "link": [
-        ("tldr_link", "Короткое описание"),
-        ("self", "Ссылка на себя"),
-        ("value", "Бесполезно/непонятно"),
+        ("tldr_link", "Description too short"),
+        ("self", "Self-promotion link"),
+        ("value", "Useless/unclear"),
     ],
     "battle": [
-        ("hot", "Срач"),
-        ("false_dilemma", "Ложная дилемма"),
-        ("duplicate", "Дубликат"),
-        ("bias", "Предвзят к одному варианту"),
+        ("hot", "Flame war"),
+        ("false_dilemma", "False dilemma"),
+        ("duplicate", "Duplicate"),
+        ("bias", "Biased toward one option"),
     ],
     "project": [
-        ("design", "Проект недооформлен"),
-        ("ad", "Похоже на рекламу"),
-        ("inside", "Нет инсайдов и опыта"),
-        # TODO: ИИ слоп-проект
+        ("design", "Project description incomplete"),
+        ("ad", "Looks like an ad"),
+        ("inside", "No insights or experience"),
+        # TODO: AI slop project
     ],
     "request": [
-        ("title", "Плохой заголовок"),
-        ("tldr", "Мало описания"),
-        ("duplicate", "Дубликат"),
+        ("title", "Bad title"),
+        ("tldr", "Too little description"),
+        ("duplicate", "Duplicate"),
     ],
 }

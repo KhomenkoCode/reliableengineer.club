@@ -3,12 +3,12 @@
 {% load godmode_filters %}
 
 {% block title %}
-    Забанить юзера — {{ block.super }}
+    Ban user — {{ block.super }}
 {% endblock %}
 
 {% block godmode_action_form %}
     <div class="block">
-        <div class="block-header">Забанить временно</div>
+        <div class="block-header">Ban temporarily</div>
 
         <form action="." method="post" enctype="multipart/form-data">
             {% csrf_token %}
@@ -26,22 +26,22 @@
             </div>
 
             <div class="form-row">
-                Количества дней бана начисляется прогрессивно и автоматически по следующей шкале: {{ ban_progression }}<br><br>
+                Ban length grows progressively and automatically on this scale: {{ ban_progression }}<br><br>
 
                 {% if user.metadata.last_ban %}
-                    ☢️ Пользователь уже был забанен ранее на <strong>{{ user.metadata.last_ban.days }} дней</strong> по причине <strong>«{{ user.metadata.last_ban.reason }}»</strong>, так что ему будет выдано большее по величине количество дней из списка выше (или максимальное).
+                    ☢️ This user was banned before for <strong>{{ user.metadata.last_ban.days }} days</strong> for <strong>“{{ user.metadata.last_ban.reason }}”</strong>, so they'll get the next larger number of days from the list above (or the maximum).
                 {% else %}
-                    ☝️ У этого пользователя еще не было банов, так что ему будет выдано минимальное количество дней из описания.
+                    ☝️ This user has no previous bans, so they'll get the minimum number of days from the description.
                 {% endif %}
             </div>
 
-            <button type="submit" class="button">Забанить временно</button>
+            <button type="submit" class="button">Ban temporarily</button>
         </form>
     </div>
 
 
     <div class="block">
-        <div class="block-header">Забанить кастомно</div>
+        <div class="block-header">Custom ban</div>
 
         <form action="." method="post" enctype="multipart/form-data">
             {% csrf_token %}
@@ -70,12 +70,12 @@
                 {% if form.custom_ban_days.errors %}<span class="form-row-errors">{{ form.custom_ban_days.errors }}</span>{% endif %}
             </div>
 
-            <button type="submit" class="button">Забанить кастомно</button>
+            <button type="submit" class="button">Custom ban</button>
         </form>
     </div>
 
     <div class="block">
-        <div class="block-header">Забанить навечно (ОПАСНО)</div>
+        <div class="block-header">Ban forever (DANGEROUS)</div>
 
         <form action="." method="post" enctype="multipart/form-data">
             {% csrf_token %}
@@ -92,12 +92,12 @@
                 {% if form.permanent_ban_reason.errors %}<span class="form-row-errors">{{ form.permanent_ban_reason.errors }}</span>{% endif %}
             </div>
 
-            <button type="submit" class="button" onclick="return confirm('Точно баним юзера навсегда?')">Забанить навечно</button>
+            <button type="submit" class="button" onclick="return confirm('Really ban this user forever?')">Ban forever</button>
         </form>
     </div>
 
     <div class="block">
-        <div class="block-header">Разбанить</div>
+        <div class="block-header">Unban</div>
 
         <form action="." method="post" enctype="multipart/form-data">
             {% csrf_token %}
@@ -108,7 +108,7 @@
                 {% if form.is_unbanned.errors %}<span class="form-row-errors">{{ form.is_unbanned.errors }}</span>{% endif %}
             </div>
 
-            <button type="submit" class="button">Разбанить юзера</button>
+            <button type="submit" class="button">Unban user</button>
         </form>
     </div>
 {% endblock %}

@@ -24,6 +24,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='user',
             name='roles',
-            field=django.contrib.postgres.fields.ArrayField(base_field=models.CharField(choices=[('curator', 'Куратор'), ('moderator', 'Модератор'), ('god', 'Бог')], max_length=32), default=list),
+            field=django.contrib.postgres.fields.ArrayField(base_field=models.CharField(choices=[('curator', 'Curator'), ('moderator', 'Moderator'), ('god', 'God')], max_length=32), default=list),
         ),
     ]

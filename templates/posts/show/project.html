@@ -7,7 +7,7 @@
 {% block post_header %}
     <header class="post-header">
         <div class="post-title p-name">
-            Проект: <a href="{{ post.url }}" target="_blank" rel="noopener">{{ post.title | rutypography }}</a>
+            Project: <a href="{{ post.url }}" target="_blank" rel="noopener">{{ post.title | typography }}</a>
             <span class="post-publicity-preferences">
                 {% include "posts/widgets/publicity_preferences.html" with post=post %}
             </span>
@@ -16,7 +16,7 @@
             {% if post.deleted_at %}
                 <div class="post-label">
                     <span class="label label-type-deleted">
-                        <span class="label-title">Удалённый пост</span>
+                        <span class="label-title">Deleted post</span>
                     </span>
                 </div>
             {% elif post.visibility == "draft" %}

@@ -1,14 +1,14 @@
 {% extends "message.html" %}
 
 {% block message %}
-    <h2>Ваши данные в пути 📀</h2>
+    <h2>Your data is on its way 📀</h2>
 
     <p>
-        Мы запустили бота, который соберёт все ваши посты, комменты и данные профиля в один архив.
-        Как только он закончит — он пришлёт ссылочку вам на почту.
+        We've started a bot that will collect all your posts, comments and profile data into one archive.
+        As soon as it's done, it'll email you a link.
     </p>
 
     <p>
-        <br><a href="{% url "edit_data" me.slug %}" class="button">Удачи ему!</a>
+        <br><a href="{% url "edit_data" me.slug %}" class="button">Good luck to it!</a>
     </p>
 {% endblock %}

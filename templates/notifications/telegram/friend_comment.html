@@ -1,5 +1,5 @@
-💬 <b>Ваш чувак {{ comment.author.full_name }} оставил коммент к посту «<a href="{{ settings.APP_HOST }}{% url "show_post" comment.post.type comment.post.slug %}#comment-{{ comment.id }}">{{ comment.post.title }}</a>»</b>
+💬 <b>{{ comment.author.full_name }}, whom you follow, commented on the post “<a href="{{ settings.APP_HOST }}{% url "show_post" comment.post.type comment.post.slug %}#comment-{{ comment.id }}">{{ comment.post.title }}</a>”</b>
 
 {% load posts %}<b>{{ comment.author.full_name }}:</b> {% render_tg comment.text 3000 %}
 
-<i>↩ Вы можете ответить просто реплайнув на это сообщение</i>
+<i>↩ You can reply just by replying to this message</i>

@@ -14,12 +14,12 @@ SECRET_KEY = os.getenv("SECRET_KEY") or "wow so secret"
 DEBUG = (os.getenv("DEBUG") != "false")  # SECURITY WARNING: don't run with debug turned on in production!
 TESTS_RUN = True if os.getenv("TESTS_RUN") else False
 
-ALLOWED_HOSTS = ["*", "127.0.0.1", "localhost", "0.0.0.0", "reliableengineer.club", "ru.reliableengineer.club"]
+ALLOWED_HOSTS = ["*", "127.0.0.1", "localhost", "0.0.0.0", "reliableengineer.club"]
 INTERNAL_IPS = ["127.0.0.1"]
 
 ADMINS = [
     "club@reliableengineer.club",
-    "me@vas3k.ru",
+    "me@reliableengineer.club",
 ]
 
 INSTALLED_APPS = [
@@ -147,12 +147,12 @@ else:
 
 # Internationalization
 
-LANGUAGE_CODE = "ru"
+LANGUAGE_CODE = "en"
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = False
 
-# Prefer HTTPS when urlize expands scheme-less URLs 
+# Prefer HTTPS when urlize expands scheme-less URLs
 URLIZE_ASSUME_HTTPS = True
 
 # Static files (CSS, JavaScript, Images)
@@ -205,7 +205,11 @@ EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
 EMAIL_USE_TLS = True
 EMAIL_TIMEOUT = 30
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Вастрик Клуб <club@reliableengineer.club>")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "reliableengineer.club <club@reliableengineer.club>")
+
+if DEBUG and not EMAIL_HOST_USER:
+    # without SMTP credentials local emails (login codes included) are printed to the queue worker log
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 # App
 
@@ -237,7 +241,7 @@ GDPR_ARCHIVE_URL = "/downloads/"
 GDPR_ARCHIVE_REQUEST_TIMEDELTA = timedelta(hours=6)
 GDPR_ARCHIVE_DELETE_TIMEDELTA = timedelta(hours=24)
 GDPR_DELETE_CODE_LENGTH = 14
-GDPR_DELETE_CONFIRMATION = "я готов удалиться навсегда"
+GDPR_DELETE_CONFIRMATION = "I am ready to be deleted forever"
 GDPR_DELETE_TIMEDELTA = timedelta(hours=2 * 24)
 
 SENTRY_DSN = os.getenv("SENTRY_DSN")
@@ -317,8 +321,8 @@ MAX_COMMENTS_FOR_DELETE_VS_CLEAR = 10  # number of comments after which the post
 MIN_DAYS_TO_GIVE_BADGES = 50  # minimum "days" balance to buy and gift any badge
 MAX_MUTE_COUNT = 25  # maximum number of users allowed to mute
 CLEARED_POST_TEXT = "```\n" \
-    "😥 Этот пост был удален самим автором и от него остались лишь комментарии участников. " \
-    "Если вы хотите приютить и развить эту тему как новый автор, напишите модераторам Клуба: moderator@reliableengineer.club." \
+    "😥 This post was deleted by its author and only the members' comments remain. " \
+    "If you'd like to adopt and develop this topic as its new author, write to the Club moderators: moderator@reliableengineer.club." \
     "\n```"
 
 
@@ -332,93 +336,93 @@ PEOPLE_GUIDE_URL = "https://reliableengineer.club/post/2584/"
 
 CREWS = {
     "vibes": {
-        "title": "Написать в Министерство Вайбов",
+        "title": "Write to the Ministry of Vibes",
         "telegram_chat_id": TELEGRAM_VIBES_CHAT_ID,
         "reasons": [
-            {"code": "vibe", "text": "Делюсь вайбом!"},
-            {"code": "novibe", "text": "Кто-то не вайбит!"},
-            {"code": "interesting", "text": "Принёс вам интересненькое"},
-            {"code": "other", "text": "Другое"},
+            {"code": "vibe", "text": "Sharing a vibe!"},
+            {"code": "novibe", "text": "Someone's killing the vibe!"},
+            {"code": "interesting", "text": "Brought you something interesting"},
+            {"code": "other", "text": "Other"},
         ]
     },
     "parliament": {
-        "title": "Написать в Парламент",
+        "title": "Write to the Parliament",
         "telegram_chat_id": TELEGRAM_PARLIAMENT_CHAT_ID,
         "reasons": [
-            {"code": "achievement", "text": "Выдать или получить ачивку"},
-            {"code": "activity", "text": "Хочу организовать активность"},
-            {"code": "idea", "text": "У меня есть идея для Клуба!"},
-            {"code": "other", "text": "Я только спросить"},
+            {"code": "achievement", "text": "Give or get an achievement"},
+            {"code": "activity", "text": "I want to organize an activity"},
+            {"code": "idea", "text": "I have an idea for the Club!"},
+            {"code": "other", "text": "Just a question"},
         ]
     },
     "events": {
-        "title": "Написать оргам Вастрик Ивентов",
+        "title": "Write to the Vas3k Events organizers",
         "telegram_chat_id": -1003410014342,
     }
 }
 
 
 SUPPORTED_TIME_ZONES = [
-	("UTC", "по UTC"),
-	("Asia/Almaty", "по Алматы"),
-	("Europe/Amsterdam", "по Амстердаму"),
-	("Europe/Belgrade", "по Белграду"),
-	("Europe/Berlin", "по Берлину"),
-	("America/Argentina/Buenos_Aires", "по Буэнос-Айресу"),
-	("America/Vancouver", "по Ванкуверу"),
-	("Europe/Warsaw", "по Варшаве"),
-	("Europe/Vienna", "по Вене"),
-	("Europe/Vilnius", "по Вильнюсу"),
-	("Asia/Vladivostok", "по Владивостоку"),
-    ("Europe/Athens", "по Греции"),
-	("Asia/Hong_Kong", "по Гонконгу"),
-	("America/Denver", "по Денверу"),
-	("Asia/Dubai", "по Дубаю"),
-	("Europe/Dublin", "по Дублину"),
-	("Asia/Yekaterinburg", "по Екатеринбургу"),
-	("Asia/Yerevan", "по Еревану"),
-	("Asia/Jerusalem", "по Израилю"),
-	("Asia/Irkutsk", "по Иркутску"),
-	("Asia/Kamchatka", "по Камчатке"),
-	("Africa/Johannesburg", "по Кейптауну"),
-	("Europe/Kyiv", "по Киеву"),
-	("Europe/Chisinau", "по Кишиневу"),
-	("Europe/Copenhagen", "по Копенгагену"),
-	("Asia/Krasnoyarsk", "по Красноярску"),
-	("Asia/Kuala_Lumpur", "по Куала-Лумпуру"),
-	("Europe/Lisbon", "по Лиссабону"),
-	("Europe/London", "по Лондону"),
-	("America/Los_Angeles", "по Лос-Анджелесу"),
-	("Asia/Magadan", "по Магадану"),
-	("Europe/Madrid", "по Мадриду/Барселоне"),
-	("America/Mexico_City", "по Мехико"),
-	("Europe/Moscow", "по Москве"),
-	("Asia/Novosibirsk", "по Новосибирску"),
-	("America/New_York", "по Нью-Йорку"),
-	("Pacific/Auckland", "по Окленду"),
-	("Asia/Omsk", "по Омску"),
-	("Europe/Paris", "по Парижу"),
-	("Europe/Prague", "по Праге"),
-	("Europe/Riga", "по Риге"),
-	("Europe/Rome", "по Риму"),
-	("Europe/Samara", "по Самаре"),
-	("America/Sao_Paulo", "по Сан-Паулу"),
-	("Asia/Seoul", "по Сеулу"),
-	("Australia/Sydney", "по Сиднею"),
-	("Asia/Singapore", "по Сингапуру"),
-	("Europe/Istanbul", "по Стамбулу"),
-	("Europe/Stockholm", "по Стокгольму"),
-	("Asia/Bangkok", "по Таиланду"),
-	("Europe/Tallinn", "по Таллину"),
-	("Asia/Samarkand", "по Ташкенту"),
-	("Asia/Tbilisi", "по Тбилиси"),
-	("Asia/Tokyo", "по Токио"),
-	("America/Toronto", "по Торонто"),
-	("Europe/Helsinki", "по Хельсинки"),
-	("Europe/Zurich", "по Цюриху"),
-	("America/Chicago", "по Чикаго"),
-	("Asia/Shanghai", "по Шанхаю"),
-	("Asia/Yakutsk", "по Якутску")
+	("UTC", "UTC"),
+	("Asia/Almaty", "Almaty time"),
+	("Europe/Amsterdam", "Amsterdam time"),
+	("Europe/Belgrade", "Belgrade time"),
+	("Europe/Berlin", "Berlin time"),
+	("America/Argentina/Buenos_Aires", "Buenos Aires time"),
+	("America/Vancouver", "Vancouver time"),
+	("Europe/Warsaw", "Warsaw time"),
+	("Europe/Vienna", "Vienna time"),
+	("Europe/Vilnius", "Vilnius time"),
+	("Asia/Vladivostok", "Vladivostok time"),
+    ("Europe/Athens", "Greece time"),
+	("Asia/Hong_Kong", "Hong Kong time"),
+	("America/Denver", "Denver time"),
+	("Asia/Dubai", "Dubai time"),
+	("Europe/Dublin", "Dublin time"),
+	("Asia/Yekaterinburg", "Yekaterinburg time"),
+	("Asia/Yerevan", "Yerevan time"),
+	("Asia/Jerusalem", "Israel time"),
+	("Asia/Irkutsk", "Irkutsk time"),
+	("Asia/Kamchatka", "Kamchatka time"),
+	("Africa/Johannesburg", "Cape Town time"),
+	("Europe/Kyiv", "Kyiv time"),
+	("Europe/Chisinau", "Chisinau time"),
+	("Europe/Copenhagen", "Copenhagen time"),
+	("Asia/Krasnoyarsk", "Krasnoyarsk time"),
+	("Asia/Kuala_Lumpur", "Kuala Lumpur time"),
+	("Europe/Lisbon", "Lisbon time"),
+	("Europe/London", "London time"),
+	("America/Los_Angeles", "Los Angeles time"),
+	("Asia/Magadan", "Magadan time"),
+	("Europe/Madrid", "Madrid/Barcelona time"),
+	("America/Mexico_City", "Mexico City time"),
+	("Europe/Moscow", "Moscow time"),
+	("Asia/Novosibirsk", "Novosibirsk time"),
+	("America/New_York", "New York time"),
+	("Pacific/Auckland", "Auckland time"),
+	("Asia/Omsk", "Omsk time"),
+	("Europe/Paris", "Paris time"),
+	("Europe/Prague", "Prague time"),
+	("Europe/Riga", "Riga time"),
+	("Europe/Rome", "Rome time"),
+	("Europe/Samara", "Samara time"),
+	("America/Sao_Paulo", "São Paulo time"),
+	("Asia/Seoul", "Seoul time"),
+	("Australia/Sydney", "Sydney time"),
+	("Asia/Singapore", "Singapore time"),
+	("Europe/Istanbul", "Istanbul time"),
+	("Europe/Stockholm", "Stockholm time"),
+	("Asia/Bangkok", "Thailand time"),
+	("Europe/Tallinn", "Tallinn time"),
+	("Asia/Samarkand", "Tashkent time"),
+	("Asia/Tbilisi", "Tbilisi time"),
+	("Asia/Tokyo", "Tokyo time"),
+	("America/Toronto", "Toronto time"),
+	("Europe/Helsinki", "Helsinki time"),
+	("Europe/Zurich", "Zurich time"),
+	("America/Chicago", "Chicago time"),
+	("Asia/Shanghai", "Shanghai time"),
+	("Asia/Yakutsk", "Yakutsk time")
 ]
 
 

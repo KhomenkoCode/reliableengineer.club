@@ -13,7 +13,7 @@
         </div>
 
         <h1 class="post-title">
-            📅 {{ post.title | rutypography }}
+            📅 {{ post.title | typography }}
         </h1>
 
         <div class="clearfix10"></div>
@@ -26,7 +26,7 @@
             {% if post.deleted_at %}
                 <div class="post-label">
                     <span class="label label-type-deleted">
-                        <span class="label-title">Удалённый пост</span>
+                        <span class="label-title">Deleted post</span>
                     </span>
                 </div>
             {% elif post.visibility == "draft" %}
@@ -74,7 +74,7 @@
         </div>
 
         <div class="post-event-title">
-            {{ post.event_datetime|date:"l" }}, в {{ post.event_datetime|date:"H" }}:{{ post.event_datetime|date:"i" }} {% if post.metadata.event.timezone %}{{ post.metadata.event.timezone|human_readable_timezone }}{% endif %}
+            {{ post.event_datetime|date:"l" }}, at {{ post.event_datetime|date:"H" }}:{{ post.event_datetime|date:"i" }} {% if post.metadata.event.timezone %}{{ post.metadata.event.timezone|human_readable_timezone }}{% endif %}
         </div>
 
         <div class="post-event-location">
@@ -84,9 +84,9 @@
         </div>
 
         <div class="post-event-calendar">
-            Добавить в&nbsp;
-            <a class="button button-small" href="{% url "generate_ical_invite" %}?title={{ post.title|urlencode }}&date={{ post.event_datetime|date:"c"|urlencode }}&timezone={{ post.metadata.event.timezone|urlencode }}{% if post.metadata.event.location %}&location={{ post.metadata.event.location|urlencode }}{% endif %}&url={{ settings.APP_HOST }}{% url "show_post" post.type post.slug %}" target="_blank"><i class="fab fa-apple"></i>&nbsp;Apple Календарь</a>
-            <a class="button button-small" href="{% url "generate_google_invite" %}?title={{ post.title|urlencode }}&date={{ post.event_datetime|date:"c"|urlencode }}&timezone={{ post.metadata.event.timezone|urlencode }}{% if post.metadata.event.location %}&location={{ post.metadata.event.location|urlencode }}{% endif %}&url={{ settings.APP_HOST }}{% url "show_post" post.type post.slug %}" target="_blank"><i class="fab fa-google"></i>&nbsp;Google Календарь</a>
+            Add to&nbsp;
+            <a class="button button-small" href="{% url "generate_ical_invite" %}?title={{ post.title|urlencode }}&date={{ post.event_datetime|date:"c"|urlencode }}&timezone={{ post.metadata.event.timezone|urlencode }}{% if post.metadata.event.location %}&location={{ post.metadata.event.location|urlencode }}{% endif %}&url={{ settings.APP_HOST }}{% url "show_post" post.type post.slug %}" target="_blank"><i class="fab fa-apple"></i>&nbsp;Apple Calendar</a>
+            <a class="button button-small" href="{% url "generate_google_invite" %}?title={{ post.title|urlencode }}&date={{ post.event_datetime|date:"c"|urlencode }}&timezone={{ post.metadata.event.timezone|urlencode }}{% if post.metadata.event.location %}&location={{ post.metadata.event.location|urlencode }}{% endif %}&url={{ settings.APP_HOST }}{% url "show_post" post.type post.slug %}" target="_blank"><i class="fab fa-google"></i>&nbsp;Google Calendar</a>
         </div>
 
         <div class="post-event-rsvp">
@@ -102,7 +102,7 @@
 
     <div class="post-event-participants">
         {% if post.metadata.event.participants %}
-            <div class="post-event-participants-text">{{ post.metadata.event.participants | length }} {{ post.metadata.event.participants | length | rupluralize:"человек,человека,человек" }} хотят прийти 👉</div>
+            <div class="post-event-participants-text">{{ post.metadata.event.participants | length }} {{ post.metadata.event.participants | length | pluralize:"person,people" }} want to come 👉</div>
             {% for user in post.event_participants %}
                 {% include "users/widgets/round.html" with user=user show_name=False %}
             {% endfor %}

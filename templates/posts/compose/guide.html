@@ -2,28 +2,28 @@
 
 {% block title %}
     {% if mode == "create" %}
-        Новый путеводитель — {{ block.super }}
+        New guide — {{ block.super }}
     {% else %}
-        Редактируем путеводитель — {{ block.super }}
+        Editing guide — {{ block.super }}
     {% endif %}
 {% endblock %}
 
 {% block content %}
     <div class="content compose">
         {% if mode == "create" %}
-            <div class="content-header">Новый путеводитель</div>
+            <div class="content-header">New guide</div>
         {% else %}
-            <div class="content-header">Редактируем путеводитель</div>
+            <div class="content-header">Editing guide</div>
         {% endif %}
 
 
         <div class="content-description content-description-left">
             <p>
-                🗺 <strong>Клубный Путеводитель — авторский гайд по вашему городе.</strong> Для тех, кто поедет в него впервые.
+                🗺 <strong>A Club Guide is your own guide to your city.</strong> For those visiting it for the first time.
             </p>
 
             <p>
-                💡 <strong>Подробнее <a href="https://reliableengineer.club/post/11625/" target="_blank">здесь</a></strong>.
+                💡 <strong>Read more <a href="https://reliableengineer.club/post/11625/" target="_blank">here</a></strong>.
             </p>
         </div>
 
@@ -41,8 +41,8 @@
                     {{ form.text }}
                     {% if form.text.errors %}<span class="compose-form-errors">{{ form.text.errors }}</span>{% endif %}
                     <span class="form-row-help form-row-help-wide">
-                        Можно использовать <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a>.
-                        Для загрузки картинок просто перетащите их в редактор.
+                        You can use <a href="https://doka.guide/tools/markdown/" target="_blank">Markdown</a>.
+                        To upload images, just drag them into the editor.
                     </span>
                 </div>
 

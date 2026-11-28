@@ -32,7 +32,7 @@ async def subscribe(update: Update, context: CallbackContext) -> None:
 
     if user.telegram_id:
         await update.callback_query.answer(
-            text=f"Вы подписались на уведомления о новых комментариях к посту «{post.title}» 🔔"
+            text=f"You've subscribed to new comment notifications for “{post.title}” 🔔"
         )
 
 
@@ -60,9 +60,9 @@ async def unsubscribe(update: Update, context: CallbackContext) -> None:
 
         if is_unsubscribed:
             await update.callback_query.answer(
-                text=f"Вы отписались от о комментариев к посту «{post.title}» 🔕"
+                text=f"You've unsubscribed from comments on “{post.title}” 🔕"
             )
         else:
             await update.callback_query.answer(
-                text="Вы и не были подписаны на уведомления к этому посту ❌"
+                text="You weren't subscribed to this post's notifications ❌"
             )

@@ -6,7 +6,7 @@
 {% load paginator %}
 
 {% block title %}
-    Награды юзера {{ user.full_name }} — {{ block.super }}
+    Badges of {{ user.full_name }} — {{ block.super }}
 {% endblock %}
 
 {% block content %}
@@ -14,7 +14,7 @@
         {% include "users/widgets/card.html" with user=user %}
 
         <div class="profile-header">
-            {{ badges.paginator.count }} {{ badges.paginator.count|rupluralize:"награда,награды,наград" }}
+            {{ badges.paginator.count }} {{ badges.paginator.count|pluralize:"badge,badges" }}
         </div>
 
         <div class="profile-list">
@@ -33,13 +33,13 @@
                                 <strong>«{{ user_badge.badge.title }}»</strong>
 
                                 {% if user_badge.comment %}
-                                    за комментарий к посту <strong><a href="{% url "show_post" user_badge.comment.post.type user_badge.comment.post.slug %}#comment-{{ user_badge.comment.id }}">{{ user_badge.comment.post.title }}</a></strong>.
+                                    for a comment on the post <strong><a href="{% url "show_post" user_badge.comment.post.type user_badge.comment.post.slug %}#comment-{{ user_badge.comment.id }}">{{ user_badge.comment.post.title }}</a></strong>.
                                 {% elif user_badge.post %}
                                     {% if user_badge.post.type != "intro" %}
-                                        за пост <strong><a href="{% url "show_post" user_badge.post.type user_badge.post.slug %}">{{ user_badge.post.title }}</a></strong>
+                                        for the post <strong><a href="{% url "show_post" user_badge.post.type user_badge.post.slug %}">{{ user_badge.post.title }}</a></strong>
                                     {% endif %}
                                 {% else %}
-                                    за контент, который был удалён
+                                    for content that was deleted
                                 {% endif %}
                             </div>
 
@@ -61,7 +61,7 @@
                 {% endfor %}
             {% else %}
                 <div class="profile-list-placeholder">
-                    🥺 У пользователя пока нет наград...
+                    🥺 The user has no badges yet...
                 </div>
             {% endif %}
 

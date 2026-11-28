@@ -4,11 +4,11 @@
 {% load text_filters %}
 
 {% block title %}
-    Статистика — {{ block.super }}
+    Stats — {{ block.super }}
 {% endblock %}
 
 {% block og_tags %}
-    <meta property="og:title" content="Доска Почёта — {{ settings.APP_NAME }}">
+    <meta property="og:title" content="Hall of Fame — {{ settings.APP_NAME }}">
     <meta property="og:site_name" content="{{ settings.APP_NAME }}">
     <meta property="og:url" content="{{ settings.APP_HOST }}">
     <meta property="og:type" content="website" />
@@ -16,7 +16,7 @@
     <meta property="og:image" content="{% static "images/share.png" %}">
 
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Доска Почёта — {{ settings.APP_NAME }}">
+    <meta name="twitter:title" content="Hall of Fame — {{ settings.APP_NAME }}">
     <meta name="twitter:description" content="">
     <meta name="twitter:image" content="{% static "images/share.png" %}">
 {% endblock %}
@@ -24,18 +24,18 @@
 
 {% block content %}
     <div class="stats">
-        <div class="stats-title">🏆<br>Доска Почёта</div>
+        <div class="stats-title">🏆<br>Hall of Fame</div>
 
         <div class="stats-description">
-            Тут можно посмотреть выданные ачивки, награды и прочих достойных людей.
+            Here you can see the achievements and badges given out, and other worthy people.
         </div>
 
-        <div class="stats-header">🥇 Награды</div>
+        <div class="stats-header">🥇 Badges</div>
 
         <div class="stats-description">
-            Награды дарят члены Клуба другим членам Клуба.
-            Они стоят денег, потому каждая награда подчёркивает особый вклад по мнению коммьюнити.
-            Вот топ самых награждаемых юзеров за последние месяцы 👇
+            Club members give badges to other Club members.
+            They cost something, so each badge marks a special contribution in the community's eyes.
+            Here are the most awarded users of the last few months 👇
         </div>
 
         <div class="block stats-badges-top">
@@ -79,7 +79,7 @@
         </div>
 
         <div class="stats-subheader">
-            Последние выданные награды 👇
+            Latest badges 👇
         </div>
 
         <div class="stats-badges-latest">
@@ -95,7 +95,7 @@
             {% endfor %}
         </div>
 
-        <div class="stats-header">🏆 Ачивки</div>
+        <div class="stats-header">🏆 Achievements</div>
 
         <div class="stats-achievements">
             {% for achievement in achievements %}
@@ -108,15 +108,15 @@
                             {% include "users/widgets/round.html" with user=user show_name=False %}
                         {% endfor %}
                     </div>
-                    <a class="stats-achievements-count" href="{% url "show_achievement" achievement.code %}">{{ achievement.user_count }} {{ achievement.user_count|rupluralize:"человек,человека,человек" }}</a>
+                    <a class="stats-achievements-count" href="{% url "show_achievement" achievement.code %}">{{ achievement.user_count }} {{ achievement.user_count|pluralize:"person,people" }}</a>
                 </div>
             {% endfor %}
         </div>
 
         <div class="stats-description">
-            <a href="{% url "write_to_crew" "parliament" %}?reason=achievement" class="button">Подать заявку на ачивку</a>
+            <a href="{% url "write_to_crew" "parliament" %}?reason=achievement" class="button">Apply for an achievement</a>
 
-            <p>Для оффлайн-ачивок потребуется фото-подтверждение.</p>
+            <p>Offline achievements require photo proof.</p>
         </div>
     </div>
 {% endblock %}

@@ -38,7 +38,7 @@ async def upvote(update: Update, context: CallbackContext) -> None:
                 user=user,
                 comment=comment,
             )
-            await update.message.reply_text(f"➜ Заплюсовано 👍" if is_created else "➜ Ты уже плюсовал, поц")
+            await update.message.reply_text(f"➜ Upvoted 👍" if is_created else "➜ You already upvoted, buddy")
 
     if POST_EMOJI_RE.match(reply_text_start):
         post = await get_club_post(update)
@@ -47,7 +47,7 @@ async def upvote(update: Update, context: CallbackContext) -> None:
                 user=user,
                 post=post,
             )
-            await update.message.reply_text("➜ Заплюсовано 👍" if is_created else "➜ Ты уже плюсовал, поц")
+            await update.message.reply_text("➜ Upvoted 👍" if is_created else "➜ You already upvoted, buddy")
 
     return None
 
@@ -72,9 +72,9 @@ async def upvote_comment(update: Update, context: CallbackContext) -> None:
     )
 
     if is_created:
-        await update.callback_query.answer(text="Комментарий заплюсован 👍")
+        await update.callback_query.answer(text="Comment upvoted 👍")
     else:
-        await update.callback_query.answer(text="Вы уже плюсовали этот комментарий")
+        await update.callback_query.answer(text="You've already upvoted this comment")
 
     return None
 
@@ -99,8 +99,8 @@ async def upvote_post(update: Update, context: CallbackContext) -> None:
     )
 
     if is_created:
-        await update.callback_query.answer(text="Пост заплюсован 👍")
+        await update.callback_query.answer(text="Post upvoted 👍")
     else:
-        await update.callback_query.answer(text="Вы уже плюсовали этот пост")
+        await update.callback_query.answer(text="You've already upvoted this post")
 
     return None

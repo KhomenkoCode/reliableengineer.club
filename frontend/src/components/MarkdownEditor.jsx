@@ -202,7 +202,7 @@ export default function MarkdownEditor({ value = "", focused = false, onChange, 
                     name="text"
                     required
                     maxLength={20000}
-                    placeholder="Напишите ответ..."
+                    placeholder="Write a reply..."
                     defaultValue={value}
                 />
             </div>

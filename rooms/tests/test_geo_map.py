@@ -37,8 +37,8 @@ class TestRoomMapFeatures(TestCase):
         self.room = _create_room(
             "berlin",
             self.group,
-            title="Берлин",
-            subtitle="столица",
+            title="Berlin",
+            subtitle="capital",
         )
 
     def test_marker_feature_uses_lng_lat_and_chat_redirect(self):
@@ -46,7 +46,7 @@ class TestRoomMapFeatures(TestCase):
 
         self.assertEqual(feature["geometry"]["coordinates"], [13.405, 52.52])
         self.assertEqual(feature["properties"]["id"], "berlin")
-        self.assertEqual(feature["properties"]["title"], "Берлин")
+        self.assertEqual(feature["properties"]["title"], "Berlin")
         self.assertEqual(feature["properties"]["url"], "/room/berlin/chat/")
         self.assertEqual(feature["properties"]["member_count"], 10)
         self.assertEqual(feature["properties"]["image"], "https://example.com/room.jpg")
@@ -70,13 +70,13 @@ class TestRoomsMapGeoJson(TestCase):
         berlin = _create_room(
             "berlin",
             group,
-            title="Берлин",
+            title="Berlin",
             geojson={
                 "type": "Polygon",
                 "coordinates": [[[13.0, 52.3], [13.8, 52.3], [13.8, 52.7], [13.0, 52.7], [13.0, 52.3]]],
             },
         )
-        london = _create_room("london", group, title="Лондон", geojson=None, latitude=51.5, longitude=-0.12)
+        london = _create_room("london", group, title="London", geojson=None, latitude=51.5, longitude=-0.12)
 
         payload = json.loads(rooms_map_geo_json([berlin, london]))
 
@@ -101,7 +101,7 @@ class TestPeoplePageRendersRooms(TestCase):
         self.group = _create_group()
 
     def test_injects_geo_rooms_into_the_map_component(self):
-        _create_room("berlin", self.group, title="Берлин")
+        _create_room("berlin", self.group, title="Berlin")
 
         response = self.client.get("/people/")
         content = response.content.decode()
@@ -112,7 +112,7 @@ class TestPeoplePageRendersRooms(TestCase):
 
     def test_skips_hidden_and_unlocated_rooms(self):
         chats = _create_group("chats")
-        tech = _create_room("tech-chat", chats, title="Тех")
+        tech = _create_room("tech-chat", chats, title="Tech")
         _create_room("hidden", self.group, is_visible=False)
         _create_room("no-coords", self.group, latitude=None, longitude=None)
 
@@ -121,7 +121,7 @@ class TestPeoplePageRendersRooms(TestCase):
         self.assertEqual(list(response.context["geo_rooms"]), [tech])
 
     def test_keeps_visible_geo_rooms_closed_for_posting(self):
-        ukraine = _create_room("ua", self.group, title="Украина", is_open_for_posting=False)
+        ukraine = _create_room("ua", self.group, title="Ukraine", is_open_for_posting=False)
 
         response = self.client.get("/people/")
 
@@ -129,7 +129,7 @@ class TestPeoplePageRendersRooms(TestCase):
         self.assertIn(r"\&quot;id\&quot;: \&quot;ua\&quot;", response.content.decode())
 
     def test_messages_only_filter_hides_geo_rooms(self):
-        _create_room("berlin", self.group, title="Берлин")
+        _create_room("berlin", self.group, title="Berlin")
 
         people_page = self.client.get("/people/")
         self.assertEqual(list(people_page.context["geo_rooms"]), [Room.objects.get(slug="berlin")])

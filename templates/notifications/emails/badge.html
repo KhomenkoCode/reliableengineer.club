@@ -31,16 +31,16 @@
 {% endblock %}
 
 {% block title %}
-    🎖 Вас наградили
+    🎖 You've been awarded
 {% endblock %}
 
 {% block body %}
     <p>
-        {{ user_badge.from_user.full_name }} подарил вам награду
+        {{ user_badge.from_user.full_name }} gave you a badge
         {% if user_badge.comment %}
-            за комментарий к посту <strong>«<a href="{% url "show_post" user_badge.comment.post.type user_badge.comment.post.slug %}#comment-{{ user_badge.comment.id }}">{{ user_badge.comment.post.title }}</a>»</strong>.
+            for a comment on the post <strong>“<a href="{% url "show_post" user_badge.comment.post.type user_badge.comment.post.slug %}#comment-{{ user_badge.comment.id }}">{{ user_badge.comment.post.title }}</a>”</strong>.
         {% elif user_badge.post and user_badge.post.type != "intro"  %}
-            за пост <strong>«<a href="{% url "show_post" user_badge.post.type user_badge.post.slug %}">{{ user_badge.post.title }}</a>»</strong>.
+            for the post <strong>“<a href="{% url "show_post" user_badge.post.type user_badge.post.slug %}">{{ user_badge.post.title }}</a>”</strong>.
         {% endif %}
     </p>
 
@@ -62,7 +62,7 @@
     </a>
 
     <p>
-        Поздравляем! Награда будет висеть <a href="{% url "profile" user_badge.to_user.slug %}">у вас в профиле</a> и каждый будет знать какой вы сладкий пирожочек.
+        Congratulations! The badge will appear <a href="{% url "profile" user_badge.to_user.slug %}">in your profile</a> and everyone will know what a sweetie you are.
     </p>
 
     <br><br><br>

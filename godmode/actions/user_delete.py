@@ -14,12 +14,12 @@ from users.models.user import User
 
 class UserDeleteForm(forms.Form):
     delete_account = forms.BooleanField(
-        label="Удалить аккаунт и обнулить подписку",
+        label="Delete the account and reset membership",
         initial=True,
         required=True
     )
     ban_in_chats = forms.BooleanField(
-        label="Забанить во всех чатах",
+        label="Ban in all chats",
         initial=True,
         required=False
     )
@@ -46,7 +46,7 @@ def post_delete_action(request, user: User, **context):
                 **(user.metadata or {}),
                 "last_ban": {
                     "days": 9999,
-                    "reason": "Юзер удалён",
+                    "reason": "User deleted",
                 }
             }
             user.save()
@@ -67,7 +67,7 @@ def post_delete_action(request, user: User, **context):
             # notify admins
             send_telegram_message(
                 chat=ADMIN_CHAT,
-                text=f"💀 Юзер был удален админами: {settings.APP_HOST}/user/{user.slug}/",
+                text=f"💀 User deleted by admins: {settings.APP_HOST}/user/{user.slug}/",
             )
 
         if data["ban_in_chats"] and user.telegram_id and request.me.is_god:
@@ -78,8 +78,8 @@ def post_delete_action(request, user: User, **context):
 
         return render(request, "godmode/message.html", {
             **context,
-            "title": f"Юзера {user.full_name} был удален",
-            "message": f"Он получит сообщение на почту и в телеграм, а через 3 дня все его данные будут удалены.",
+            "title": f"{user.full_name} was deleted",
+            "message": f"They'll get a message by email and Telegram, and all their data will be deleted in 3 days.",
         })
     else:
         return render(request, "godmode/action.html", {

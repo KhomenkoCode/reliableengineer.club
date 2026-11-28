@@ -114,7 +114,7 @@ class SearchIndex(models.Model):
                 .annotate(rank=F("text_rank") + F("popularity_rank") * Value(0.05))\
                 .filter(index=sq_simple, text_rank__gt=0)
 
-        sq_stemmed = SearchQuery(normalized_query, config="russian", search_type="websearch")
+        sq_stemmed = SearchQuery(normalized_query, config="english", search_type="websearch")
 
         return result\
             .annotate(
@@ -231,6 +231,6 @@ class SearchIndex(models.Model):
 
 def _multi_search_vector(*expressions, weight=None):
     return (
-        SearchVector(*expressions, weight=weight, config="russian") +
+        SearchVector(*expressions, weight=weight, config="english") +
         SearchVector(*expressions, weight=weight, config="simple")
     )

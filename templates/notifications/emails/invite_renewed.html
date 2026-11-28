@@ -25,33 +25,33 @@ ul {
 {% endblock %}
 
 {% block title %}
-    🚀 Вам оплатили аккаунт в Клубе
+    🚀 Your Club account has been extended
 {% endblock %}
 
 {% block body %}
     <p>
-        👋 Привет!
+        👋 Hi!
     </p>
 
     <p>
-        Добрый человек <strong>{{ from_user.full_name }}</strong> только что продлил вам членство в Клубе на целый год.
-        Наверняка у него на это были какие-то основания.
+        A kind soul, <strong>{{ from_user.full_name }}</strong>, just extended your Club membership.
+        They surely had their reasons.
     </p>
 
     <p>
-        Вы можете войти, используя свою почту: <strong>{{ to_user.email }}</strong>
+        You can log in with your email: <strong>{{ to_user.email }}</strong>
     </p>
 
     <p>
-        Вот волшебная кнопка 👇
+        Here's the magic button 👇
     </p>
 
     <p>
-        <a href="{{ settings.APP_HOST }}{% url "login" %}?email={{ to_user.email }}" class="button">Войти в Клуб</a>
+        <a href="{{ settings.APP_HOST }}{% url "login" %}?email={{ to_user.email }}" class="button">Log in to the Club</a>
     </p>
 
     <p>
-        Если вы не понимаете что происходит и зачем вам какой-то Клуб — удалите это сообщение и напишите нам в ответ.
+        If you don't understand what's going on or why you'd need some Club, delete this message and reply to us.
     </p>
 
     <br><br><br>

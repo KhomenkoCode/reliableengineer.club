@@ -1,6 +1,6 @@
 {% extends "layout.html" %} {% load static %} {% load users %} {% load text_filters %}
-{% block title %} Ачивка «{{ achievement.name }}» — {{ block.super }} {% endblock %} {% block og_tags %}
-<meta property="og:title" content="Ачивка «{{ achievement.name }}» — {{ settings.APP_NAME }}" />
+{% block title %} Achievement “{{ achievement.name }}” — {{ block.super }} {% endblock %} {% block og_tags %}
+<meta property="og:title" content="Achievement “{{ achievement.name }}” — {{ settings.APP_NAME }}" />
 <meta property="og:site_name" content="{{ settings.APP_NAME }}" />
 <meta property="og:url" content="{{ settings.APP_HOST }}" />
 <meta property="og:type" content="website" />
@@ -8,7 +8,7 @@
 <meta property="og:image" content="{% static "images/share.png" %}">
 
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Ачивка «{{ achievement.name }}» — {{ settings.APP_NAME }}" />
+<meta name="twitter:title" content="Achievement “{{ achievement.name }}” — {{ settings.APP_NAME }}" />
 <meta name="twitter:description" content="" />
 <meta name="twitter:image" content="{% static "images/share.png" %}"> {% endblock %} {% block content %}
 <div class="stats">
@@ -25,8 +25,8 @@
                     <h1 class="stats-achievement-details__title">{{ achievement.name }}</h1>
                     <p class="stats-achievement-details__description">{{ achievement.description }}</p>
                     <div class="stats-achievement-details__count">
-                        <strong>Награждено:</strong>
-                        {{ users|length }} {{ users|length|rupluralize:"человек,человека,человек" }}
+                        <strong>Awarded to:</strong>
+                        {{ users|length }} {{ users|length|pluralize:"person,people" }}
                     </div>
                 </div>
             </div>

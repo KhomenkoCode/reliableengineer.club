@@ -108,7 +108,7 @@ class TestNotifyProfileNeedsReview(TestCase):
 
         self.assertEqual(mock_send.call_count, 2)
         fallback_call = mock_send.call_args_list[1]
-        self.assertIn("Не удалось", fallback_call.kwargs["text"])
+        self.assertIn("Couldn't", fallback_call.kwargs["text"])
 
     @patch("notifications.telegram.users.ai_rate_intro_quality")
     @patch("notifications.telegram.users.send_telegram_message", return_value=None)
@@ -140,7 +140,7 @@ class TestNotifyUserProfileApproved(TestCase):
         mock_send.assert_called_once()
         call_kwargs = mock_send.call_args.kwargs
         self.assertEqual(call_kwargs["chat"].id, user.telegram_id)
-        self.assertIn("Поздравляем", call_kwargs["text"])
+        self.assertIn("Congratulations", call_kwargs["text"])
 
     @patch("notifications.telegram.users.send_telegram_message")
     def test_skips_user_without_telegram(self, mock_send):

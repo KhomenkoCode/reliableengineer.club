@@ -3,15 +3,15 @@
 
 {% block message %}
     <h2>
-        ✋ У вас {{ me.membership_days_left|rupluralize:"остался,осталось,осталось" }}
-        всего {{ me.membership_days_left|floor }} {{ me.membership_days_left|rupluralize:"день,дня,дней" }} членства
+        ✋ You only have
+        {{ me.membership_days_left|floor }} {{ me.membership_days_left|pluralize:"day,days" }} of membership left
     </h2>
 
     <p>
-        Чтобы не вводить новые способы оплаты, награды в Клубе оплачиваются днями членства в нём.
+        Badges in the Club are paid for with days of membership.
     </p>
 
     <p>
-        У вас их осталось слишком мало, чтобы дарить награды.
+        You have too few left to give badges.
     </p>
 {% endblock %}

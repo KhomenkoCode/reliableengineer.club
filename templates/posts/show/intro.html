@@ -4,12 +4,12 @@
 {% load text_filters %}
 
 {% block title %}
-    {{ post.prefix}}: {{ post.author.full_name | rutypography }} — {{ settings.APP_NAME }}
+    {{ post.prefix}}: {{ post.author.full_name | typography }} — {{ settings.APP_NAME }}
 {% endblock %}
 
 {% block og_tags %}
     {% og_image post as post_og_image %}
-    <meta property="og:title" content="{{ post.prefix}}: {{ post.author.full_name | rutypography }} — {{ settings.APP_NAME }}">
+    <meta property="og:title" content="{{ post.prefix}}: {{ post.author.full_name | typography }} — {{ settings.APP_NAME }}">
     <meta property="og:site_name" content="{{ settings.APP_NAME }}">
     <meta property="og:url" content="{{ settings.APP_HOST }}">
     <meta property="og:type" content="website" />
@@ -17,7 +17,7 @@
     <meta property="og:image" content="{{ post_og_image }}">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ post.prefix}}: {{ post.author.full_name | rutypography }} — {{ settings.APP_NAME }}">
+    <meta name="twitter:title" content="{{ post.prefix}}: {{ post.author.full_name | typography }} — {{ settings.APP_NAME }}">
     <meta name="twitter:description" content="">
     <meta name="twitter:image" content="{{ post_og_image }}">
 
@@ -30,7 +30,7 @@
     <article class="post post-type-post">
         <header class="post-header">
             <h1 class="post-title">
-                {{ post.prefix}}: {{ post.author.full_name | rutypography }}
+                {{ post.prefix}}: {{ post.author.full_name | typography }}
             </h1>
             <div class="post-data">
                 <div class="post-actions-line">

@@ -28,20 +28,20 @@ async def command_whois(update: Update, context: CallbackContext) -> None:
 
         if origin.type == MessageOrigin.HIDDEN_USER:
             await message.reply_text(
-                f"🤨 Кажется, {origin.sender_user_name} скрыл свой профиль для пересылаемых сообщений. "
-                "Попробуй сделать whois в ответ на исходное сообщение в чате",
+                f"🤨 Looks like {origin.sender_user_name} hid their profile for forwarded messages. "
+                "Try running whois as a reply to the original message in the chat",
                 do_quote=True,
             )
             return
 
         if origin.type != MessageOrigin.USER:
-            await message.reply_text("Сообщение отправлено от имени чата/канала", do_quote=True)
+            await message.reply_text("The message was sent on behalf of a chat/channel", do_quote=True)
             return
 
         from_user = origin.sender_user
     elif reply:
         if reply.sender_chat or reply.from_user is None:
-            await message.reply_text("Сообщение отправлено от имени чата/канала", do_quote=True)
+            await message.reply_text("The message was sent on behalf of a chat/channel", do_quote=True)
             return
 
         from_user = reply.from_user
@@ -50,7 +50,7 @@ async def command_whois(update: Update, context: CallbackContext) -> None:
 
     if from_user is not None:
         if from_user.is_bot:
-            await message.reply_text("Это бот, глупышка", do_quote=True)
+            await message.reply_text("That's a bot, silly", do_quote=True)
             return
 
         user = User.objects.filter(telegram_id=from_user.id).first()
@@ -60,8 +60,8 @@ async def command_whois(update: Update, context: CallbackContext) -> None:
 
         if not target:
             await message.reply_text(
-                "Эту команду нужно вызывать реплаем на сообщение человека, о котором вы хотите узнать "
-                "или в формате /whois @username или /whois telegram_id",
+                "Use this command as a reply to a message from the person you want to look up "
+                "or as /whois @username or /whois telegram_id",
                 do_quote=True,
             )
             return
@@ -73,16 +73,16 @@ async def command_whois(update: Update, context: CallbackContext) -> None:
 
     if not user:
         await message.reply_text(
-            "🤨 Пользователь не найден в Клубе. Гоните его, насмехайтесь над ним!"
+            "🤨 User not found in the Club. Chase them out, mock them!"
             if from_user is not None else
-            "🤨 Пользователь с таким телеграм-никнеймом или ID не найден в Клубе.",
+            "🤨 No Club member with this Telegram username or ID.",
             do_quote=True,
         )
         return
 
     profile_url = settings.APP_HOST + reverse("profile", kwargs={"user_slug": user.slug})
     await message.reply_text(
-        f'Кажется, это <a href="{html.escape(profile_url, quote=True)}">{html.escape(user.full_name)}</a>',
+        f'Looks like this is <a href="{html.escape(profile_url, quote=True)}">{html.escape(user.full_name)}</a>',
         parse_mode=ParseMode.HTML,
         do_quote=True,
     )

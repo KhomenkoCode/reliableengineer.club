@@ -27,17 +27,17 @@ def email_login(request):
         validate_email(email)
     except ValidationError:
         return render(request, "error.html", {
-            "title": "Плохой e-mail адрес 😣",
-            "message": "Проверьте адрес почты: кажется, в нём опечатка.",
+            "title": "Invalid email address 😣",
+            "message": "Check your email address: it seems to have a typo.",
         }, status=400)
 
     user = User.objects.filter(email=email).first()
     if not user:
         return render(request, "error.html", {
-            "title": "Такого юзера нет 🤔",
-            "message": "Пользователь с такой почтой не найден в списке членов Клуба. "
-                       "Попробуйте другую почту или никнейм. "
-                       "Если совсем ничего не выйдет, напишите нам, попробуем помочь.",
+            "title": "No such user 🤔",
+            "message": "No Club member with this email was found. "
+                       "Try another email or nickname. "
+                       "If nothing works, write to us and we'll try to help.",
         }, status=404)
 
     code = Code.create_for_user(

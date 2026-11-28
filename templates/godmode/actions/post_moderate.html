@@ -2,8 +2,8 @@
 
 {% block godmode_action_form %}
     <div class="godmode-moderate">
-        <section class="block godmode-moderate-current godmode-moderate-{{ item.moderation_status }}" aria-label="Текущее решение">
-            <div class="godmode-moderate-caption">Сейчас у поста</div>
+        <section class="block godmode-moderate-current godmode-moderate-{{ item.moderation_status }}" aria-label="Current decision">
+            <div class="godmode-moderate-caption">Current post status</div>
             <h2>{{ item.get_moderation_status_display }}</h2>
             {% if item.moderation_status == "rejected" %}
                 {% for value, label in form.fields.reason.choices %}
@@ -17,7 +17,7 @@
             {% endif %}
             {% if item.moderation_data.moderator %}
                 <div class="godmode-moderate-caption">
-                    Решение: {{ item.moderation_data.moderator.full_name }}
+                    Decision by: {{ item.moderation_data.moderator.full_name }}
                     {% if item.moderation_data.moderated_at %} · <time>{{ item.moderation_data.moderated_at }}</time>{% endif %}
                 </div>
             {% endif %}
@@ -27,7 +27,7 @@
             {% csrf_token %}
             {{ form.non_field_errors }}
             <fieldset class="godmode-moderate-fieldset">
-                <legend class="godmode-moderate-title">Модерируем</legend>
+                <legend class="godmode-moderate-title">Moderate</legend>
                 <div class="godmode-moderate-decisions">
                     {% for choice in form.decision %}
                         <label class="godmode-moderate-option godmode-moderate-{{ choice.data.value }}" for="{{ choice.id_for_label }}">
@@ -58,7 +58,7 @@
             </fieldset>
 
             <div class="godmode-moderate-submit" id="post-moderate-submit"{% if not form.decision.value %} hidden{% endif %}>
-                <button type="submit" class="button"{% if not form.decision.value %} disabled{% endif %}>Сохранить решение →</button>
+                <button type="submit" class="button"{% if not form.decision.value %} disabled{% endif %}>Save decision →</button>
             </div>
         </form>
     </div>
