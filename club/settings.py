@@ -356,7 +356,7 @@ CREWS = {
         ]
     },
     "events": {
-        "title": "Write to the Vas3k Events organizers",
+        "title": "Write to the Club Events organizers",
         "telegram_chat_id": -1003410014342,
     }
 }
