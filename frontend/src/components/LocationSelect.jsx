@@ -4,6 +4,7 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import "../../static/css/components/location-select.css";
 
 export default function LocationSelect({
+    mapboxToken,
     defaultLatitude = 0,
     defaultLongitude = 0,
     latitudeFieldName = "latitude",
@@ -20,7 +21,7 @@ export default function LocationSelect({
         try {
             map = new mapboxgl.Map({
                 container: container.current,
-                accessToken: "pk.eyJ1IjoidmFzM2siLCJhIjoiY2thZ254NXVwMDhkbjJ5dDk5eGh5Y21wbyJ9.wYXG58PrErQfRHTflvdSfA",
+                accessToken: mapboxToken,
                 style: "mapbox://styles/mapbox/outdoors-v12",
                 center: [Number(defaultLongitude), Number(defaultLatitude)],
                 zoom: defaultLatitude || defaultLongitude ? 8 : 1,

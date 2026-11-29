@@ -304,6 +304,7 @@ TELEGRAM_API_HASH = os.getenv("TELEGRAM_API_HASH")
 WEBHOOK_SECRETS = set(filter(None, os.getenv("WEBHOOK_SECRETS", "").split(",")))
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+MAPBOX_TOKEN = os.getenv("MAPBOX_TOKEN")
 
 DEFAULT_AVATAR = "https://i.vas3k.club/v.png"
 COMMENT_EDITABLE_TIMEDELTA = timedelta(hours=48)
@@ -329,8 +330,8 @@ CLEARED_POST_TEXT = "```\n" \
 MODERATOR_USERNAME = "moderator"
 DELETED_USERNAME = "deleted"
 
-VALUES_GUIDE_URL = "https://reliableengineer.club/post/values/"
-POSTING_GUIDE_URL = "https://reliableengineer.club/post/10447/"
+VALUES_GUIDE_URL = f"{APP_HOST}/docs/values/"
+POSTING_GUIDE_URL = "https://reliableengineer.club/post/6/"
 CHATS_GUIDE_URL = "https://reliableengineer.club/post/9542/"
 PEOPLE_GUIDE_URL = "https://reliableengineer.club/post/2584/"
 

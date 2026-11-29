@@ -344,10 +344,10 @@ class AssistantRetrievalTests(TestCase):
 
     def test_guides_work_without_keywords_or_search_index(self):
         for slug in ("ai_policy", "10447", "values"):
-            Post.objects.create(
-                author=self.user, slug=slug, title=slug, text="Guidance", type=Post.TYPE_DOCS,
+            Post.objects.update_or_create(slug=slug, defaults=dict(
+                author=self.user, title=slug, text="Guidance", type=Post.TYPE_DOCS,
                 visibility=Post.VISIBILITY_EVERYWHERE,
-            )
+            ))
 
         result = read_club_guide("ai")
         self.assertEqual([doc["slug"] for doc in result["documents"]], ["ai_policy", "10447", "values"])

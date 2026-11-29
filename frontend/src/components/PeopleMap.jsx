@@ -37,8 +37,8 @@ export default class PeopleMap extends Component {
         try {
             this.map = new mapboxgl.Map({
                 container: this.mapContainer.current,
-                accessToken: "pk.eyJ1IjoidmFzM2siLCJhIjoiY2thZ254NXVwMDhkbjJ5dDk5eGh5Y21wbyJ9.wYXG58PrErQfRHTflvdSfA",
-                style: "mapbox://styles/vas3k/ckagmhzm90tkd1inu8pg76p9s/draft",
+                accessToken: this.props.mapboxToken,
+                style: "mapbox://styles/mapbox/outdoors-v12",
                 maxZoom: 16,
                 attributionControl: false,
                 scrollZoom: true,
