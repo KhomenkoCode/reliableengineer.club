@@ -173,10 +173,28 @@
 
     .landing-join-text {
         max-width: 800px;
-        margin: 0 0 32px;
+        margin: 0 0 16px;
         font-size: 18px;
         line-height: 28px;
     }
+
+    .landing-join-note {
+        max-width: 800px;
+        margin: 0 0 32px;
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--landing-body);
+        opacity: 0.7;
+    }
+
+        .landing-join-note a {
+            color: inherit;
+            text-decoration: underline;
+        }
+
+            .landing-join-note a:hover {
+                color: var(--accent-color);
+            }
 
     .landing-button {
         display: inline-flex;
